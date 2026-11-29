@@ -393,19 +393,37 @@ def toollinks(s):
 
 
 
+TGB = {"ru": ("Розыгрыши скинов", "и авторские сеты в Telegram"),
+       "en": ("Skin giveaways", "and curated sets on Telegram"),
+       "de": ("Skin-Gewinnspiele", "und eigene Sets auf Telegram"),
+       "pt": ("Sorteios de skins", "e sets autorais no Telegram"),
+       "tr": ("Skin çekilişleri", "ve özel setler Telegram'da"),
+       "pl": ("Rozdania skinów", "i autorskie zestawy na Telegramie")}
+
+
 def tgbanner(s):
-    """Круглая кнопка Telegram-канала в правом нижнем углу (старый баннер с текстом убирается)."""
+    """Круглая кнопка Telegram-канала в правом нижнем углу с подписью про розыгрыши; старая версия вырезается при каждой сборке."""
     s = re.sub(r'<style id="tgb-css">.*?</style><a id="tgb".*?</a>(?:<script>\(\(\)=>\{const b=document\.getElementById\("tgb"\).*?</script>)?', '', s, flags=re.S)
     s = s.replace("querySelectorAll('a[href*=\"t.me\"]')", "querySelectorAll('a[href*=\"t.me\"]:not(#tgb)')")
-    if 'id="tgb"' in s or '</body>' not in s:
+    if '</body>' not in s:
         return s
     ico = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.8 15.6 9.6 19c.4 0 .6-.2.8-.4l1.9-1.8 4 2.9c.7.4 1.3.2 1.5-.7l2.7-12.6c.3-1.1-.4-1.6-1.1-1.3L3.6 10.8c-1.1.4-1 1-.2 1.3l4.1 1.3 9.5-6c.4-.3.9-.1.5.2z"/></svg>'
-    html = ('<style id="tgb-css">#tgb{position:fixed;right:20px;bottom:20px;z-index:40;width:52px;height:52px;border-radius:50%;'
-            'background:#2aabee;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .15s,box-shadow .15s}'
-            '#tgb:hover{transform:scale(1.08);box-shadow:0 10px 28px rgba(42,171,238,.45)}#tgb svg{width:28px;height:28px;margin-left:-2px}'
-            '@media(max-width:700px){#tgb{right:12px;bottom:calc(12px + var(--dockH,0px) + env(safe-area-inset-bottom,0px));width:46px;height:46px}#tgb svg{width:24px;height:24px}}'
+    lm = re.search(r'<html lang="([a-z]{2})', s)
+    t = TGB.get(lm.group(1) if lm else "ru", TGB["en"])
+    html = ('<style id="tgb-css">#tgb{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:10px;'
+            'padding:6px 16px 6px 6px;border-radius:30px;background:#16181f;border:1px solid rgba(42,171,238,.55);color:#fff;text-decoration:none;'
+            'box-shadow:0 10px 28px rgba(0,0,0,.5);transition:transform .15s,border-color .15s}'
+            '#tgb:hover{transform:translateY(-2px);border-color:#2aabee}#tgb.sm{padding:0;border:0;gap:0;background:none}#tgb.sm .tt{display:none}#tgb.sm .ti{width:50px;height:50px}'
+            '#tgb .ti{width:42px;height:42px;flex:none;border-radius:50%;background:#2aabee;display:grid;place-items:center}#tgb svg{width:24px;height:24px;margin-left:-2px}'
+            '#tgb b{display:block;font-size:.88rem;line-height:1.15;white-space:nowrap}#tgb small{display:block;font-size:.74rem;color:#9aa3b2;line-height:1.2;margin-top:2px;white-space:nowrap}'
+            '@media(max-width:700px){#tgb{right:10px;bottom:calc(10px + var(--dockH,0px) + env(safe-area-inset-bottom,0px));padding:4px 12px 4px 4px;gap:8px}#tgb .ti{width:34px;height:34px}#tgb svg{width:19px;height:19px}#tgb small{display:none}#tgb b{font-size:.8rem}}'
             '</style>'
-            f'<a id="tgb" href="https://t.me/sayskinset" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">{ico}</a>')
+            f'<a id="tgb" href="https://t.me/sayskinset" target="_blank" rel="noopener" aria-label="Telegram"><span class="ti">{ico}</span>'
+            f'<span class="tt"><b>{t[0]}</b><small>{t[1]}</small></span></a>'
+            '<script>(()=>{const b=document.getElementById("tgb");if(!b)return;const hit=()=>{b.classList.remove("sm");if(innerWidth<=700)return;const r=b.getBoundingClientRect();'
+            'for(const e of document.querySelectorAll(".side,.dock-in,.actions,.acts")){const q=e.getBoundingClientRect();'
+            'if(q.width&&q.height&&r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top){b.classList.add("sm");return}}};'
+            'let f=0;const go=()=>{if(!f)f=requestAnimationFrame(()=>{f=0;hit()})};addEventListener("scroll",go,{passive:true});addEventListener("resize",go);addEventListener("load",go);setTimeout(go,300);go()})();</script>')
     i = s.rfind('</body>')
     return s[:i] + html + s[i:]
 

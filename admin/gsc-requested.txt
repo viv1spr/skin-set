@@ -1031,3 +1031,16 @@
 2026-11-30 https://skin-set.com/skiny/glock-18-block-18/ indexed
 2026-11-30 https://skin-set.com/skiny/sg-553-dragon-tech/ indexed
 2026-11-30 https://skin-set.com/skiny/negev-dazzle/ indexed
+2026-12-01 https://skin-set.com/blog/smeshnye-i-redkie-breloki-cs2/
+2026-12-01 https://skin-set.com/en/blog/smeshnye-i-redkie-breloki-cs2/
+2026-12-01 https://skin-set.com/blog/x-ray-skaner-cs2/ indexed
+2026-12-01 https://skin-set.com/en/blog/x-ray-skaner-cs2/ indexed
+2026-12-01 https://skin-set.com/blog/luchshie-skiny-na-usp-s-cs2/ indexed
+2026-12-01 https://skin-set.com/en/blog/luchshie-skiny-na-usp-s-cs2/
+2026-12-01 https://skin-set.com/blog/luchshie-skiny-na-glock-18-cs2/ indexed
+2026-12-01 https://skin-set.com/en/blog/luchshie-skiny-na-glock-18-cs2/
+2026-12-01 https://skin-set.com/kollekcii-i-kejsy-cs2/ indexed
+2026-12-01 https://skin-set.com/skiny-na-karambit/ indexed
+2026-12-01 https://skin-set.com/skiny/m249-downtown/ indexed
+2026-12-01 https://skin-set.com/skiny/negev-lionfish/ indexed
+2026-12-01 https://skin-set.com/skiny/pp-bizon-space-cat/ indexed

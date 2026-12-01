@@ -490,6 +490,13 @@ def nodemo(s):
     return s
 
 
+
+def anywear(s):
+    """«Любое» качество: если предпочтительного качества у скина нет (Doppler только FN/MW, а авто-выбор FT),
+    берём самое дешёвое из доступных, а не ближайшее по износу (раньше выходил MW в разы дороже FN)."""
+    return s.replace('const p=priceFor(s,aw||effWear(s.slot));if(p&&aw)p.fb=false;',
+                     'let p=priceFor(s,aw||effWear(s.slot));if(p&&aw&&p.fb)p=priceFor(s,"any");if(p&&aw)p.fb=false;')
+
 def spadocs(s):
     """Скрытые страницы SPA «Как это работает» и «Где покупать» (~500 слов) повторялись в HTML каждой из ~5000 страниц.
     Оставляем их только на своих адресах; на остальных пустые обёртки (с теми же id для скриптов), а ссылки ведут на настоящие страницы."""
@@ -670,7 +677,7 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))
+    s = anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang))))))))))))))))))
     return s
 
 

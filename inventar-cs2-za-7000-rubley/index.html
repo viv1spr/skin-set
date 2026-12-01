@@ -1310,7 +1310,7 @@ function priceFor(s,wear){const P=window.PRICES;if(!P)return null;const rec=P[s.
   if(wear==="any"||!wear){let b=ks[0];for(const k of ks)if(W[k]<W[b])b=k;return {usd:W[b],wear:b}}
   if(W[wear]>0)return {usd:W[wear],wear};const wi=WEARS.indexOf(wear);let b=ks[0];for(const k of ks)if(Math.abs(WEARS.indexOf(k)-wi)<Math.abs(WEARS.indexOf(b)-wi))b=k;return {usd:W[b],wear:b,fb:true}}
 function applyPrices(){const P=window.PRICES;if(!P)return;const RATE=90;
-  for(const s of SKINS){const aw=autoWear(s.slot);const p=priceFor(s,aw||effWear(s.slot));if(p&&aw)p.fb=false;if(!p){s.priceUsd=s.priceRub=null;s.wearShown=null;continue}
+  for(const s of SKINS){const aw=autoWear(s.slot);let p=priceFor(s,aw||effWear(s.slot));if(p&&aw&&p.fb)p=priceFor(s,"any");if(p&&aw)p.fb=false;if(!p){s.priceUsd=s.priceRub=null;s.wearShown=null;continue}
     s.priceUsd=p.usd;s.priceRub=p.usd*RATE;s.wearShown=p.wear;s.wearFb=!!p.fb;const t=tierFor(s.priceRub);if(t>=1&&t<=5)s.tier=t}}
 const wearBadge=s=>s&&s.wearShown?`<i class="wb${s.wearFb?" fb":""}" title="${WEAR_FULL[s.wearShown]}${s.wearFb?" — "+WT.fb:""}">${s.wearShown}</i>`:"";
 const queryW=s=>query(s)+(s&&s.wearShown?" ("+WEAR_FULL[s.wearShown]+")":"");

@@ -471,6 +471,25 @@ def steamfeed(s):
     return s
 
 
+FEEDNOTE = {'ru': ('Нажми на сет, чтобы загрузить его в конструктор.', 'Пока никто не публиковал. Войди через Steam и опубликуй первый сет.'), 'en': ('Click a set to load it into the builder.', 'Nobody has published yet. Sign in with Steam and publish the first set.'), 'de': ('Klicke auf ein Set, um es in den Builder zu laden.', 'Noch niemand hat veröffentlicht. Melde dich mit Steam an und veröffentliche das erste Set.'), 'pt': ('Clique em um set para carregá-lo no construtor.', 'Ninguém publicou ainda. Entre com a Steam e publique o primeiro set.'), 'tr': ('Bir sete tıkla, oluşturucuya yüklensin.', 'Henüz kimse paylaşmadı. Steam ile giriş yap ve ilk seti paylaş.'), 'pl': ('Kliknij zestaw, aby wczytać go do kreatora.', 'Nikt jeszcze nie opublikował. Zaloguj się przez Steam i opublikuj pierwszy zestaw.')}
+FEED_CUTOFF = 1796169600000
+
+
+def nodemo(s):
+    """Без демо-сетов в ленте; старые сеты (до FEED_CUTOFF) видны без Steam, новые только со Steam."""
+    if 'function applyFeed(){' not in s:
+        return s
+    lm = re.search(r'<html lang="([a-z]{2})', s)
+    a, b = FEEDNOTE.get(lm.group(1) if lm else "ru", FEEDNOTE["en"])
+    s = s.replace('function applyFeed(){if(PUBS)REAL=REAL.filter(x=>PUBS[x._id]).map(x=>Object.assign(x,{name:PUBS[x._id].n,_ava:PUBS[x._id].a}));',
+                  'function applyFeed(){if(PUBS)REAL=REAL.filter(x=>PUBS[x._id]||(x.createdAt||0)<1796169600000).map(x=>PUBS[x._id]?Object.assign(x,{name:PUBS[x._id].n,_ava:PUBS[x._id].a}):x);')
+    s = s.replace('const demo=Array.from({length:Math.max(0,8-REAL.length)},', 'const demo=Array.from({length:0},')
+    s = s.replace('function demoFeed(){FEED=Array.from({length:10},', 'function demoFeed(){FEED=Array.from({length:0},')
+    s = re.sub(r'\$\("#feedNote"\)\.textContent=REAL\.length\?"[^"]*":"[^"]*";drawFeed\(\);',
+               lambda m: '$("#feedNote").textContent=REAL.length?"' + a + '":"' + b + '";drawFeed();', s, count=1)
+    return s
+
+
 def spadocs(s):
     """Скрытые страницы SPA «Как это работает» и «Где покупать» (~500 слов) повторялись в HTML каждой из ~5000 страниц.
     Оставляем их только на своих адресах; на остальных пустые обёртки (с теми же id для скриптов), а ссылки ведут на настоящие страницы."""
@@ -651,7 +670,7 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang))))))))))))))))
+    s = nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))
     return s
 
 

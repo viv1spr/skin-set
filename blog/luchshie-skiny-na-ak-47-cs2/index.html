@@ -1663,7 +1663,7 @@ function demoSet(){const p=PRESETS[Math.floor(Math.random()*PRESETS.length)];con
   const items=BASE_SLOTS.map(sl=>{const pool=SKINS.filter(s=>s.slot===sl.id).map(s=>({s,d:score(s,T)})).sort((a,b)=>a.d-b.d).slice(0,3);const pick=pool[Math.floor(Math.random()*pool.length)];return pick?{slot:sl.id,i:pick.s.i}:null}).filter(Boolean);
   return{colors:p.c,preset:p.name,items,createdAt:Date.now()-Math.random()*86400000}}
 let FEED=[];let dbRef=null,userRef=null,myId=null;
-function demoFeed(){FEED=Array.from({length:10},()=>({...demoSet(),_demo:true,_name:NICK[Math.floor(Math.random()*NICK.length)]}));
+function demoFeed(){FEED=Array.from({length:0},()=>({...demoSet(),_demo:true,_name:NICK[Math.floor(Math.random()*NICK.length)]}));
   $("#feedTitle").textContent="Примеры сетов";$("#feedCount").textContent="демо";$("#feedNote").textContent="Это примеры из базы. Опубликуй свой сет, и он появится здесь у всех, кто откроет страницу.";drawFeed()}
 async function drawFeed(){
   feedEl.innerHTML=FEED.map((f,idx)=>setCard(f,{idx,mine:!!(f._id&&MY_IDS.has(f._id)),name:f._demo?f._name:(cleanName(f.name)||"Игрок"),demo:!!f._demo,ava:f._ava})).join("");
@@ -1720,12 +1720,12 @@ $("#pubBtn").addEventListener("click",publishSet);$("#pubBtn2").addEventListener
 $("#nickOk").addEventListener("click",doPublish);$("#nickCancel").addEventListener("click",()=>{$("#nickDlg").hidden=true});
 $("#nickIn").addEventListener("keydown",e=>{if(e.key==="Enter")doPublish();if(e.key==="Escape")$("#nickDlg").hidden=true});
 $("#nickDlg").addEventListener("click",e=>{if(e.target.id==="nickDlg")$("#nickDlg").hidden=true});
-function applyFeed(){if(PUBS)REAL=REAL.filter(x=>PUBS[x._id]).map(x=>Object.assign(x,{name:PUBS[x._id].n,_ava:PUBS[x._id].a}));
+function applyFeed(){if(PUBS)REAL=REAL.filter(x=>PUBS[x._id]||(x.createdAt||0)<1796169600000).map(x=>PUBS[x._id]?Object.assign(x,{name:PUBS[x._id].n,_ava:PUBS[x._id].a}):x);
   if(document.body.dataset.route==="feed"&&FEED_SORT==="top")REAL.sort((a,b)=>((b.likes||0)-(a.likes||0))||((b.createdAt||0)-(a.createdAt||0)));else REAL.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  const demo=Array.from({length:Math.max(0,8-REAL.length)},()=>({...demoSet(),_demo:true,_name:NICK[Math.floor(Math.random()*NICK.length)]}));
+  const demo=Array.from({length:0},()=>({...demoSet(),_demo:true,_name:NICK[Math.floor(Math.random()*NICK.length)]}));
   FEED=[...REAL,...demo];
   $("#feedTitle").textContent="Сеты игроков";$("#feedCount").textContent=REAL.length;
-  $("#feedNote").textContent=REAL.length?"Нажми на сет, чтобы загрузить его в конструктор. Ниже — примеры.":"Пока никто не публиковал — будь первым. Ниже примеры.";drawFeed();
+  $("#feedNote").textContent=REAL.length?"Нажми на сет, чтобы загрузить его в конструктор.":"Пока никто не публиковал. Войди через Steam и опубликуй первый сет.";drawFeed();
 }
 async function initFeed(){
   demoFeed();await loadPubs();

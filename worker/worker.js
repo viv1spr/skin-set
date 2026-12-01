@@ -289,6 +289,31 @@ export default {
       if (env.KV && fromSite(req) && !(await limited(req, "clk", 20, 60))) { try { await clk(env, place, name) } catch (e) {} }
       return new Response(null, { status: 204, headers: cors });
     }
+    /* сеты в ленте только от вошедших через Steam: /pub регистрирует сет, /pubs отдаёт карту id -> ник и аватар */
+    if (p === "/pubs") {
+      const m = env.KV ? ((await env.KV.get("pubs", "json")) || {}) : {};
+      return new Response(JSON.stringify(m), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } });
+    }
+    if (p === "/pub" && req.method === "POST") {
+      if (!env.KV || !fromSite(req)) return json({ error: "bad request" }, 400);
+      if (await limited(req, "pub", 5, 600)) return tooMany();
+      let b = {}; try { b = await req.json() } catch (e) {}
+      const t = await readToken(env, b.t || "");
+      if (!t) return json({ error: "auth" }, 401);
+      const id = String(b.id || "");
+      if (!/^[A-Za-z0-9]{10,40}$/.test(id)) return json({ error: "bad id" }, 400);
+      /* сет должен существовать и быть свежим, чтобы нельзя было присвоить чужой */
+      const fr = await fetch(`https://firestore.googleapis.com/v1/projects/skinset-e5ac2/databases/(default)/documents/sets/${id}?key=AIzaSyBCA4TCgmc4PD_lOarkvOHtf1f27_mSr6E`);
+      if (!fr.ok) return json({ error: "no set" }, 404);
+      const fd = await fr.json(); const ca = +(((fd.fields || {}).createdAt || {}).integerValue || 0);
+      if (!ca || Math.abs(Date.now() - ca) > 15 * 60e3) return json({ error: "too old" }, 400);
+      const m = (await env.KV.get("pubs", "json")) || {};
+      if (m[id]) return json({ ok: true });
+      const ava = /^https:\/\/avatars\.(cloudflare\.|akamai\.|fastly\.)?steamstatic\.com\//.test(t.a || "") ? t.a : "";
+      m[id] = { s: t.sid, n: String(t.n || "Игрок").replace(/[<>"&]/g, "").slice(0, 32), a: ava, c: ca };
+      await env.KV.put("pubs", JSON.stringify(m));
+      return json({ ok: true });
+    }
     if (p === "/api/clicks") {
       { const g = await adminGate(req, env); if (g) return g }
       const out = {}; for (let i = 0; i < 30; i++) { const d = new Date(Date.now() + 3 * 3600e3 - i * 864e5).toISOString().slice(0, 10); const v = env.KV ? await env.KV.get("clk:" + d, "json") : null; if (v) out[d] = v }

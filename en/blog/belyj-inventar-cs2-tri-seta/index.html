@@ -734,7 +734,7 @@ body[data-route="shops"] h2{margin-top:28px!important}
 .stm-gx{top:10px!important;right:12px!important}
 @keyframes stmIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 </style><style id="bb-css">.post-bud{margin:34px 0 0;padding:20px 22px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}.post-bud h3{margin:0 0 12px;font:700 1.05rem/1 var(--hud,sans-serif);letter-spacing:.12em;text-transform:uppercase}.post-bud div{display:flex;flex-wrap:wrap;gap:8px}.post-bud a{padding:8px 12px;border:1px solid rgba(255,255,255,.16);color:var(--ink,#fff);text-decoration:none;font:500 .86rem/1 var(--hud,sans-serif)}.post-bud a:hover{border-color:#e8402a;color:#fff;background:rgba(232,64,42,.12)}</style><link rel="preconnect" href="https://community.akamai.steamstatic.com"><link rel="dns-prefetch" href="https://community.akamai.steamstatic.com">
-<style id="tools-css">.btns .btn.fl{background:#16161d;border:1px solid var(--line2,#3a3a46);color:#fff;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}.btns .btn.fl:hover{border-color:#fff}.tools-ln{margin-top:8px}</style></head>
+<style id="tools-css">.btns .btn.fl{background:#16161d;border:1px solid var(--line2,#3a3a46);color:#fff;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}.btns .btn.fl:hover{border-color:#fff}.tools-ln{margin-top:8px}</style><style id="pubs-css">.fs .who{display:inline-flex;align-items:center;gap:6px;min-width:0}.fs .who-a{width:18px;height:18px;border-radius:3px;flex:none;object-fit:cover}</style></head>
 <body>
 <div class="scene night" id="scene" aria-hidden="true">
   <div class="pan" data-par="14"><svg class="panorama" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -1642,12 +1642,12 @@ $("#copy").addEventListener("click",copySet);$("#copyTop").addEventListener("cli
 let fc=0;const NICK=["dust_rider","kr1stal","nova_x","ezpz","b1gm4n","mirage_cat","ruslan_cs","vertigo","inferno_q","anubis_w"];
 const feedEl=$("#feed");
 const ago=ts=>{const d=(Date.now()-ts)/1000;if(d<60)return"just now";if(d<3600)return Math.floor(d/60)+" min";if(d<86400)return Math.floor(d/3600)+" h";return Math.floor(d/86400)+" d"};
-function setCard(doc,{mine=false,name="Player",demo=false,idx=0}={}){
+function setCard(doc,{mine=false,name="Player",demo=false,idx=0,ava=""}={}){
   const items=(doc.items||[]).map(it=>{let sk=SKINS[it.i];if(it.n){const h=SKINS.find(x=>(x.weapon.replace("★ ","")+" | "+x.skin)===it.n);if(h)sk=h}return{slot:SLOTS.find(s=>s.id===it.slot),s:sk}}).filter(x=>x.slot&&x.s);
   if(!items.length)return"";
   const thumbs=items.slice(0,4).map(x=>`<div style="--c0:${x.s.colors[0]}">${pic(x.slot,x.s,"t"+(fc++))}</div>`).join("");
   const pal=(doc.colors||[]).map(c=>`<i style="background:${c}"></i>`).join("");
-  return `<button class="fs ${mine?"mine":""}" data-idx="${idx}" style="--c0:${(doc.colors||["#888"])[0]}"><div class="row"><span class="pal">${pal}</span><span class="who">${name}</span><span class="ago">${demo?"demo":ago(doc.createdAt||Date.now())}</span>${demo?"":`<span class="lk2 ${LIKED.has(doc._id)?"on":""}" role="button" data-like="${doc._id}" title="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${doc.likes||0}</span>`}</div><div class="thumbs">${thumbs}</div><div class="nm">${items.map(x=>x.s.skin).join(" · ")}</div></button>`;
+  return `<button class="fs ${mine?"mine":""}" data-idx="${idx}" style="--c0:${(doc.colors||["#888"])[0]}"><div class="row"><span class="pal">${pal}</span><span class="who">${ava?`<img class="who-a" src="${String(ava).replace(/["<>]/g,"")}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}${name}</span><span class="ago">${demo?"demo":ago(doc.createdAt||Date.now())}</span>${demo?"":`<span class="lk2 ${LIKED.has(doc._id)?"on":""}" role="button" data-like="${doc._id}" title="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${doc.likes||0}</span>`}</div><div class="thumbs">${thumbs}</div><div class="nm">${items.map(x=>x.s.skin).join(" · ")}</div></button>`;
 }
 function demoSet(){const p=PRESETS[Math.floor(Math.random()*PRESETS.length)];const T=p.c.map(hexToLab);
   const items=BASE_SLOTS.map(sl=>{const pool=SKINS.filter(s=>s.slot===sl.id).map(s=>({s,d:score(s,T)})).sort((a,b)=>a.d-b.d).slice(0,3);const pick=pool[Math.floor(Math.random()*pool.length)];return pick?{slot:sl.id,i:pick.s.i}:null}).filter(Boolean);
@@ -1656,7 +1656,7 @@ let FEED=[];let dbRef=null,userRef=null,myId=null;
 function demoFeed(){FEED=Array.from({length:10},()=>({...demoSet(),_demo:true,_name:NICK[Math.floor(Math.random()*NICK.length)]}));
   $("#feedTitle").textContent="Example loadouts";$("#feedCount").textContent="demo";$("#feedNote").textContent="These are examples from the database. Publish your loadout and everyone who opens the page will see it here.";drawFeed()}
 async function drawFeed(){
-  feedEl.innerHTML=FEED.map((f,idx)=>setCard(f,{idx,mine:!!(f._id&&MY_IDS.has(f._id)),name:f._demo?f._name:(cleanName(f.name)||"Player"),demo:!!f._demo})).join("");
+  feedEl.innerHTML=FEED.map((f,idx)=>setCard(f,{idx,mine:!!(f._id&&MY_IDS.has(f._id)),name:f._demo?f._name:(cleanName(f.name)||"Player"),demo:!!f._demo,ava:f._ava})).join("");
 }
 feedEl.addEventListener("click",async e=>{const lk=e.target.closest("[data-like]");if(lk){e.stopPropagation();const id=lk.dataset.like;const un=LIKED.has(id);if(un)LIKED.delete(id);else LIKED.add(id);try{localStorage.setItem("skinset_liked",JSON.stringify([...LIKED].slice(-500)))}catch(x){}const f=REAL.find(x=>x._id===id);if(f)f.likes=Math.max(0,(f.likes||0)+(un?-1:1));lk.classList.toggle("on",!un);lk.lastChild.textContent=f?f.likes:"";
     try{await fbLike(id,un?-1:1)}catch(x){console.warn(x)}return}
@@ -1686,21 +1686,21 @@ const LIKED=new Set(JSON.parse((()=>{try{return localStorage.getItem("skinset_li
 let FEED_SORT="top";
 let REAL=[];const MY_IDS=new Set(JSON.parse((()=>{try{return localStorage.getItem("skinset_my")}catch(e){return null}})()||"[]"));
 function cleanName(n){return String(n||"").replace(/[<>]/g,"").trim().slice(0,24)}
+const PUBW="https://auth.skin-set.com";let PUBS=null;function STK(){try{return localStorage.getItem("skinset_steam")}catch(e){return null}}async function loadPubs(){try{const c=JSON.parse(sessionStorage.getItem("pubs_c")||"null");if(c&&Date.now()-c.t<60000){PUBS=c.m;return}}catch(e){}try{const r=await fetch(PUBW+"/pubs");if(r.ok){const m=await r.json();if(m&&typeof m==="object"){PUBS=m;try{sessionStorage.setItem("pubs_c",JSON.stringify({t:Date.now(),m}))}catch(e){}}}}catch(e){}}async function steamMe(){const t=STK();if(!t)return null;try{const r=await fetch(PUBW+"/me?t="+encodeURIComponent(t));if(r.ok)return await r.json();if(r.status===401){try{localStorage.removeItem("skinset_steam")}catch(e){}}}catch(e){}return null}
 function publishSet(){
   const items=active().map(sl=>{const c=current(sl.id);return c?{slot:sl.id,i:c.s.i}:null}).filter(Boolean);
   if(!items.length){toast("Build a set first");return}
   let last=0;try{last=+localStorage.getItem("skinset_pub")||0}catch(e){}
   if(Date.now()-last<60000){toast("Wait a minute before publishing again");return}
-  let nick="";try{nick=localStorage.getItem("skinset_nick")||""}catch(e){}
-  $("#nickIn").value=nick;$("#nickDlg").hidden=false;setTimeout(()=>$("#nickIn").focus(),50);
+  if(!STK()){toast("Sign in with Steam to publish a set");setTimeout(()=>{location.href=PUBW+"/login?r="+encodeURIComponent(location.origin+location.pathname+location.search)},1100);return}doPublish();
 }
 async function doPublish(){
-  const name=cleanName($("#nickIn").value)||"Player";try{localStorage.setItem("skinset_nick",name)}catch(e){}
+  const ME_=await steamMe();if(!ME_){toast("Sign in with Steam to publish a set");setTimeout(()=>{location.href=PUBW+"/login?r="+encodeURIComponent(location.origin+location.pathname+location.search)},1100);return}const name=cleanName(ME_.n)||"Player";
   $("#nickDlg").hidden=true;
   const items=active().map(sl=>{const c=current(sl.id);return c?{slot:sl.id,i:c.s.i,n:c.s.weapon.replace("★ ","")+" | "+c.s.skin}:null}).filter(Boolean).slice(0,24);
   const doc={name,colors:state.colors.slice(0,2),preset:(state.preset>=0?PRESETS[state.preset].name:"custom").slice(0,40),items,createdAt:Date.now(),likes:0};
   const btns=[$("#pubBtn"),$("#pubBtn2")];btns.forEach(b=>b&&(b.disabled=true));
-  try{const r=await fbAdd(doc);const id=(r.name||"").split("/").pop();MY_IDS.add(id);try{localStorage.setItem("skinset_my",JSON.stringify([...MY_IDS].slice(-50)));localStorage.setItem("skinset_pub",String(Date.now()))}catch(e){}
+  try{const r=await fbAdd(doc);const id=(r.name||"").split("/").pop();MY_IDS.add(id);try{const pr=await fetch(PUBW+"/pub",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,t:STK()})});if(pr.ok&&PUBS){PUBS[id]={n:name,a:ME_.a||""};try{sessionStorage.removeItem("pubs_c")}catch(e){}}}catch(e){}try{localStorage.setItem("skinset_my",JSON.stringify([...MY_IDS].slice(-50)));localStorage.setItem("skinset_pub",String(Date.now()))}catch(e){}
     REAL.unshift({...doc,_id:id});applyFeed();toast("Set published");feedEl.scrollTop=0}
   catch(e){console.warn(e);toast("Couldn't publish, try again later")}
   finally{btns.forEach(b=>b&&(b.disabled=false))}
@@ -1710,7 +1710,7 @@ $("#pubBtn").addEventListener("click",publishSet);$("#pubBtn2").addEventListener
 $("#nickOk").addEventListener("click",doPublish);$("#nickCancel").addEventListener("click",()=>{$("#nickDlg").hidden=true});
 $("#nickIn").addEventListener("keydown",e=>{if(e.key==="Enter")doPublish();if(e.key==="Escape")$("#nickDlg").hidden=true});
 $("#nickDlg").addEventListener("click",e=>{if(e.target.id==="nickDlg")$("#nickDlg").hidden=true});
-function applyFeed(){
+function applyFeed(){if(PUBS)REAL=REAL.filter(x=>PUBS[x._id]).map(x=>Object.assign(x,{name:PUBS[x._id].n,_ava:PUBS[x._id].a}));
   if(document.body.dataset.route==="feed"&&FEED_SORT==="top")REAL.sort((a,b)=>((b.likes||0)-(a.likes||0))||((b.createdAt||0)-(a.createdAt||0)));else REAL.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   const demo=Array.from({length:Math.max(0,8-REAL.length)},()=>({...demoSet(),_demo:true,_name:NICK[Math.floor(Math.random()*NICK.length)]}));
   FEED=[...REAL,...demo];
@@ -1718,9 +1718,9 @@ function applyFeed(){
   $("#feedNote").textContent=REAL.length?"Click a set to load it into the builder. Examples below.":"Nobody has published yet — be the first. Examples below.";drawFeed();
 }
 async function initFeed(){
-  demoFeed();
+  demoFeed();await loadPubs();
   try{REAL=await fbList();if(document.body.dataset.route==="feed"){try{const top=await fbList("likes");const ids=new Set(REAL.map(x=>x._id));top.forEach(x=>{if(!ids.has(x._id))REAL.push(x)})}catch(e){}}applyFeed()}catch(e){console.warn("feed",e);$("#feedNote").textContent="Feed unavailable, showing examples"}
-  setInterval(async()=>{if(document.hidden)return;try{sessionStorage.removeItem("fbc_createdAt")}catch(e){}try{const d=await fbList();const m=new Map(d.map(x=>[x._id,x]));REAL=REAL.map(x=>m.get(x._id)||x);d.forEach(x=>{if(!REAL.find(y=>y._id===x._id))REAL.push(x)});applyFeed()}catch(e){}},600000);
+  setInterval(async()=>{if(document.hidden)return;try{sessionStorage.removeItem("fbc_createdAt")}catch(e){}try{await loadPubs();const d=await fbList();const m=new Map(d.map(x=>[x._id,x]));REAL=REAL.map(x=>m.get(x._id)||x);d.forEach(x=>{if(!REAL.find(y=>y._id===x._id))REAL.push(x)});applyFeed()}catch(e){}},600000);
 }
 initFeed();showViewing();
 render();loadImages().then(loadExtraSkins).then(loadPrices);

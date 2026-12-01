@@ -429,6 +429,48 @@ def tgbanner(s):
     return s[:i] + html + s[i:]
 
 
+STEAMPUB = {"ru": "Войди через Steam, чтобы опубликовать сет", "en": "Sign in with Steam to publish a set",
+            "de": "Melde dich mit Steam an, um ein Set zu veröffentlichen", "pt": "Entre com a Steam para publicar um set",
+            "tr": "Set yayınlamak için Steam ile giriş yap", "pl": "Zaloguj się przez Steam, aby opublikować zestaw"}
+
+
+def steamfeed(s):
+    """Лента «Сеты игроков»: публикуют только вошедшие через Steam, ник и аватарка берутся из Steam.
+    Сет регистрируется в воркере (/pub), лента показывает только сеты из /pubs. Если воркер старый и /pubs нет, лента как раньше."""
+    s = s.replace('demo:!!f._demo,ava:f._ava}))).join', 'demo:!!f._demo,ava:f._ava})).join')
+    if 'function publishSet(){' not in s or 'function loadPubs(' in s:
+        return s
+    lm = re.search(r'<html lang="([a-z]{2})', s)
+    msg = STEAMPUB.get(lm.group(1) if lm else "ru", STEAMPUB["en"])
+    login = ('toast("' + msg + '");setTimeout(()=>{location.href=PUBW+"/login?r="+encodeURIComponent(location.origin+location.pathname+location.search)},1100)')
+    helpers = ('const PUBW="https://auth.skin-set.com";let PUBS=null;'
+               'function STK(){try{return localStorage.getItem("skinset_steam")}catch(e){return null}}'
+               'async function loadPubs(){try{const c=JSON.parse(sessionStorage.getItem("pubs_c")||"null");if(c&&Date.now()-c.t<60000){PUBS=c.m;return}}catch(e){}'
+               'try{const r=await fetch(PUBW+"/pubs");if(r.ok){const m=await r.json();if(m&&typeof m==="object"){PUBS=m;try{sessionStorage.setItem("pubs_c",JSON.stringify({t:Date.now(),m}))}catch(e){}}}}catch(e){}}'
+               'async function steamMe(){const t=STK();if(!t)return null;try{const r=await fetch(PUBW+"/me?t="+encodeURIComponent(t));if(r.ok)return await r.json();if(r.status===401){try{localStorage.removeItem("skinset_steam")}catch(e){}}}catch(e){}return null}\n')
+    s = s.replace('function publishSet(){', helpers + 'function publishSet(){', 1)
+    s, n1 = re.subn(r'let nick="";try\{nick=localStorage\.getItem\("skinset_nick"\)\|\|""\}catch\(e\)\{\}\s*\$\("#nickIn"\)\.value=nick;\$\("#nickDlg"\)\.hidden=false;setTimeout\(\(\)=>\$\("#nickIn"\)\.focus\(\),50\);',
+                    lambda m: 'if(!STK()){' + login + ';return}doPublish();', s, count=1)
+    s, n2 = re.subn(r'const name=[^;\n]*\|\|"([^"]+)";try\{localStorage\.setItem\("skinset_nick",name\)\}catch\(e\)\{\}',
+                    lambda m: 'const ME_=await steamMe();if(!ME_){' + login + ';return}const name=cleanName(ME_.n)||"' + m.group(1) + '";', s, count=1)
+    s, n3 = re.subn(r'(const id=\(r\.name\|\|""\)\.split\("/"\)\.pop\(\);MY_IDS\.add\(id\);)',
+                    lambda m: m.group(1) + 'try{const pr=await fetch(PUBW+"/pub",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,t:STK()})});if(pr.ok&&PUBS){PUBS[id]={n:name,a:ME_.a||""};try{sessionStorage.removeItem("pubs_c")}catch(e){}}}catch(e){}', s, count=1)
+    s, n4 = re.subn(r'function applyFeed\(\)\{', 'function applyFeed(){if(PUBS)REAL=REAL.filter(x=>PUBS[x._id]).map(x=>Object.assign(x,{name:PUBS[x._id].n,_ava:PUBS[x._id].a}));', s, count=1)
+    s, n5 = re.subn(r'async function initFeed\(\)\{\s*demoFeed\(\);', 'async function initFeed(){\n  demoFeed();await loadPubs();', s, count=1)
+    s = s.replace('if(document.hidden)return;try{sessionStorage.removeItem("fbc_createdAt")}catch(e){}try{const d=await fbList();',
+                  'if(document.hidden)return;try{sessionStorage.removeItem("fbc_createdAt")}catch(e){}try{await loadPubs();const d=await fbList();', 1)
+    s, n6 = re.subn(r'demo:!!f\._demo\}\)\)\.join', 'demo:!!f._demo,ava:f._ava})).join', s, count=1)
+    if not n6:
+        s, n6 = re.subn(r'demo:!!f\._demo\}\)', 'demo:!!f._demo,ava:f._ava})', s, count=1)
+    s, n7 = re.subn(r'function setCard\(doc,\{mine=false,name="([^"]*)",demo=false,idx=0\}=\{\}\)\{',
+                    lambda m: 'function setCard(doc,{mine=false,name="' + m.group(1) + '",demo=false,idx=0,ava=""}={}){', s, count=1)
+    s, n8 = re.subn(r'<span class="who">\$\{name\}</span>',
+                    '<span class="who">${ava?`<img class="who-a" src="${String(ava).replace(/["<>]/g,"")}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}${name}</span>', s, count=1)
+    if 'id="pubs-css"' not in s and '</head>' in s:
+        s = s.replace('</head>', '<style id="pubs-css">.fs .who{display:inline-flex;align-items:center;gap:6px;min-width:0}.fs .who-a{width:18px;height:18px;border-radius:3px;flex:none;object-fit:cover}</style></head>', 1)
+    return s
+
+
 def spadocs(s):
     """Скрытые страницы SPA «Как это работает» и «Где покупать» (~500 слов) повторялись в HTML каждой из ~5000 страниц.
     Оставляем их только на своих адресах; на остальных пустые обёртки (с теми же id для скриптов), а ссылки ведут на настоящие страницы."""
@@ -609,7 +651,7 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))
+    s = steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang))))))))))))))))
     return s
 
 

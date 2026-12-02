@@ -518,10 +518,10 @@ NY_END = "2027-01-14T00:00:00Z"   # новогоднее оформление с
 GW_IMG = "https://community.akamai.steamstatic.com/economy/image/{}/256fx192f"
 GW_T = {"ru": dict(tag="Новогодний розыгрыш", t="★ Paracord Knife | Stained", s="Собери сет, опубликуй его и скинь ссылку в комментарии в Telegram", more="Участвовать", end="Итоги 31 декабря",
                    h="Розыгрыш ножа ★ Paracord Knife | Stained", steps=["Подпишись на наш Telegram-канал", "Собери сет на сайте: выбери цвет, бюджет и закрепи скины", "Войди через Steam и нажми «Опубликовать мой сет», сайт даст ссылку", "Скинь ссылку в комментарии под постом о розыгрыше"],
-                   note="Итоги 31 декабря в 20:00 по Москве. Нож отправим трейдом в Steam.", tg="Открыть пост в Telegram", build="Собрать сет", x="Закрыть"),
+                   note="Итоги 31 декабря в 20:00 по Москве. Нож отправим трейдом в Steam.", tg="Открыть пост в Telegram", build="Собрать сет", x="Закрыть", card="🎁 Розыгрыш", free="Бесплатно · итоги 31.12", take="Забрать нож"),
         "en": dict(tag="New Year giveaway", t="★ Paracord Knife | Stained", s="Build a set, publish it and drop the link in the Telegram comments", more="Join", end="Ends December 31",
                    h="Knife giveaway: ★ Paracord Knife | Stained", steps=["Subscribe to our Telegram channel", "Build a set on the site: pick a color, budget and lock the skins", "Sign in with Steam and press Publish, the site gives you a link", "Post the link in the comments under the giveaway post"],
-                   note="Winner on December 31 at 17:00 UTC. The knife is sent by Steam trade.", tg="Open the Telegram post", build="Build a set", x="Close")}
+                   note="Winner on December 31 at 17:00 UTC. The knife is sent by Steam trade.", tg="Open the Telegram post", build="Build a set", x="Close", card="🎁 Giveaway", free="Free · ends Dec 31", take="Get the knife")}
 
 
 def newyear(s):
@@ -547,6 +547,16 @@ def newyear(s):
           '#gwm .shot{display:block;width:100%;height:auto}#gwm h3{margin:16px 20px 8px;font:700 1.1rem/1.25 var(--hud,inherit);text-transform:uppercase;letter-spacing:.05em;color:#fff}#gwm ol{margin:0 20px 10px;padding-left:20px;color:#d5d8e0;line-height:1.55}#gwm p{margin:0 20px 14px;color:#ffd36b;font-size:.9rem}'
           '#gwm .row{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 20px}#gwm .row .hudbtn{flex:1;min-width:170px;justify-content:center;text-align:center}'
           '@media(max-width:700px){.gwb-in{padding:7px 12px;gap:10px}.gwb-in img{width:48px;height:36px}.gwb-tx small,.gwb-end{display:none}.gwb-tx b{font-size:.86rem}.gwb-tx em,.gwb-tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gwb-tx em{font-size:.6rem}.gwb-go{padding:8px 10px;font-size:.68rem}}</style>'
+          '<style>#slots .gwc{position:relative;border:2px solid #ffd36b!important;background:radial-gradient(circle at 50% 30%,rgba(255,211,107,.18),transparent 60%),#16171e!important;box-shadow:0 0 0 1px rgba(255,211,107,.25),0 0 22px rgba(255,190,60,.25);animation:gwcG 2.4s ease-in-out infinite;cursor:default}'
+          '#slots .gwc .sl{color:#ffd36b!important}#slots .gwc .pic img{display:block}#slots .gwc .cap em{color:#ffd36b;font-style:normal}'
+          '#slots .gwc .gwc-go{display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(90deg,#c4161c,#e8402a)!important;border-color:#ffd36b!important;color:#fff!important;font-weight:800}'
+          '#slots .gwc .gwc-go:hover{filter:brightness(1.12)}#slots .gwc .rib{position:absolute;top:8px;right:-6px;background:#ffd36b;color:#1a1206;font:800 .62rem/1 var(--hud,inherit);letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;z-index:2}'
+          '@keyframes gwcG{50%{box-shadow:0 0 0 1px rgba(255,211,107,.45),0 0 34px rgba(255,190,60,.45)}}@media(prefers-reduced-motion:reduce){#slots .gwc{animation:none}}</style>'
+          '<script>(function(){function init(){if(Date.now()>Date.parse("' + GW_END + '"))return;var sl=document.getElementById("slots");if(!sl)return;'
+          'var h=\'<div class="card gwc"><span class="sl">' + t["card"] + '</span><span class="rib">FREE</span><div class="pic"><img src="' + img.replace("/256fx192f", "/360fx270f") + '" alt="Paracord Knife | Stained" loading="lazy"></div><div class="rb"></div>'
+          '<div class="cap"><b>Stained</b><span>★ Paracord Knife</span><em class="pr">' + t["free"] + '</em></div><div class="cb"><a class="csm gwc-go" href="https://t.me/sayskinset" target="_blank" rel="noopener" data-keep>' + t["take"] + '</a></div></div>\';'
+          'function put(){if(!sl.querySelector(".gwc"))sl.insertAdjacentHTML("beforeend",h)}put();new MutationObserver(put).observe(sl,{childList:true});'
+          'sl.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".gwc-go");if(a){try{navigator.sendBeacon("https://auth.skin-set.com/c?s=gw&n=paracord")}catch(x){}return}if(e.target.closest&&e.target.closest(".gwc")){e.stopPropagation()}},true)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init()})()</script>'
           '<script>(function(){var b=document.getElementById("gwb");if(!b)return;if(Date.now()>Date.parse("' + GW_END + '")){b.remove();return}'
           'var k="gwb_x1";try{if(sessionStorage.getItem(k))return}catch(e){}b.hidden=false;'
           'b.querySelector(".gwb-x").onclick=function(){b.hidden=true;try{sessionStorage.setItem(k,"1")}catch(e){}};'

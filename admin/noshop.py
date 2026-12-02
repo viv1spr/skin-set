@@ -581,6 +581,58 @@ def newyear(s):
     i = s.rfind('</body>')
     return s[:i] + ny + s[i:]
 
+
+# ---------- украинская версия ----------
+UK_TIERS = {"1": "до 150 ₴", "2": "150–1 500 ₴", "3": "1 500–15 000 ₴", "4": "15 000–70 000 ₴", "5": "від 70 000 ₴"}
+UK_Q = [("5000", "2000", "2 000"), ("20000", "10000", "10 000"), ("50000", "25000", "25 000"), ("150000", "70000", "70 000"), ("500000", "250000", "250 000"), ("1500000", "700000", "700 000")]
+
+
+def uklinks(s):
+    """Пункт «UK» в переключателе языков на всех страницах; hreflang uk только на главных."""
+    if '/uk/' in s and 'hreflang="uk"' in s:
+        return s
+    s = s.replace('hreflang="pl">PL</a></div>', 'hreflang="pl">PL</a><a href="/uk/" class="" hreflang="uk">UK</a></div>', 1)
+    s = re.sub(r'(<small>PL</small></a>)(</div>)', r'\1<a href="/uk/" hreflang="uk"><span>Українська</span><small>UK</small></a>\2', s, count=1)
+    s = s.replace('PL:"Polski"};', 'PL:"Polski",UK:"Українська"};')
+    m = re.search(r'<link rel="canonical" href="https://skin-set\.com(/[a-z]{0,2}/?)"', s)
+    if m and m.group(1) in ("/", "/en/", "/de/", "/pt/", "/tr/", "/pl/", "/uk/") and 'hreflang="uk" href=' not in s:
+        s = s.replace('<link rel="alternate" hreflang="x-default"', '<link rel="alternate" hreflang="uk" href="https://skin-set.com/uk/">\n<link rel="alternate" hreflang="x-default"', 1)
+    return s
+
+
+def ukify(s):
+    """Из русской главной делает украинскую: перевод целых текстовых сегментов, гривна, ссылки."""
+    import uk_tr
+    T = uk_tr.T
+    parts = re.split(r'([<>"`\n{}\'\\])', s)
+    out = []
+    for x in parts:
+        t = x.strip()
+        if t and t in T:
+            x = x.replace(t, T[t])
+        elif re.search('[А-Яа-яЁё]', x):
+            x = re.sub(r'^(\s*)Инвентарь за ', r'\1Інвентар за ', x)
+            x = re.sub(r'^(\s*)Нож до ', r'\1Ніж до ', x)
+            x = re.sub(r'^(\s*)Перчатки до ', r'\1Рукавиці до ', x)
+        out.append(x)
+    s = "".join(out)
+    s = s.replace('<html lang="ru">', '<html lang="uk">', 1)
+    s = s.replace('<link rel="canonical" href="https://skin-set.com/">', '<link rel="canonical" href="https://skin-set.com/uk/">', 1)
+    s = s.replace('content="ru_RU"', 'content="uk_UA"').replace('<meta property="og:url" content="https://skin-set.com/">', '<meta property="og:url" content="https://skin-set.com/uk/">')
+    s = s.replace('(document.documentElement.lang||"ru").slice(0,2)', '"ru"')
+    s = s.replace('href="/" class="on" hreflang="ru">RU</a>', 'href="/" class="" hreflang="ru">RU</a>', 1)
+    s = s.replace('<a href="/uk/" class="" hreflang="uk">UK</a>', '<a href="/uk/" class="on" hreflang="uk">UK</a>', 1)
+    s = s.replace('data-cur="local" aria-pressed="true">₽<', 'data-cur="local" aria-pressed="true">₴<')
+    s = s.replace('<span class="cur" id="curSym">₽</span>', '<span class="cur" id="curSym">₴</span>')
+    for a, b, c in UK_Q:
+        s = re.sub(r'<button class="bq" data-v="' + a + r'">[^<]*</button>', '<button class="bq" data-v="' + b + '">' + c + '</button>', s, count=1)
+    s = s.replace('n.toLocaleString("de-DE",o)+" "+CUR.sym', 'n.toLocaleString(CUR.sym==="₴"?"uk-UA":"de-DE",o)+" "+CUR.sym')
+    cur = '<script>window.CUR={"sym":"₴","rate":2.2};window.TIERS=' + json.dumps(UK_TIERS, ensure_ascii=False) + ';window.LIS_PATH="en";</script>'
+    i = s.find('<script')
+    if 'window.CUR=' not in s and i > 0:
+        s = s[:i] + cur + s[i:]
+    return s
+
 def spadocs(s):
     """Скрытые страницы SPA «Как это работает» и «Где покупать» (~500 слов) повторялись в HTML каждой из ~5000 страниц.
     Оставляем их только на своих адресах; на остальных пустые обёртки (с теми же id для скриптов), а ссылки ведут на настоящие страницы."""
@@ -761,16 +813,25 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))))
+    s = uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang))))))))))))))))))))
     return s
 
 
 def main():
     n = 0
     for f in glob.glob(os.path.join(ROOT, "**/*.html"), recursive=True):
-        if "/admin/" in f: continue
+        if "/admin/" in f or "/uk/" in f: continue
         t = open(f, encoding="utf-8").read(); o = fix(t)
         if o != t: open(f, "w", encoding="utf-8").write(o); n += 1
+    os.makedirs(os.path.join(ROOT, "uk"), exist_ok=True)
+    open(os.path.join(ROOT, "uk/index.html"), "w", encoding="utf-8").write(ukify(open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()))
+    sm = os.path.join(ROOT, "sitemap.xml")
+    try:
+        x = open(sm, encoding="utf-8").read()
+        if "<loc>https://skin-set.com/uk/</loc>" not in x:
+            open(sm, "w", encoding="utf-8").write(x.replace("</urlset>", "  <url><loc>https://skin-set.com/uk/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>\n</urlset>", 1))
+    except Exception:
+        pass
     print(n, "files")
 
 

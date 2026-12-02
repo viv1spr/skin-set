@@ -414,7 +414,8 @@ TGB = {"ru": ("Розыгрыши скинов", "и авторские сеты
 def tgbanner(s):
     """Круглая кнопка Telegram-канала в правом нижнем углу с подписью про розыгрыши; старая версия вырезается при каждой сборке."""
     s = re.sub(r'<style id="tgb-css">.*?</style><a id="tgb".*?</a>(?:<script>\(\(\)=>\{const b=document\.getElementById\("tgb"\).*?</script>)?', '', s, flags=re.S)
-    s = s.replace("querySelectorAll('a[href*=\"t.me\"]')", "querySelectorAll('a[href*=\"t.me\"]:not(#tgb)')")
+    s = s.replace("querySelectorAll('a[href*=\"t.me\"]')", "querySelectorAll('a[href*=\"t.me\"]:not(#tgb):not([data-keep])')")
+    s = s.replace("querySelectorAll('a[href*=\"t.me\"]:not(#tgb)')", "querySelectorAll('a[href*=\"t.me\"]:not(#tgb):not([data-keep])')")
     if '</body>' not in s:
         return s
     ico = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.8 15.6 9.6 19c.4 0 .6-.2.8-.4l1.9-1.8 4 2.9c.7.4 1.3.2 1.5-.7l2.7-12.6c.3-1.1-.4-1.6-1.1-1.3L3.6 10.8c-1.1.4-1 1-.2 1.3l4.1 1.3 9.5-6c.4-.3.9-.1.5.2z"/></svg>'
@@ -515,10 +516,10 @@ except Exception:
 GW_END = "2026-12-31T17:00:00Z"   # итоги розыгрыша: 31 декабря 20:00 МСК, после этого баннер сам скрывается
 NY_END = "2027-01-14T00:00:00Z"   # новогоднее оформление само выключается
 GW_IMG = "https://community.akamai.steamstatic.com/economy/image/{}/256fx192f"
-GW_T = {"ru": dict(tag="Новогодний розыгрыш", t="★ Paracord Knife | Stained", s="Собери сет, опубликуй его и скинь ссылку в комментарии в Telegram", more="Как участвовать", end="Итоги 31 декабря",
+GW_T = {"ru": dict(tag="Новогодний розыгрыш", t="★ Paracord Knife | Stained", s="Собери сет, опубликуй его и скинь ссылку в комментарии в Telegram", more="Участвовать", end="Итоги 31 декабря",
                    h="Розыгрыш ножа ★ Paracord Knife | Stained", steps=["Подпишись на наш Telegram-канал", "Собери сет на сайте: выбери цвет, бюджет и закрепи скины", "Войди через Steam и нажми «Опубликовать мой сет», сайт даст ссылку", "Скинь ссылку в комментарии под постом о розыгрыше"],
                    note="Итоги 31 декабря в 20:00 по Москве. Нож отправим трейдом в Steam.", tg="Открыть пост в Telegram", build="Собрать сет", x="Закрыть"),
-        "en": dict(tag="New Year giveaway", t="★ Paracord Knife | Stained", s="Build a set, publish it and drop the link in the Telegram comments", more="How to join", end="Ends December 31",
+        "en": dict(tag="New Year giveaway", t="★ Paracord Knife | Stained", s="Build a set, publish it and drop the link in the Telegram comments", more="Join", end="Ends December 31",
                    h="Knife giveaway: ★ Paracord Knife | Stained", steps=["Subscribe to our Telegram channel", "Build a set on the site: pick a color, budget and lock the skins", "Sign in with Steam and press Publish, the site gives you a link", "Post the link in the comments under the giveaway post"],
                    note="Winner on December 31 at 17:00 UTC. The knife is sent by Steam trade.", tg="Open the Telegram post", build="Build a set", x="Close")}
 
@@ -535,10 +536,8 @@ def newyear(s):
     img = GW_IMG.format(CAT_I.get("Paracord Knife | Stained", ""))
     home = "/" if lang == "ru" else f"/{lang}/"
     steps = "".join(f"<li>{x}</li>" for x in t["steps"])
-    gw = (f'<div id="gwb" hidden><a class="gwb-in" href="#" data-gw><img src="{img}" alt="" width="64" height="48"><span class="gwb-tx"><em>🎁 {t["tag"]}</em><b>{t["t"]}</b><small>{t["s"]}</small></span>'
+    gw = (f'<div id="gwb" hidden><a class="gwb-in" href="https://t.me/sayskinset" target="_blank" rel="noopener" data-keep><img src="{img}" alt="" width="64" height="48"><span class="gwb-tx"><em>🎁 {t["tag"]}</em><b>{t["t"]}</b><small>{t["s"]}</small></span>'
           f'<span class="gwb-go">{t["more"]}</span><span class="gwb-end">{t["end"]}</span></a><button class="gwb-x" type="button" aria-label="{t["x"]}">×</button></div>'
-          f'<div id="gwm" hidden><div class="box"><img class="shot" src="/img/promo/giveaway-paracord.jpg" alt="Paracord Knife | Stained" loading="lazy"><h3>{t["h"]}</h3><ol>{steps}</ol><p>{t["note"]}</p>'
-          f'<div class="row"><a class="hudbtn" href="https://t.me/sayskinset" target="_blank" rel="noopener">{t["tg"]}</a><a class="hudbtn ghost" href="{home}" data-close>{t["build"]}</a></div></div></div>'
           '<style>#gwb{position:relative;z-index:1;display:flex;align-items:stretch;background:linear-gradient(90deg,#3a0d12,#16202e 55%,#0e2a1f);border-bottom:1px solid rgba(255,255,255,.12)}#gwb[hidden],#gwm[hidden]{display:none!important}'
           '.gwb-in{flex:1;display:flex;align-items:center;gap:14px;padding:8px 20px;color:#fff;text-decoration:none;min-width:0}.gwb-in img{width:64px;height:48px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}'
           '.gwb-tx{display:flex;flex-direction:column;min-width:0}.gwb-tx em{font:700 .68rem/1.2 var(--hud,inherit);letter-spacing:.14em;text-transform:uppercase;color:#ffd36b;font-style:normal}.gwb-tx b{font:700 1rem/1.25 var(--hud,inherit);letter-spacing:.04em}.gwb-tx small{color:#c9cdd8;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
@@ -547,20 +546,20 @@ def newyear(s):
           '#gwm{position:fixed;inset:0;z-index:3100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.7)}#gwm .box{width:min(560px,100%);max-height:92vh;overflow:auto;background:#14141b;border:1px solid rgba(255,255,255,.14);border-top:3px solid #c4161c}'
           '#gwm .shot{display:block;width:100%;height:auto}#gwm h3{margin:16px 20px 8px;font:700 1.1rem/1.25 var(--hud,inherit);text-transform:uppercase;letter-spacing:.05em;color:#fff}#gwm ol{margin:0 20px 10px;padding-left:20px;color:#d5d8e0;line-height:1.55}#gwm p{margin:0 20px 14px;color:#ffd36b;font-size:.9rem}'
           '#gwm .row{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 20px}#gwm .row .hudbtn{flex:1;min-width:170px;justify-content:center;text-align:center}'
-          '@media(max-width:700px){.gwb-in{padding:7px 12px;gap:10px}.gwb-in img{width:48px;height:36px}.gwb-tx small,.gwb-end{display:none}.gwb-tx b{font-size:.86rem}.gwb-go{padding:8px 10px;font-size:.68rem}}</style>'
-          '<script>(function(){var b=document.getElementById("gwb"),m=document.getElementById("gwm");if(!b||!m)return;if(Date.now()>Date.parse("' + GW_END + '")){b.remove();m.remove();return}'
+          '@media(max-width:700px){.gwb-in{padding:7px 12px;gap:10px}.gwb-in img{width:48px;height:36px}.gwb-tx small,.gwb-end{display:none}.gwb-tx b{font-size:.86rem}.gwb-tx em,.gwb-tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gwb-tx em{font-size:.6rem}.gwb-go{padding:8px 10px;font-size:.68rem}}</style>'
+          '<script>(function(){var b=document.getElementById("gwb");if(!b)return;if(Date.now()>Date.parse("' + GW_END + '")){b.remove();return}'
           'var k="gwb_x1";try{if(sessionStorage.getItem(k))return}catch(e){}b.hidden=false;'
-          'b.querySelector("[data-gw]").onclick=function(e){e.preventDefault();m.hidden=false};b.querySelector(".gwb-x").onclick=function(){b.hidden=true;try{sessionStorage.setItem(k,"1")}catch(e){}};'
-          'm.addEventListener("click",function(e){if(e.target===m||e.target.closest("[data-close]")&&location.pathname==="' + home + '"){if(e.target.closest("[data-close]"))e.preventDefault();m.hidden=true}})})()</script><!--/gwb-->')
+          'b.querySelector(".gwb-x").onclick=function(){b.hidden=true;try{sessionStorage.setItem(k,"1")}catch(e){}};'
+          '})()</script><!--/gwb-->')
     ny = ('<div id="ny-root" aria-hidden="true"></div><style id="ny-css">'
           'html.ny .hud{box-shadow:0 1px 0 rgba(255,255,255,.06)}html.ny .hud::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:10px;pointer-events:none;z-index:5;'
           'background:radial-gradient(circle at 10px 3px,#ff3b3b 3px,transparent 3.6px) 0 0/80px 10px,radial-gradient(circle at 30px 3px,#ffd36b 3px,transparent 3.6px) 0 0/80px 10px,radial-gradient(circle at 50px 3px,#3bd16f 3px,transparent 3.6px) 0 0/80px 10px,radial-gradient(circle at 70px 3px,#5aa8ff 3px,transparent 3.6px) 0 0/80px 10px;animation:nyG 1.6s steps(2) infinite}'
           '@keyframes nyG{50%{filter:brightness(.55) saturate(.7)}}'
-          'html.ny .logo{position:relative}html.ny .logo .ny-hat{position:absolute;left:8px;top:-8px;width:22px;height:19px;transform:rotate(-10deg);pointer-events:none;z-index:1}'
+          'html.ny .logo{position:relative}html.ny .ny-m{position:relative;display:inline-flex;flex:none}html.ny .ny-m .ny-hat{position:absolute;left:27%;top:-27%;width:73%;height:63%;transform:rotate(-10deg);pointer-events:none;z-index:1}'
           '#ny-root{position:fixed;inset:0;pointer-events:none;z-index:14}#ny-root canvas{width:100%;height:100%;display:block}'
           '@media(prefers-reduced-motion:reduce){#ny-root{display:none}html.ny .hud::after{animation:none}}</style>'
           '<script>(function(){try{if(Date.now()>Date.parse("' + NY_END + '"))return;document.documentElement.classList.add("ny");'
-          'var l=document.querySelector(".hud .logo");if(l&&!l.querySelector(".ny-hat"))l.insertAdjacentHTML("afterbegin",\'<svg class="ny-hat" viewBox="0 0 40 34"><path d="M4 26C8 12 18 3 30 4c4 0 6 3 5 7-6-3-12 1-14 15z" fill="#d91f2a"/><circle cx="35" cy="11" r="4" fill="#fff"/><rect x="1" y="24" width="24" height="8" rx="4" fill="#fff"/></svg>\');'
+          'var l=document.querySelector(".hud .logo"),mk=l&&l.querySelector("svg:not(.ny-hat),img");if(mk&&!l.querySelector(".ny-hat")){var w=document.createElement("span");w.className="ny-m";mk.parentNode.insertBefore(w,mk);w.appendChild(mk);w.insertAdjacentHTML("beforeend",\'<svg class="ny-hat" viewBox="0 0 40 34"><path d="M4 26C8 12 18 3 30 4c4 0 6 3 5 7-6-3-12 1-14 15z" fill="#d91f2a"/><circle cx="35" cy="11" r="4" fill="#fff"/><rect x="1" y="24" width="24" height="8" rx="4" fill="#fff"/></svg>\')}'
           'if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var r=document.getElementById("ny-root"),c=document.createElement("canvas");r.appendChild(c);var x=c.getContext("2d"),W,H,D=Math.min(devicePixelRatio||1,2),F=[];'
           'function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener("resize",rs);'
           'var N=innerWidth<700?35:70;for(var i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,s:.3+Math.random()*.9,w:Math.random()*6.28,o:.35+Math.random()*.5});'

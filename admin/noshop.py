@@ -512,15 +512,15 @@ try:
     CAT_I = {x["n"]: x["i"] for x in json.load(open(os.path.join(ROOT, "data/catalog.json")))}
 except Exception:
     CAT_I = {}
-GW_END = "2026-12-09T17:00:00Z"   # итоги розыгрыша: 9 декабря 20:00 МСК, после этого баннер сам скрывается
+GW_END = "2026-12-31T17:00:00Z"   # итоги розыгрыша: 31 декабря 20:00 МСК, после этого баннер сам скрывается
 NY_END = "2027-01-14T00:00:00Z"   # новогоднее оформление само выключается
 GW_IMG = "https://community.akamai.steamstatic.com/economy/image/{}/256fx192f"
-GW_T = {"ru": dict(tag="Новогодний розыгрыш", t="★ Paracord Knife | Stained", s="Собери сет, опубликуй его и скинь ссылку в комментарии в Telegram", more="Как участвовать", end="Итоги 9 декабря",
+GW_T = {"ru": dict(tag="Новогодний розыгрыш", t="★ Paracord Knife | Stained", s="Собери сет, опубликуй его и скинь ссылку в комментарии в Telegram", more="Как участвовать", end="Итоги 31 декабря",
                    h="Розыгрыш ножа ★ Paracord Knife | Stained", steps=["Подпишись на наш Telegram-канал", "Собери сет на сайте: выбери цвет, бюджет и закрепи скины", "Войди через Steam и нажми «Опубликовать мой сет», сайт даст ссылку", "Скинь ссылку в комментарии под постом о розыгрыше"],
-                   note="Итоги 9 декабря в 20:00 по Москве. Нож отправим трейдом в Steam.", tg="Открыть пост в Telegram", build="Собрать сет", x="Закрыть"),
-        "en": dict(tag="New Year giveaway", t="★ Paracord Knife | Stained", s="Build a set, publish it and drop the link in the Telegram comments", more="How to join", end="Ends December 9",
+                   note="Итоги 31 декабря в 20:00 по Москве. Нож отправим трейдом в Steam.", tg="Открыть пост в Telegram", build="Собрать сет", x="Закрыть"),
+        "en": dict(tag="New Year giveaway", t="★ Paracord Knife | Stained", s="Build a set, publish it and drop the link in the Telegram comments", more="How to join", end="Ends December 31",
                    h="Knife giveaway: ★ Paracord Knife | Stained", steps=["Subscribe to our Telegram channel", "Build a set on the site: pick a color, budget and lock the skins", "Sign in with Steam and press Publish, the site gives you a link", "Post the link in the comments under the giveaway post"],
-                   note="Winner on December 9 at 17:00 UTC. The knife is sent by Steam trade.", tg="Open the Telegram post", build="Build a set", x="Close")}
+                   note="Winner on December 31 at 17:00 UTC. The knife is sent by Steam trade.", tg="Open the Telegram post", build="Build a set", x="Close")}
 
 
 def newyear(s):
@@ -539,7 +539,7 @@ def newyear(s):
           f'<span class="gwb-go">{t["more"]}</span><span class="gwb-end">{t["end"]}</span></a><button class="gwb-x" type="button" aria-label="{t["x"]}">×</button></div>'
           f'<div id="gwm" hidden><div class="box"><img class="shot" src="/img/promo/giveaway-paracord.jpg" alt="Paracord Knife | Stained" loading="lazy"><h3>{t["h"]}</h3><ol>{steps}</ol><p>{t["note"]}</p>'
           f'<div class="row"><a class="hudbtn" href="https://t.me/sayskinset" target="_blank" rel="noopener">{t["tg"]}</a><a class="hudbtn ghost" href="{home}" data-close>{t["build"]}</a></div></div></div>'
-          '<style>#gwb{position:relative;z-index:20;display:flex;align-items:stretch;background:linear-gradient(90deg,#3a0d12,#16202e 55%,#0e2a1f);border-bottom:1px solid rgba(255,255,255,.12)}#gwb[hidden],#gwm[hidden]{display:none!important}'
+          '<style>#gwb{position:relative;z-index:1;display:flex;align-items:stretch;background:linear-gradient(90deg,#3a0d12,#16202e 55%,#0e2a1f);border-bottom:1px solid rgba(255,255,255,.12)}#gwb[hidden],#gwm[hidden]{display:none!important}'
           '.gwb-in{flex:1;display:flex;align-items:center;gap:14px;padding:8px 20px;color:#fff;text-decoration:none;min-width:0}.gwb-in img{width:64px;height:48px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}'
           '.gwb-tx{display:flex;flex-direction:column;min-width:0}.gwb-tx em{font:700 .68rem/1.2 var(--hud,inherit);letter-spacing:.14em;text-transform:uppercase;color:#ffd36b;font-style:normal}.gwb-tx b{font:700 1rem/1.25 var(--hud,inherit);letter-spacing:.04em}.gwb-tx small{color:#c9cdd8;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
           '.gwb-go{margin-left:auto;flex:none;padding:9px 16px;background:#c4161c;font:700 .78rem/1 var(--hud,inherit);letter-spacing:.1em;text-transform:uppercase}.gwb-in:hover .gwb-go{background:#e8402a}.gwb-end{flex:none;color:#ffd36b;font:600 .74rem/1 var(--hud,inherit);letter-spacing:.08em;text-transform:uppercase}'
@@ -555,8 +555,8 @@ def newyear(s):
     ny = ('<div id="ny-root" aria-hidden="true"></div><style id="ny-css">'
           'html.ny .hud{box-shadow:0 1px 0 rgba(255,255,255,.06)}html.ny .hud::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:10px;pointer-events:none;z-index:5;'
           'background:radial-gradient(circle at 10px 3px,#ff3b3b 3px,transparent 3.6px) 0 0/80px 10px,radial-gradient(circle at 30px 3px,#ffd36b 3px,transparent 3.6px) 0 0/80px 10px,radial-gradient(circle at 50px 3px,#3bd16f 3px,transparent 3.6px) 0 0/80px 10px,radial-gradient(circle at 70px 3px,#5aa8ff 3px,transparent 3.6px) 0 0/80px 10px;animation:nyG 1.6s steps(2) infinite}'
-          'html.ny .hud{position:relative}@keyframes nyG{50%{filter:brightness(.55) saturate(.7)}}'
-          'html.ny .logo{position:relative}html.ny .logo .ny-hat{position:absolute;left:-7px;top:-9px;width:26px;height:22px;transform:rotate(-18deg);pointer-events:none}'
+          '@keyframes nyG{50%{filter:brightness(.55) saturate(.7)}}'
+          'html.ny .logo{position:relative}html.ny .logo .ny-hat{position:absolute;left:8px;top:-8px;width:22px;height:19px;transform:rotate(-10deg);pointer-events:none;z-index:1}'
           '#ny-root{position:fixed;inset:0;pointer-events:none;z-index:14}#ny-root canvas{width:100%;height:100%;display:block}'
           '@media(prefers-reduced-motion:reduce){#ny-root{display:none}html.ny .hud::after{animation:none}}</style>'
           '<script>(function(){try{if(Date.now()>Date.parse("' + NY_END + '"))return;document.documentElement.classList.add("ny");'

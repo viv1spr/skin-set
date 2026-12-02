@@ -388,6 +388,8 @@ def toollinks(s):
         s = s.replace('</footer>', f'<p class="tools-ln"><a href="{t[1]}">{t[0]}</a> · <a href="{t[3]}">{t[2]}</a></p></footer>', 1)
     if 'id="tools-css"' not in s and '</head>' in s:
         s = s.replace('</head>', '<style id="tools-css">.btns .btn.fl{background:#16161d;border:1px solid var(--line2,#3a3a46);color:#fff;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}.btns .btn.fl:hover{border-color:#fff}.tools-ln{margin-top:8px}</style></head>', 1)
+    if 'id="btns-m-css"' not in s and '<div class="btns"' in s and '</head>' in s:
+        s = s.replace('</head>', '<style id="btns-m-css">@media(max-width:700px){.btns{display:flex!important;flex-direction:column;align-items:stretch;gap:10px}.btns>a,.btns>button{width:100%!important;max-width:none!important;box-sizing:border-box;margin:0!important;justify-content:center;text-align:center;display:flex;align-items:center}}</style></head>', 1)
     if 'class="btn fl"' not in s:
         m = re.search(r'(<div class="btns" style="margin-top:16px"><a class="btn p" href="[^"]*\?set=([^"&]+)">[^<]*</a>)', s)
         h1 = re.search(r'<h1>([^<]+)</h1>', s)

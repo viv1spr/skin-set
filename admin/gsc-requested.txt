@@ -1044,3 +1044,18 @@
 2026-12-01 https://skin-set.com/skiny/m249-downtown/ indexed
 2026-12-01 https://skin-set.com/skiny/negev-lionfish/ indexed
 2026-12-01 https://skin-set.com/skiny/pp-bizon-space-cat/ indexed
+2026-12-03 https://skin-set.com/blog/skolko-stoit-inventar-cs2/
+2026-12-03 https://skin-set.com/en/blog/skolko-stoit-inventar-cs2/
+2026-12-03 https://skin-set.com/blog/kak-otkryt-inventar-v-steam/ indexed
+2026-12-03 https://skin-set.com/en/blog/kak-otkryt-inventar-v-steam/
+2026-12-03 https://skin-set.com/blog/zashchita-obmena-cs2/
+2026-12-03 https://skin-set.com/en/blog/zashchita-obmena-cs2/
+2026-12-03 https://skin-set.com/blog/kak-prodat-skiny-cs2/
+2026-12-03 https://skin-set.com/en/blog/kak-prodat-skiny-cs2/
+2026-12-03 https://skin-set.com/inventar-cs2-za-5000-rubley/ indexed
+2026-12-03 https://skin-set.com/en/cs2-loadout-under-100-dollars/ indexed
+2026-12-03 https://skin-set.com/skiny/m4a4-dragon-king/ indexed
+2026-12-03 https://skin-set.com/tr/2500-tl-alti-cs2-envanteri/ indexed
+2026-12-03 https://skin-set.com/de/blog/smeshnye-i-redkie-breloki-cs2/ indexed
+2026-12-03 https://skin-set.com/en/skins/karambit-fade/ indexed
+2026-12-03 https://skin-set.com/pt/blog/samye-deshevye-nozhi-cs2/ indexed

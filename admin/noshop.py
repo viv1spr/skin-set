@@ -714,6 +714,30 @@ def ctrlbar(s):
     return s[:i] + js + s[i:]
 
 
+MOBBTN_CSS='<style id="mobbtn-css">@media(max-width:700px){.wears>small{font-size:12px!important;margin-bottom:8px!important}.wears>div{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:8px!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.wears>div::-webkit-scrollbar{display:none}.wears>div>button{flex:0 0 auto!important;min-width:92px!important;height:62px!important;padding:6px 12px!important;scroll-snap-align:start;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px}.wears>div>button>b{font-size:18px!important;line-height:1.1}.wears>div>button>small{font-size:13.5px!important;opacity:.95}.wears>div>button:last-child{margin-right:24px}.buy .csm{min-height:60px!important}.buy .csm .tx small{font-size:12.5px!important}.buy .csm .tx b{font-size:19px!important}.acts{gap:8px!important}.acts>button{min-height:50px!important;font-size:14px!important;letter-spacing:.06em}.acts>button svg{width:19px!important;height:19px!important}}</style>'
+MOBBTN_JS='<script id="mobbtn-js">(function(){if(innerWidth>700)return;let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{document.querySelectorAll(".wears>div").forEach(r=>{const b=r.querySelector("[aria-pressed=\\"true\\"]");if(b&&!r.dataset.sv){r.dataset.sv=1;r.scrollLeft=Math.max(0,b.offsetLeft-r.offsetLeft-8)}})},60)}).observe(document.body,{childList:true,subtree:true})})()</script>'
+def mobbtns(s):
+    """Phone: bigger quality chips in a horizontal scroll row, bigger buy/other/lock buttons."""
+    if 'undoBtn' not in s: return s
+    s=re.sub(r'<style id="mobbtn-css">.*?</style>','',s,flags=re.S)
+    s=re.sub(r'<script id="mobbtn-js">.*?</script>','',s,flags=re.S)
+    return s.replace('</head>',MOBBTN_CSS+'</head>',1).replace('</body>',MOBBTN_JS+'</body>',1)
+
+def keeppick(s):
+    """Remember the skin chosen via «Другой» across reloads (stored by name, restored into state.frozen)."""
+    a='state.offset={};state.frozen=null;state.hist={}}}catch(e){}'
+    if 'sv.pick' not in s and 'Object.assign(state,sv);'+a in s:
+        s=s.replace('Object.assign(state,sv);'+a,
+          'const pk=sv.pick,of=sv.offset;delete sv.pick;Object.assign(state,sv);state.offset={};state.frozen=null;state.hist={};'
+          'try{if(pk){const fz={};for(const k in pk){const s=SKINS.find(x=>x.weapon+" | "+x.skin===pk[k]);if(s)fz[k]=s.i}'
+          'if(Object.keys(fz).length)state.frozen=fz;if(of&&typeof of==="object")state.offset=of}}catch(e){}}}catch(e){}',1)
+    b='wear:state.wear,wearBy:state.wearBy}))}catch(e){}}'
+    if 'pick:(()=>' not in s and b in s:
+        s=s.replace(b,'wear:state.wear,wearBy:state.wearBy,offset:state.offset,'
+          'pick:(()=>{const o={};try{const ks=new Set([...Object.keys(state.offset||{}).filter(k=>state.offset[k]),...Object.keys(state.frozen||{})]);'
+          'for(const k of ks){if(state.locked&&state.locked[k]!=null)continue;const c=current(k);if(c&&c.s)o[k]=c.s.weapon+" | "+c.s.skin}}catch(e){}return o})()}))}catch(e){}}',1)
+    return s
+
 def dockbtns(s):
     """Кнопки «Смотреть в 3D», «Опубликовать», «Перемешать» переезжают в нижнюю плашку; «Копировать» и «Картинка сета» убраны."""
     s = re.sub(r'<style id="dockbtns-css">.*?</style>', '', s, flags=re.S)
@@ -912,7 +936,7 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))))))))
+    s = mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))))))))))
     return s
 
 

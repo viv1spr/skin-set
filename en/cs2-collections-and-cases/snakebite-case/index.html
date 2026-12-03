@@ -206,6 +206,14 @@ html{scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
 .hz :is(input,select,textarea):focus{outline:none!important;border-color:var(--ha)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ha) 22%,transparent)!important}
 .hz .lead,.hz .pg-l{border-left:2px solid var(--hl2);padding-left:14px!important}
 @media(prefers-reduced-motion:reduce){.hz :is(.eyebrow,.pg-eb)::before{animation:none}}
+</style><style id="uc-css">
+body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed,body>main:not([class])){padding-top:22px!important}
+body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed,body>main:not([class])) .crumbs{display:block!important;margin:0 0 14px!important;padding:0!important;font:400 .86rem/1.3 var(--body,sans-serif)!important;color:var(--dim,#7d786d)!important;letter-spacing:0!important;text-transform:none!important}
+body:not([data-route="home"]) .crumbs a{color:var(--soft,#b9b4a7)!important;text-decoration:none}body:not([data-route="home"]) .crumbs a:hover{color:#fff!important}
+body:not([data-route="home"]) :is(.pg-eb,.page.doc.on>.eyebrow,.fh-eyebrow,.sm-mh small,.bt-mast small,.pg>.crumbs+.pg-eb){display:none!important}
+body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed,body>main:not([class])) h1{margin-top:0!important}
+body:not([data-route="home"]) .bt-mast{padding-top:0!important;text-align:left!important}body:not([data-route="home"]) .bt-h{margin-top:0!important}
+body:not([data-route="home"]) .sm-mh{margin-top:0!important}body[data-route="feed"] aside.feed{padding-top:22px!important}
 </style></head>
 <body>
 <header class="hud">
@@ -222,7 +230,7 @@ html{scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
 <div class="faq"><h3>What drops from Snakebite Case?</h3><p>17 weapon skins. The full list with prices is on this page, from rarest to most common.</p><h3>What is the most expensive skin in Snakebite Case?</h3><p>USP-S | The Traitor, from $72 in the best wear.</p><h3>How much do Snakebite Case skins cost?</h3><p>From $0.22 (R8 Revolver | Junk Yard) up to $72. Price depends on rarity and wear (FN, MW, FT, WW, BS).</p></div>
 </main>
 <footer><p>Skinset is a fan project, not affiliated with Valve. Item names belong to their owners.</p><p class="tools-ln"><a href="/en/cs2-float-calculator/">Float calculator</a> · <a href="/en/inventory-value/">Inventory value</a></p></footer>
-<script>(()=>{const L=document.querySelector(".langs"),b=L.querySelector(".lbtn");b.onclick=e=>{e.stopPropagation();L.classList.toggle("open")};document.addEventListener("click",e=>{if(!L.contains(e.target))L.classList.remove("open")})})();</script><div class="tmenu" id="tmenu" role="menu" hidden><a href="/en/inventory-value/">Inventory value</a><a href="/en/cs2-matches/">CS2 matches</a><a href="/en/cs2-market/">CS2 market</a><a href="/en/cs2-float-calculator/">Float calculator</a><a href="/en/cs2-pro-player-skins/">Pro player skins</a><a href="/en/how-it-works/">How it works</a><a href="/en/where-to-buy/">Marketplaces</a></div><script id="tmore-js">(()=>{const b=document.getElementById("tmore"),m=document.getElementById("tmenu");if(!b||!m)return;
+<script>(()=>{const L=document.querySelector(".langs"),b=L.querySelector(".lbtn");b.onclick=e=>{e.stopPropagation();L.classList.toggle("open")};document.addEventListener("click",e=>{if(!L.contains(e.target))L.classList.remove("open")})})();</script><div class="tmenu" id="tmenu" role="menu" hidden><a href="/en/inventory-value/">Inventory value</a><a href="/en/cs2-float-calculator/">Float calculator</a><a href="/en/cs2-pro-player-skins/">Pro player skins</a><a href="/en/how-it-works/">How it works</a><a href="/en/where-to-buy/">Marketplaces</a></div><script id="tmore-js">(()=>{const b=document.getElementById("tmore"),m=document.getElementById("tmenu");if(!b||!m)return;
 const p=location.pathname;let on=false;m.querySelectorAll("a").forEach(a=>{if(p.startsWith(a.getAttribute("href"))){a.classList.add("on");on=true}});if(on)b.classList.add("on");
 const place=()=>{const r=b.getBoundingClientRect();const w=m.offsetWidth;m.style.top=(r.bottom+4)+"px";m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px"};
 const close=()=>{m.hidden=true;b.classList.remove("open");b.setAttribute("aria-expanded","false")};
@@ -247,5 +255,14 @@ const K=h=>/pro-(igrokov|player)/.test(h)?"pro":/inventar|inventory|inventarwert
 const G={pro:1,inv:2,mat:2,mkt:2,flt:2,how:3,shop:3};const as=[...m.querySelectorAll("a")].map((a,i)=>[a,i]).sort((x,y)=>((G[K(x[0].getAttribute("href")||"")]||3)-(G[K(y[0].getAttribute("href")||"")]||3))||x[1]-y[1]).map(z=>z[0]);let last=0;const frag=document.createDocumentFragment();
 as.forEach(a=>{const k=K(a.getAttribute("href")||"");const g=k?G[k]:3;if(g!==last){if(last)frag.appendChild(document.createElement("hr"));const h=document.createElement("div");h.className="xg";h.textContent=D["g"+g];frag.appendChild(h);last=g}
 const t=a.textContent.trim();a.innerHTML='<span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||I.how)+'</svg></span><span class="xt"><b></b>'+(k?'<small></small>':'')+'</span>'+(k==="pro"?'<span class="xn">NEW</span>':'');a.querySelector("b").textContent=t;if(k)a.querySelector("small").textContent=D[k];frag.appendChild(a)});
-m.innerHTML="";m.appendChild(frag);m.classList.add("mm")})();</script><script id="hud-js">(()=>{const r=document.body.dataset.route;if(r==="home")return;const sel=["main.pg",".page.doc",r==="feed"?"aside.feed":null].filter(Boolean).join(",");const f=()=>document.querySelectorAll(sel).forEach(e=>e.classList.add("hz"));f();document.addEventListener("DOMContentLoaded",f)})()</script></body>
+m.innerHTML="";m.appendChild(frag);m.classList.add("mm")})();</script><script id="hud-js">(()=>{const r=document.body.dataset.route;if(r==="home")return;const sel=["main.pg",".page.doc",r==="feed"?"aside.feed":null].filter(Boolean).join(",");const f=()=>document.querySelectorAll(sel).forEach(e=>e.classList.add("hz"));f();document.addEventListener("DOMContentLoaded",f)})()</script><script id="uc-js">(()=>{const r=document.body.dataset.route;if(r==="home")return;
+const run=()=>{const c=[...document.querySelectorAll("main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed,body>main:not([class])")].find(e=>e.offsetParent!==null||e.getBoundingClientRect().height>0);if(!c)return;
+let cr=c.querySelector(".crumbs");const h=[...c.querySelectorAll("h1")].find(e=>e.getBoundingClientRect().height>0);if(!h)return;
+if(cr&&cr.parentElement!==c){c.insertBefore(cr,c.firstChild)}if(cr&&cr.getBoundingClientRect().height>0)return;if(cr)cr.remove();
+const L=(document.documentElement.lang||"ru").slice(0,2);const home={ru:"Главная",uk:"Головна",en:"Home",de:"Start",pt:"Início",tr:"Ana sayfa",pl:"Strona główna"}[L]||"Home";
+const logo=document.querySelector(".hud .logo");const hh=logo?logo.getAttribute("href")||"/":"/";
+const bl=document.querySelector('.hud .tabs a[data-route="blog"]');const parts=[[home,hh]];
+const p=location.pathname;if(bl&&p!==bl.getAttribute("href")&&p.startsWith(bl.getAttribute("href")))parts.push([bl.textContent.trim(),bl.getAttribute("href")]);
+let t=(h.textContent||"").replace(/\s+/g," ").trim();if(bl&&p===bl.getAttribute("href"))t=bl.textContent.trim();if(r==="feed"){const fl=document.querySelector('.hud .tabs a[data-route="feed"]');if(fl)t=fl.textContent.trim()}const n=document.createElement("nav");n.className="crumbs uc";n.innerHTML=parts.map(([a,u])=>'<a href="'+u+'">'+a+'</a>').join(" › ")+" › ";const sp=document.createElement("span");sp.textContent=t.length>60?t.slice(0,58)+"…":t;n.appendChild(sp);c.insertBefore(n,c.firstChild)};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();setTimeout(run,600)})()</script></body>
 </html>

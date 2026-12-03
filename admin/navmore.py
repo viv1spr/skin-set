@@ -240,12 +240,12 @@ if __name__ == "__main__":
     main()
 
 
-UPD = {"ru": [("/ocenka-inventarya/", "Оценка инвентаря"), ("/matchi-cs2/", "Матчи CS2"), ("/rynok-cs2/", "Рынок CS2"), ("/float-kalkulyator-cs2/", "Калькулятор float")],
-       "en": [("/en/inventory-value/", "Inventory value"), ("/en/cs2-matches/", "CS2 matches"), ("/en/cs2-market/", "CS2 market"), ("/en/cs2-float-calculator/", "Float calculator")],
-       "de": [("/en/inventory-value/", "Inventarwert"), ("/en/cs2-matches/", "CS2-Matches"), ("/en/cs2-market/", "CS2-Markt"), ("/en/cs2-float-calculator/", "Float-Rechner")],
-       "pt": [("/en/inventory-value/", "Valor do inventário"), ("/en/cs2-matches/", "Partidas CS2"), ("/en/cs2-market/", "Mercado CS2"), ("/en/cs2-float-calculator/", "Calculadora de float")],
-       "tr": [("/en/inventory-value/", "Envanter değeri"), ("/en/cs2-matches/", "CS2 maçları"), ("/en/cs2-market/", "CS2 pazarı"), ("/en/cs2-float-calculator/", "Float hesaplayıcı")],
-       "pl": [("/en/inventory-value/", "Wartość ekwipunku"), ("/en/cs2-matches/", "Mecze CS2"), ("/en/cs2-market/", "Rynek CS2"), ("/en/cs2-float-calculator/", "Kalkulator float")]}
+UPD = {"ru": [("/ocenka-inventarya/", "Оценка инвентаря"), ("/float-kalkulyator-cs2/", "Калькулятор float")],
+       "en": [("/en/inventory-value/", "Inventory value"), ("/en/cs2-float-calculator/", "Float calculator")],
+       "de": [("/en/inventory-value/", "Inventarwert"), ("/en/cs2-float-calculator/", "Float-Rechner")],
+       "pt": [("/en/inventory-value/", "Valor do inventário"), ("/en/cs2-float-calculator/", "Calculadora de float")],
+       "tr": [("/en/inventory-value/", "Envanter değeri"), ("/en/cs2-float-calculator/", "Float hesaplayıcı")],
+       "pl": [("/en/inventory-value/", "Wartość ekwipunku"), ("/en/cs2-float-calculator/", "Kalkulator float")]}
 
 
 def updlink(s):

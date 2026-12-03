@@ -135,7 +135,7 @@ def brand(s):
              "publisher": {"@id": "https://skin-set.com/#org"}},
             {"@type": "Organization", "@id": "https://skin-set.com/#org", "name": "Skinset CS2", "alternateName": "skin-set.com",
              "url": "https://skin-set.com/", "logo": "https://skin-set.com/img/apple-touch-icon.png"}]}
-        import json, html as _j
+        import json as _j
         s = s.replace("</head>", '<script type="application/ld+json" id="ld-site">' + _j.dumps(ld, ensure_ascii=False) + "</script></head>", 1)
     return s
 
@@ -974,7 +974,7 @@ body:not([data-route="home"]) .scene,body:not([data-route="home"]) .scene *{disp
 .sm-nx button{background:none;border:0;color:#cfcac0;font:inherit;padding:6px;cursor:pointer;max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sm-nx button:disabled{opacity:.3}
 .sm-lt{margin:26px 0 12px;font:600 1.3rem/1 var(--hud);text-transform:uppercase;letter-spacing:.03em}
 .sm-map:fullscreen{height:100vh}
-.sm-r .n{grid-area:n}.sm-r .nm{grid-area:b}.sm-r em{grid-area:e}.sm-r .it{grid-area:i;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.sm-r .it span{width:auto!important;height:54px!important}.sm-r .it img{width:92%!important;height:46px!important}.sm-r .nm{display:flex;flex-direction:column;gap:5px;min-width:0}.sm-r .nm small{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:500 .7rem/1.2 ui-monospace,Consolas,monospace;color:#8d929c}.sm-r .nm small .lk{color:#ff6b6b}.sm-r .pl{display:inline-flex;gap:3px}.sm-r .pl i{width:11px;height:11px;border:1px solid rgba(255,255,255,.25)}
+.sm-r .n{grid-area:n;padding-top:4px}.sm-r b{font-size:1.15rem!important}.sm-r em{font-size:1.2rem!important;padding-top:2px}.sm-r .nm{grid-area:b}.sm-r em{grid-area:e}.sm-r .it{grid-area:i;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.sm-r .it span{width:auto!important;height:54px!important}.sm-r .it img{width:92%!important;height:46px!important}.sm-r .nm{display:flex;flex-direction:column;gap:5px;min-width:0}.sm-r .nm small{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font:500 .86rem/1.2 var(--body,system-ui);color:#b9bec8}.sm-r .nm small span{white-space:nowrap}.sm-r .nm small .lk{color:#ff6b6b}.sm-r .pl{display:inline-flex;gap:3px}.sm-r .pl i{width:15px;height:15px;border:1px solid rgba(255,255,255,.25)}
 
 body.sm-open #ny-root{display:none!important}.sm-map{display:none!important}.sm.open .sm-wrap{grid-template-columns:minmax(0,1fr)!important}
 .sm-mh{display:block;margin:4px 0 6px}.sm-mh small{font:500 .7rem/1 ui-monospace,Consolas,monospace;letter-spacing:.2em;color:#e6b85c}.sm-mh h1{margin:6px 0 4px;font:700 2.6rem/1 var(--hud);text-transform:uppercase}.sm-mh p{margin:0;color:#9aa1ad;font-size:.92rem}.sm-lh .sm-lt{display:none!important}.sm-lh{margin:16px 0 12px!important;justify-content:flex-end!important}
@@ -993,14 +993,14 @@ body.sm-open #ny-root{display:none!important}.sm-map{display:none!important}.sm.
 body[data-route="feed"] #feed{display:none!important}
 .sm-lt::before{display:none!important}.sm-lh{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}.sm-lh .sm-lt{margin:0}.sm-lh span{font:500 .74rem/1 ui-monospace,Consolas,monospace;color:#9aa1ad}
 .sm-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.sm-r{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"n b e" "i i i";row-gap:10px!important;gap:12px;align-items:center;padding:10px 14px;background:#14171c;border:1px solid #2a2f37;border-left:3px solid var(--c);color:inherit;text-align:left;cursor:pointer;font:inherit;transition:background .15s,border-color .15s}
+.sm-r{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"n b e" "i i i";row-gap:14px!important;padding:16px 18px!important;align-items:start!important;gap:12px;align-items:center;padding:10px 14px;background:#14171c;border:1px solid #2a2f37;border-left:3px solid var(--c);color:inherit;text-align:left;cursor:pointer;font:inherit;transition:background .15s,border-color .15s}
 .sm-r:hover{background:#1a1e24;border-color:#3a404b;border-left-color:var(--c)}
 .sm-r .n{font:600 .8rem/1 ui-monospace,Consolas,monospace;color:#6c7380}
 .sm-r b{font:600 .98rem/1.1 var(--hud);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sm-r .it{display:flex;gap:3px;min-width:0;overflow:hidden}.sm-r .it span{flex:none;width:52px;height:40px;display:grid;place-items:center;background:rgba(255,255,255,.035)}.sm-r .it img{width:48px;height:34px;object-fit:contain}
 .sm-r em{font:600 1rem/1 var(--hud);color:#ffd36a;font-style:normal;white-space:nowrap}
 .sm-more{grid-column:1/-1;padding:12px;background:none;border:1px dashed #3a404b;color:#9aa1ad;font:600 .8rem/1 var(--hud);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-@media(max-width:700px){.sm-rows{grid-template-columns:minmax(0,1fr);gap:6px}.sm-r{grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"n b e" "i i i";gap:6px 8px;padding:8px 10px}.sm-r .n{grid-area:n;font-size:.68rem}.sm-r .nm{grid-area:b}.sm-r b{font-size:.92rem}.sm-r em{grid-area:e;font-size:.92rem}.sm-r .it{grid-area:i;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.sm-r .it span{width:auto;height:44px}.sm-r .it img{width:96%;height:38px}}
+@media(max-width:700px){.sm-r{padding:12px 12px!important;row-gap:10px!important}.sm-r .nm small{font-size:.76rem!important;gap:4px 10px!important}.sm-r .pl i{width:12px!important;height:12px!important}.sm-rows{grid-template-columns:minmax(0,1fr);gap:6px}.sm-r{grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"n b e" "i i i";gap:6px 8px;padding:8px 10px}.sm-r .n{grid-area:n;font-size:.68rem}.sm-r .nm{grid-area:b}.sm-r b{font-size:.92rem}.sm-r em{grid-area:e;font-size:.92rem}.sm-r .it{grid-area:i;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.sm-r .it span{width:auto;height:44px}.sm-r .it img{width:96%;height:38px}}
 body.sm-open #tgb,body.sm-open .tgb{display:none!important}
 .sm-lead{margin:-6px 0 12px;color:var(--soft);font-size:.9rem}
 @media(max-width:700px){.sm-lh{flex-wrap:wrap;gap:10px}.sm-lh .sm-lt{font-size:1.2rem}.sm-z .sm-zt{display:none!important}.sm-l{display:none}.sm-z b{font-size:.5rem}}
@@ -1123,6 +1123,40 @@ const t=r.querySelector(".bt-tick");if(!t)return;const ru=document.documentEleme
 fetch("/data/market.json",{cache:"no-store"}).then(x=>x.ok?x.json():null).then(m=>{if(!m)return;const a=[...(m.up||[]).slice(0,3).map(x=>[x,1]),...(m.down||[]).slice(0,3).map(x=>[x,0])].sort(()=>Math.random()-.5);
 t.innerHTML='<span>'+t.dataset.l+'</span>'+a.map(([x,u])=>'<span>'+x[0].replace(/</g,"")+' ('+x[1]+') <b>'+fm(x[3])+'</b> <i class="'+(u?"u":"d")+'">'+(u?"▲ ":"▼ ")+Math.abs(x[2]).toFixed(1)+'%</i></span>').join("");t.hidden=false}).catch(()=>{})})()</script>"""
 
+
+UC_CSS = """<style id="uc-css">
+body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed,body>main:not([class])){padding-top:22px!important}
+body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed,body>main:not([class])) .crumbs{display:block!important;margin:0 0 14px!important;padding:0!important;font:400 .86rem/1.3 var(--body,sans-serif)!important;color:var(--dim,#7d786d)!important;letter-spacing:0!important;text-transform:none!important}
+body:not([data-route="home"]) .crumbs a{color:var(--soft,#b9b4a7)!important;text-decoration:none}body:not([data-route="home"]) .crumbs a:hover{color:#fff!important}
+body:not([data-route="home"]) :is(.pg-eb,.page.doc.on>.eyebrow,.fh-eyebrow,.sm-mh small,.bt-mast small,.pg>.crumbs+.pg-eb){display:none!important}
+body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed,body>main:not([class])) h1{margin-top:0!important}
+body:not([data-route="home"]) .bt-mast{padding-top:0!important;text-align:left!important}body:not([data-route="home"]) .bt-h{margin-top:0!important}
+body:not([data-route="home"]) .sm-mh{margin-top:0!important}body[data-route="feed"] aside.feed{padding-top:22px!important}
+</style>"""
+UC_JS = """<script id="uc-js">(()=>{const r=document.body.dataset.route;if(r==="home")return;
+const run=()=>{const c=[...document.querySelectorAll("main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed,body>main:not([class])")].find(e=>e.offsetParent!==null||e.getBoundingClientRect().height>0);if(!c)return;
+let cr=c.querySelector(".crumbs");const h=[...c.querySelectorAll("h1")].find(e=>e.getBoundingClientRect().height>0);if(!h)return;
+if(cr&&cr.parentElement!==c){c.insertBefore(cr,c.firstChild)}if(cr&&cr.getBoundingClientRect().height>0)return;if(cr)cr.remove();
+const L=(document.documentElement.lang||"ru").slice(0,2);const home={ru:"Главная",uk:"Головна",en:"Home",de:"Start",pt:"Início",tr:"Ana sayfa",pl:"Strona główna"}[L]||"Home";
+const logo=document.querySelector(".hud .logo");const hh=logo?logo.getAttribute("href")||"/":"/";
+const bl=document.querySelector('.hud .tabs a[data-route="blog"]');const parts=[[home,hh]];
+const p=location.pathname;if(bl&&p!==bl.getAttribute("href")&&p.startsWith(bl.getAttribute("href")))parts.push([bl.textContent.trim(),bl.getAttribute("href")]);
+let t=(h.textContent||"").replace(/\\s+/g," ").trim();if(bl&&p===bl.getAttribute("href"))t=bl.textContent.trim();if(r==="feed"){const fl=document.querySelector('.hud .tabs a[data-route="feed"]');if(fl)t=fl.textContent.trim()}const n=document.createElement("nav");n.className="crumbs uc";n.innerHTML=parts.map(([a,u])=>'<a href="'+u+'">'+a+'</a>').join(" › ")+" › ";const sp=document.createElement("span");sp.textContent=t.length>60?t.slice(0,58)+"…":t;n.appendChild(sp);c.insertBefore(n,c.firstChild)};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();setTimeout(run,600)})()</script>"""
+
+
+GONE_RE = re.compile(r'<a\b[^>]*href="(?:https://skin-set\.com)?/(?:matchi-cs2|rynok-cs2|en/cs2-matches|en/cs2-market)/[^"]*"[^>]*>.*?</a>', re.S)
+def nogone(s):
+    """Страницы «Матчи» и «Рынок» удалены — убираем все ссылки на них."""
+    if 'http-equiv="refresh"' in s: return s
+    return GONE_RE.sub('', s)
+
+def unicrumbs(s):
+    """Одинаковые хлебные крошки и позиция заголовка на всех страницах, кроме конструктора."""
+    s = re.sub(r'<style id="uc-css">.*?</style>', '', s, flags=re.S)
+    s = re.sub(r'<script id="uc-js">.*?</script>', '', s, flags=re.S)
+    if '</head>' not in s or '</body>' not in s: return s
+    return s.replace('</head>', UC_CSS + '</head>', 1).replace('</body>', UC_JS + '</body>', 1)
 
 def blogtimes(s):
     """Главная блога — «газета» в стиле Skinset (все языки)."""
@@ -1452,7 +1486,7 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = blogtimes(setmap(hudlook(grid14(variety(mysets(fitcolor(moremenu(prolinks(mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang))))))))))))))))))))))))))))))))))
+    s = nogone(unicrumbs(blogtimes(setmap(hudlook(grid14(variety(mysets(fitcolor(moremenu(prolinks(mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang))))))))))))))))))))))))))))))))))))
     return s
 
 
@@ -1460,7 +1494,9 @@ def main():
     n = 0
     for f in glob.glob(os.path.join(ROOT, "**/*.html"), recursive=True):
         if "/admin/" in f or "/uk/" in f: continue
-        t = open(f, encoding="utf-8").read(); o = fix(t)
+        t = open(f, encoding="utf-8").read()
+        if 'http-equiv="refresh"' in t[:600]: continue
+        o = fix(t)
         if o != t: open(f, "w", encoding="utf-8").write(o); n += 1
     os.makedirs(os.path.join(ROOT, "uk"), exist_ok=True)
     open(os.path.join(ROOT, "uk/index.html"), "w", encoding="utf-8").write(ukify(open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()))

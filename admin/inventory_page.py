@@ -127,7 +127,7 @@ CSS = """.iv2 h2:not(.h1)::before{content:none!important;display:none!important}
 .iv-sh{font:600 1.3rem/1.1 var(--hud)!important;letter-spacing:.02em;text-transform:uppercase;margin:0 0 12px!important}
 .iv-acc details .bd{padding:0 18px 14px;font-size:.92rem;line-height:1.6;color:#b9b4a7}.iv-acc details .bd p{margin:0}.iv-acc summary h3{margin:0!important;font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;color:inherit}
 @media(max-width:900px){.iv2-res{grid-template-columns:minmax(0,1fr)}.iv2-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.iv2-seo{grid-template-columns:1fr}}
-@media(max-width:640px){.iv2-hero{padding:22px 14px 18px}.iv-form{flex-direction:column}.iv-form button{width:100%}.iv2-sum{flex-direction:column;align-items:stretch;padding:14px}.iv2-sum .tot{font-size:2.1rem}.iv2-cta{justify-content:center}.iv2-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.iv2-grid .c{padding:10px}.iv2-grid .c img,.iv2-grid .c .ph{height:64px}}"""
+@media(max-width:640px){.iv2-hero{padding:22px 14px 18px}.iv-form{flex-direction:column}.iv-form input{flex:none;width:100%;height:52px;min-height:52px}.iv-form button{width:100%}.iv2-sum{flex-direction:column;align-items:stretch;padding:14px}.iv2-sum .tot{font-size:2.1rem}.iv2-cta{justify-content:center}.iv2-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.iv2-grid .c{padding:10px}.iv2-grid .c img,.iv2-grid .c .ph{height:64px}}"""
 
 JS = r"""(function(){var PX=window.IVPX||"",L=window.IVL,RATE=window.IVRATE,CUR=window.IVCUR,API="https://auth.skin-set.com/invp?id=";
 var W={"Factory New":"FN","Minimal Wear":"MW","Field-Tested":"FT","Well-Worn":"WW","Battle-Scarred":"BS"};

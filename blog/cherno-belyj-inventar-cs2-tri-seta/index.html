@@ -863,6 +863,70 @@ html{scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
 .hz :is(input,select,textarea):focus{outline:none!important;border-color:var(--ha)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ha) 22%,transparent)!important}
 .hz .lead,.hz .pg-l{border-left:2px solid var(--hl2);padding-left:14px!important}
 @media(prefers-reduced-motion:reduce){.hz :is(.eyebrow,.pg-eb)::before{animation:none}}
+</style><style id="sm-css">
+.sm{position:relative;margin:4px 0 26px}
+.sm-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.sm.open .sm-wrap{grid-template-columns:minmax(0,1fr) 380px}
+.sm-map{position:relative;height:620px;overflow:hidden;background:#0f1216 url(/img/maps/dust2.jpg) center/cover;border:1px solid #2a2f37}
+.sm-map::before{content:"";position:absolute;inset:0;background:rgba(10,12,15,.87);z-index:0}
+.sm-map::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/40px 40px}
+.sm-in{position:absolute;inset:0;z-index:1;transform-origin:50% 50%;transition:transform .25s}
+.sm-z{position:absolute;border:1px dashed color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent);transition:opacity .2s,background .2s}
+.sm-z b{position:absolute;left:8px;top:6px;font:600 .7rem/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--c)}
+.sm-z span{position:absolute;right:6px;top:5px;font:600 .68rem/1 var(--hud);letter-spacing:.06em;padding:3px 6px;background:var(--c);color:#fff}
+.sm-p{position:absolute;z-index:2;transform:translate(-50%,-50%);border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent);border:0;padding:0;cursor:pointer;transition:transform .15s,opacity .2s}
+.sm-p:hover{transform:translate(-50%,-50%) scale(1.35);z-index:4}
+.sm-p.top{border:2px solid #fff}
+.sm-p.on{transform:translate(-50%,-50%) scale(1.5);border:2px solid #fff;box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 35%,transparent),0 0 0 16px color-mix(in srgb,var(--c) 12%,transparent);z-index:5}
+.sm-l{position:absolute;z-index:3;transform:translate(14px,-50%);white-space:nowrap;pointer-events:none;font:600 .76rem/1 var(--hud);letter-spacing:.05em;background:rgba(0,0,0,.78);padding:4px 7px;border-left:2px solid var(--c);color:#fff;transition:opacity .2s}
+.sm-l.lft{transform:translate(calc(-100% - 14px),-50%);border-left:0;border-right:2px solid var(--c)}
+.sm-l em{font-style:normal;color:#ff6b6b;margin-left:5px}
+.sm-tip{position:absolute;z-index:6;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));padding:5px 8px;background:#000;border:1px solid var(--c);font:600 .76rem/1.2 var(--hud);white-space:nowrap}
+.sm-tip small{display:block;color:#ffd36a;font-size:.7rem}
+.sm.sel .sm-z:not(.on),.sm.sel .sm-p:not(.zon),.sm.sel .sm-l:not(.zon){opacity:.18}
+.sm.sel .sm-z.on{background:color-mix(in srgb,var(--c) 15%,transparent);border-style:solid}
+.sm-hd{position:absolute;left:18px;top:14px;z-index:3;pointer-events:none}
+.sm-hd small{font:500 .7rem/1 ui-monospace,Consolas,monospace;letter-spacing:.2em;color:#e6b85c}
+.sm-hd p{margin:6px 0 0;color:#9aa1ad;font-size:.84rem;max-width:380px}
+.sm-ctl{position:absolute;right:12px;top:12px;z-index:3;display:flex;flex-direction:column;gap:4px}
+.sm-ctl button{width:34px;height:34px;display:grid;place-items:center;background:rgba(0,0,0,.72);border:1px solid #2a2f37;color:#fff;font:600 1.05rem/1 var(--hud);cursor:pointer}
+.sm-ctl button:hover{border-color:#e6b85c}
+.sm-flt{position:absolute;left:14px;bottom:14px;z-index:3;display:flex;flex-wrap:wrap;gap:6px}
+.sm-flt button{padding:8px 12px;background:rgba(0,0,0,.72);border:1px solid #2a2f37;color:#fff;font:600 .72rem/1 var(--hud);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.sm-flt button.on{border-color:#e6b85c;color:#e6b85c}
+.sm-hint{position:absolute;right:12px;bottom:14px;z-index:3;font:500 .7rem/1 ui-monospace,Consolas,monospace;color:#9aa1ad;background:rgba(0,0,0,.72);padding:8px 10px;border:1px solid #2a2f37}
+.sm-pn{display:none;flex-direction:column;height:620px;background:#111318;border:1px solid var(--c,#c4161c);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.sm.open .sm-pn{display:flex}
+.sm-ph{position:relative;padding:14px 16px 12px;border-bottom:1px solid #2a2f37}
+.sm-ph small{font:500 .64rem/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--c);filter:brightness(1.3)}
+.sm-x{position:absolute;right:10px;top:10px;width:30px;height:30px;display:grid;place-items:center;background:none;border:1px solid #2a2f37;color:#fff;font-size:1.1rem;cursor:pointer}
+.sm-nm{display:flex;align-items:center;gap:10px;margin-top:10px}
+.sm-av{flex:none;width:38px;height:38px;display:grid;place-items:center;background:var(--c);color:#fff;font:700 1.1rem/1 var(--hud);overflow:hidden}.sm-av img{width:100%;height:100%;object-fit:cover}
+.sm-nm b{display:block;font:700 1.45rem/1.05 var(--hud);letter-spacing:.03em;word-break:break-all}.sm-nm em{font-style:normal;font-size:.8rem;color:#9aa1ad}
+.sm-pal{position:absolute;right:16px;bottom:14px;display:flex;gap:4px}.sm-pal i{width:16px;height:16px;border:1px solid rgba(255,255,255,.25)}
+.sm-art{position:relative;flex:none;height:118px;overflow:hidden;background:radial-gradient(55% 70% at 45% 55%,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%)}
+.sm-art .k{position:absolute;left:6%;top:4%;width:50%;height:92%;object-fit:contain;transform:rotate(-10deg);filter:drop-shadow(0 14px 14px rgba(0,0,0,.6))}
+.sm-art .g{position:absolute;right:8%;top:10%;width:32%;height:80%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}
+.sm-its{flex:1;min-height:0;overflow:auto;padding:6px 10px}
+.sm-it{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:3px 8px;margin-bottom:3px;background:rgba(255,255,255,.025);border-left:2px solid var(--r);color:inherit;text-decoration:none}
+.sm-it:hover{background:rgba(255,255,255,.06)}
+.sm-it img{width:54px;height:34px;object-fit:contain}
+.sm-it small{display:block;font:500 .58rem/1.2 ui-monospace,Consolas,monospace;color:#6c7380;letter-spacing:.1em;text-transform:uppercase}
+.sm-it b{display:block;font:600 .9rem/1.15 var(--hud);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm-it em{font:600 .86rem/1 var(--hud);color:#ffd36a;font-style:normal;white-space:nowrap}
+.sm-ft{display:grid;grid-template-columns:auto 1fr 38px 38px;gap:6px;align-items:center;padding:10px 12px;border-top:1px solid #2a2f37}
+.sm-ft small{display:block;font-size:.58rem;color:#9aa1ad;letter-spacing:.12em;text-transform:uppercase}.sm-ft b{display:block;font:700 1.2rem/1 var(--hud);color:#ffd36a;white-space:nowrap}
+.sm-ft a,.sm-ft button{height:38px;display:grid;place-items:center;border:1px solid #2a2f37;background:none;color:#fff;font:600 .74rem/1 var(--hud);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.sm-ft a.o{background:#c4161c;border-color:#c4161c}.sm-ft .lk{color:#ff6b6b}.sm-ft .lk.on{background:#ff6b6b;color:#111}.sm-ft .ok{border-color:#22c55e;color:#86efac}
+.sm-nx{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-top:1px solid #2a2f37;font:500 .7rem/1 ui-monospace,Consolas,monospace;color:#9aa1ad}
+.sm-nx button{background:none;border:0;color:#cfcac0;font:inherit;padding:6px;cursor:pointer;max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sm-nx button:disabled{opacity:.3}
+.sm-lt{margin:26px 0 12px;font:600 1.3rem/1 var(--hud);text-transform:uppercase;letter-spacing:.03em}
+.sm-map:fullscreen{height:100vh}
+body.sm-open #tgb,body.sm-open .tgb{display:none!important}
+.sm-lead{margin:-6px 0 12px;color:var(--soft);font-size:.9rem}
+@media(max-width:900px){.sm.open .sm-wrap{grid-template-columns:minmax(0,1fr)}.sm-map{height:440px}
+.sm-pn{position:fixed;left:0;right:0;bottom:0;z-index:420;height:min(82vh,640px);border-width:1px 0 0}
+.sm-hd p{display:none}.sm-hint{display:none}.sm-l{font-size:.66rem}}
 </style></head>
 <body>
 <div class="scene night" id="scene" aria-hidden="true">
@@ -2084,5 +2148,58 @@ sv.addEventListener("click",()=>{const x=snap();if(!x.items.length)return;const 
 hb.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();show()});badge();
 try{if(/[?&]my=1/.test(location.search))show()}catch(e){}sync();return true}
 let n=0;(function go(){if(mount()||++n>60)return;setTimeout(go,150)})();
-})()</script><script id="hud-js">(()=>{const r=document.body.dataset.route;if(r==="home")return;const sel=["main.pg",".page.doc",r==="feed"?"aside.feed":null].filter(Boolean).join(",");const f=()=>document.querySelectorAll(sel).forEach(e=>e.classList.add("hz"));f();document.addEventListener("DOMContentLoaded",f)})()</script></body>
+})()</script><script id="hud-js">(()=>{const r=document.body.dataset.route;if(r==="home")return;const sel=["main.pg",".page.doc",r==="feed"?"aside.feed":null].filter(Boolean).join(",");const f=()=>document.querySelectorAll(sel).forEach(e=>e.classList.add("hz"));f();document.addEventListener("DOMContentLoaded",f)})()</script><script id="sm-js">(()=>{if(document.body.dataset.route!=="feed")return;
+const ZN=[{k:"red",n:"A SITE",t:"Красные",c:"#d0202a",x:72,y:24,w:24,h:30},{k:"blue",n:"B SITE",t:"Синие",c:"#2f5fe0",x:4,y:20,w:24,h:30},{k:"purple",n:"MID",t:"Фиолетовые",c:"#7a3ad0",x:38,y:30,w:22,h:26},{k:"gold",n:"LONG",t:"Золото и оранж",c:"#d9a520",x:72,y:62,w:24,h:32},{k:"green",n:"T SPAWN",t:"Зелёные",c:"#1f9d5b",x:38,y:66,w:22,h:28},{k:"pink",n:"CT",t:"Розовые",c:"#e0479a",x:4,y:60,w:22,h:30},{k:"teal",n:"SHORT",t:"Бирюза",c:"#0fb5b9",x:51,y:6,w:18,h:20},{k:"mono",n:"TUNNELS",t:"Ч/Б и серые",c:"#9aa0aa",x:28,y:6,w:20,h:20}];
+const hsl=h=>{const n=parseInt((h||"#888").slice(1),16);let r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let H=0,S=0;if(mx!==mn){const d=mx-mn;S=l>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return[H,S,l]};
+const zoneOf=f=>{const cs=(f.colors||[]).filter(Boolean);let pick=cs[0]||"#888";for(const c of cs){const[,s,l]=hsl(c);if(s>.25&&l>.12&&l<.9){pick=c;break}}const[h,s,l]=hsl(pick);if(s<.25||l<.12||l>.9)return"mono";if(h<15||h>=345)return"red";if(h<65)return"gold";if(h<165)return"green";if(h<200)return"teal";if(h<255)return"blue";if(h<295)return"purple";return"pink"};
+const hash=s=>{let h=2166136261;for(const ch of String(s))h=Math.imul(h^ch.charCodeAt(0),16777619);return(h>>>0)/4294967295};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const skin=it=>{if(typeof SKINS==="undefined")return null;if(it.n){const k=SKINS.find(x=>(x.weapon.replace("★ ","")+" | "+x.skin)===it.n);if(k)return k}return SKINS[it.i]||null};
+const LBL={knife:"Нож",gloves:"Перчатки",ak:"AK-47",m4:"M4A4",m4s:"M4A1-S",awp:"AWP",deagle:"Desert Eagle",usp:"USP-S",glock:"Glock-18"};
+const RC=t=>["#b0c3d9","#5e98d9","#4b69ff","#8847ff","#d32ce6","#eb4b4b","#e4ae39"][Math.max(0,Math.min(6,(t||3)+1))];
+const money=r=>{try{return fmtMoney(r)}catch(e){return Math.round(r).toLocaleString("ru-RU")+" ₽"}};
+const sum=f=>(f.items||[]).reduce((a,it)=>{const s=skin(it);return a+((s&&s.priceRub)||0)},0);
+const feedEl=document.getElementById("feed");if(!feedEl)return;
+const root=document.createElement("section");root.className="sm";
+root.innerHTML='<p class="sm-lead">Сеты разложены по зонам Dust II по цвету. Чем больше точка — тем больше лайков. Нажми на точку, чтобы посмотреть сет.</p><div class="sm-wrap"><div class="sm-map"><div class="sm-in"></div><div class="sm-hd"><small></small></div><div class="sm-ctl"><button data-z="1" aria-label="Приблизить">+</button><button data-z="-1" aria-label="Отдалить">−</button><button data-fs aria-label="Во весь экран">⤢</button></div><div class="sm-flt"><button class="on" data-f="all">Все</button><button data-f="top">Топ-10</button><button data-f="new">Новые</button><button data-f="cheap">До 50 000 ₽</button></div><div class="sm-hint">наведи на точку — увидишь ник</div></div><aside class="sm-pn" aria-live="polite"></aside></div><h2 class="sm-lt">Все сеты списком</h2>';
+feedEl.parentNode.insertBefore(root,feedEl);
+const map=root.querySelector(".sm-map"),inn=root.querySelector(".sm-in"),pn=root.querySelector(".sm-pn");
+let LIST=[],FLT="all",ZOOM=1,SEL=null,sig="";
+const visible=()=>{let a=LIST.slice();if(FLT==="top")a=a.slice().sort((x,y)=>(y.likes||0)-(x.likes||0)).slice(0,10);if(FLT==="new")a=a.filter(f=>Date.now()-(f.createdAt||0)<7*864e5);if(FLT==="cheap")a=a.filter(f=>sum(f)<=50000);return a};
+function draw(){const all=typeof FEED!=="undefined"?FEED.filter(f=>f&&!f._demo&&f.items&&f.items.length):[];LIST=all;const vis=visible();const byZ={};ZN.forEach(z=>byZ[z.k]=[]);all.forEach(f=>{f._z=zoneOf(f);(byZ[f._z]||byZ.mono).push(f)});
+root.querySelector(".sm-hd small").textContent="DUST II · "+all.length+" "+(all.length%10===1&&all.length%100!==11?"СЕТ":(all.length%10>=2&&all.length%10<=4&&(all.length%100<10||all.length%100>=20))?"СЕТА":"СЕТОВ");
+let h="";for(const z of ZN){const n=byZ[z.k].length;h+='<div class="sm-z" data-z="'+z.k+'" style="--c:'+z.c+';left:'+z.x+'%;top:'+z.y+'%;width:'+z.w+'%;height:'+z.h+'%"><b>'+z.n+'</b><span>'+z.t+' · '+n+'</span></div>'}
+for(const z of ZN){const fs=byZ[z.k].filter(f=>vis.includes(f));const top=fs.slice().sort((a,b)=>(b.likes||0)-(a.likes||0))[0];
+fs.forEach((f,i)=>{const id=f._id||String(i);const hx=hash(id),hy=hash(id+"y");const px=z.x+1.5+hx*(z.w-3),py=z.y+5+hy*(z.h-8);const sz=Math.min(30,10+Math.sqrt(f.likes||0)*3);
+h+='<button class="sm-p'+(f===top?" top":"")+(SEL===f?" on":"")+(SEL&&SEL._z===z.k?" zon":"")+'" data-id="'+esc(id)+'" style="--c:'+z.c+';left:'+px+'%;top:'+py+'%;width:'+sz+'px;height:'+sz+'px" aria-label="'+esc(f.name||"Игрок")+'"></button>';
+if(f===top)h+='<span class="sm-l'+(SEL&&SEL._z===z.k?" zon":"")+(px>78?" lft":"")+'" style="--c:'+z.c+';left:'+px+'%;top:'+py+'%">'+esc((f.name||"Игрок").slice(0,16))+'<em>♥'+(f.likes||0)+'</em></span>'})}
+inn.innerHTML=h;root.classList.toggle("sel",!!SEL);if(SEL)inn.querySelectorAll('.sm-z[data-z="'+SEL._z+'"]').forEach(e=>e.classList.add("on"));inn.style.transform="scale("+ZOOM+")"}
+function zoneList(f){return LIST.filter(x=>x._z===f._z).sort((a,b)=>(b.likes||0)-(a.likes||0))}
+function openSet(f){SEL=f;const z=ZN.find(q=>q.k===f._z)||ZN[0];const zl=zoneList(f),pos=zl.indexOf(f);
+const its=(f.items||[]).map(it=>({it,s:skin(it)})).filter(x=>x.s);const kn=its.find(x=>x.it.slot==="knife"),gl=its.find(x=>x.it.slot==="gloves");
+const idx=FEED.indexOf(f);const ago=(()=>{const d=Date.now()-(f.createdAt||0);const hh=Math.floor(d/36e5);return hh<1?"только что":hh<24?hh+" ч назад":Math.floor(hh/24)+" д назад"})();
+const liked=(()=>{try{return JSON.parse(localStorage.getItem("skinset_liked")||"[]").includes(f._id)}catch(e){return false}})();
+pn.style.setProperty("--c",z.c);
+pn.innerHTML='<div class="sm-ph"><button class="sm-x" aria-label="Закрыть">×</button><small>'+z.n+' · '+z.t.toUpperCase()+' · '+(pos+1)+' из '+zl.length+'</small><div class="sm-nm"><span class="sm-av">'+(f._ava?'<img src="'+esc(f._ava)+'" alt="">':esc((f.name||"И")[0].toUpperCase()))+'</span><div><b>'+esc(f.name||"Игрок")+'</b><em>♥ '+(f.likes||0)+' · '+ago+'</em></div></div><div class="sm-pal">'+(f.colors||[]).slice(0,2).map(c=>'<i style="background:'+esc(c)+'"></i>').join("")+'</div></div>'
++'<div class="sm-art">'+(kn&&kn.s.img?'<img class="k" src="'+esc(kn.s.img)+'" alt="">':"")+(gl&&gl.s.img?'<img class="g" src="'+esc(gl.s.img)+'" alt="">':"")+'</div>'
++'<div class="sm-its">'+its.map(({it,s})=>'<div class="sm-it" style="--r:'+RC(s.tier)+'">'+(s.img?'<img src="'+esc(s.img)+'" alt="" loading="lazy">':'<i></i>')+'<div><small>'+esc(LBL[it.slot]||s.weapon.replace("★ ",""))+'</small><b title="'+esc(s.skin)+'">'+esc(s.skin)+'</b></div><em>'+(s.priceRub?money(s.priceRub):"—")+'</em></div>').join("")+'</div>'
++'<div class="sm-ft"><div><small>Весь сет</small><b>≈ '+money(sum(f))+'</b></div><a class="o" href="/?s='+encodeURIComponent(f._id||"")+'&a=view">Открыть</a><button class="lk'+(liked?" on":"")+'" aria-label="Лайк">♥</button><button class="sh" aria-label="Поделиться">↗</button></div>'
++'<div class="sm-nx"><button data-nx="-1" '+(pos<=0?"disabled":"")+'>‹ '+esc(pos>0?(zl[pos-1].name||"Игрок"):"")+'</button><span>'+(pos+1)+' / '+zl.length+' в зоне</span><button data-nx="1" '+(pos>=zl.length-1?"disabled":"")+'>'+esc(pos<zl.length-1?(zl[pos+1].name||"Игрок"):"")+' ›</button></div>';
+root.classList.add("open");document.body.classList.add("sm-open");draw();
+pn.querySelector(".sm-x").onclick=close;
+pn.querySelectorAll("[data-nx]").forEach(b=>b.onclick=()=>{const n=zl[pos+(+b.dataset.nx)];if(n)openSet(n)});
+pn.querySelector(".lk").onclick=e=>{const card=feedEl.querySelector('[data-like="'+(f._id||"")+'"]');if(card){card.click();setTimeout(()=>{e.target.classList.toggle("on");pn.querySelector(".sm-nm em").textContent="♥ "+(f.likes||0)+" · "+ago;draw()},50)}};
+pn.querySelector(".sh").onclick=e=>{const u=location.origin+"/?s="+encodeURIComponent(f._id||"");const done=()=>{e.target.classList.add("ok");e.target.textContent="✓";setTimeout(()=>{e.target.classList.remove("ok");e.target.textContent="↗"},1400)};try{navigator.clipboard.writeText(u).then(done,done)}catch(x){done()}};
+if(innerWidth<=900)document.body.style.overflow="hidden"}
+function close(){SEL=null;root.classList.remove("open");document.body.classList.remove("sm-open");document.body.style.overflow="";draw()}
+inn.addEventListener("click",e=>{const p=e.target.closest(".sm-p");if(p){const f=LIST.find(x=>(x._id||"")===p.dataset.id);if(f)openSet(f);return}if(SEL)close()});
+let tip=null;inn.addEventListener("mouseover",e=>{const p=e.target.closest(".sm-p");if(!p)return;const f=LIST.find(x=>(x._id||"")===p.dataset.id);if(!f)return;tip=tip||document.createElement("div");tip.className="sm-tip";tip.style.setProperty("--c",p.style.getPropertyValue("--c"));tip.style.left=p.style.left;tip.style.top=p.style.top;tip.innerHTML=esc(f.name||"Игрок")+' <span style="color:#ff6b6b">♥'+(f.likes||0)+'</span><small>≈ '+money(sum(f))+'</small>';inn.appendChild(tip)});
+inn.addEventListener("mouseout",e=>{if(tip&&e.target.closest(".sm-p"))tip.remove()});
+root.querySelector(".sm-ctl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.fs!=null){try{document.fullscreenElement?document.exitFullscreen():map.requestFullscreen()}catch(x){}return}ZOOM=Math.max(1,Math.min(2.5,ZOOM+(+b.dataset.z)*.5));inn.style.transform="scale("+ZOOM+")"});
+let drag=null;map.addEventListener("pointerdown",e=>{if(ZOOM<=1||e.target.closest("button"))return;drag={x:e.clientX,y:e.clientY,o:(inn.style.transformOrigin||"50% 50%").split(" ").map(parseFloat)}});
+addEventListener("pointermove",e=>{if(!drag)return;const r=map.getBoundingClientRect();const ox=drag.o[0]-(e.clientX-drag.x)/r.width*100/ZOOM,oy=drag.o[1]-(e.clientY-drag.y)/r.height*100/ZOOM;inn.style.transformOrigin=Math.max(0,Math.min(100,ox))+"% "+Math.max(0,Math.min(100,oy))+"%"});addEventListener("pointerup",()=>drag=null);
+root.querySelector(".sm-flt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;FLT=b.dataset.f;root.querySelectorAll(".sm-flt button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&SEL)close()});
+setInterval(()=>{if(typeof FEED==="undefined")return;const s=FEED.length+":"+FEED.map(f=>(f._id||"")+(f.likes||0)).join(",");if(s!==sig){sig=s;draw()}},700);
+})()</script></body>
 </html>

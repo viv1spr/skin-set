@@ -716,6 +716,16 @@ def ctrlbar(s):
 
 MOBBTN_CSS='<style id="mobbtn-css">@media(max-width:700px){.wears>small{font-size:11px!important;margin-bottom:6px!important}.wears>div{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.wears>div::-webkit-scrollbar{display:none}.wears>div>button{flex:0 0 auto!important;min-width:68px!important;height:46px!important;padding:4px 10px!important;scroll-snap-align:start;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:2px}.wears>div>button>b{font-size:15px!important;line-height:1.1}.wears>div>button>small{font-size:11.5px!important}.wears>div>button:last-child{margin-right:20px}.info .buy a.csm,.buy a.csm.csm{height:50px!important;min-height:50px!important;box-sizing:border-box}.acts{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important}.acts>button{width:auto!important;min-width:0!important;flex:none!important;height:42px!important;min-height:42px!important;font-size:11.5px!important;padding:0 4px!important;display:flex!important;align-items:center;justify-content:center;gap:5px;white-space:nowrap}.acts>button svg{width:16px!important;height:16px!important;flex:none}}</style>'
 MOBBTN_JS='<script id="mobbtn-js">(function(){if(innerWidth>700)return;let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{document.querySelectorAll(".wears>div").forEach(r=>{const b=r.querySelector("[aria-pressed=\\"true\\"]");if(b&&!r.dataset.sv){r.dataset.sv=1;r.scrollLeft=Math.max(0,b.offsetLeft-r.offsetLeft-8)}})},60)}).observe(document.body,{childList:true,subtree:true})})()</script>'
+def prolinks(s):
+    """«Скины про-игроков» в меню «Ещё»."""
+    if '/skiny-pro-igrokov/"' in s.split('id="tmenu"')[-1][:400] or '/en/cs2-pro-player-skins/"' in s.split('id="tmenu"')[-1][:400]: return s
+    i = s.find('<div class="tmenu" id="tmenu" role="menu" hidden>')
+    if i < 0: return s
+    j = i + len('<div class="tmenu" id="tmenu" role="menu" hidden>')
+    ru = 'href="/ocenka-inventarya/"' in s[j:j+300] or 'lang="ru"' in s[:300]
+    a = '<a href="/skiny-pro-igrokov/">Скины про-игроков</a>' if ru else '<a href="/en/cs2-pro-player-skins/">Pro player skins</a>'
+    return s[:j] + a + s[j:]
+
 def mobbtns(s):
     """Phone: bigger quality chips in a horizontal scroll row, bigger buy/other/lock buttons."""
     if 'undoBtn' not in s: return s
@@ -940,7 +950,7 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))))))))))
+    s = prolinks(mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang))))))))))))))))))))))))))
     return s
 
 

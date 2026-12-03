@@ -19,6 +19,7 @@ jobs:
       - run: python3 admin/color_pages_i18n.py
       - run: python3 admin/price_pages.py
       - run: python3 admin/group_pages.py
+      - run: python3 admin/pros_page.py
       - run: python3 admin/float_calc.py
       - run: python3 admin/inventory_page.py
       - run: python3 admin/skin_images.py

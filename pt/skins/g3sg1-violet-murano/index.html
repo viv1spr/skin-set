@@ -100,13 +100,42 @@
 }#srcNote{display:none!important}</style><style id="grid14-css">
 body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,main.wkm,.page.doc),
 body:not([data-route="home"])>main:not([class]),body:not([data-route="home"])>main[class=""],
-body[data-route="feed"] aside.feed{max-width:1448px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box!important}
+body[data-route="feed"] aside.feed{max-width:1048px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box!important}
 body:not([data-route="home"]) main article.wk{max-width:none!important}
-body[data-route="blog"] .post-cols{grid-template-columns:minmax(0,1fr) 340px!important;gap:48px!important}
+body[data-route="feed"] .feed-list{gap:16px!important}
+body[data-route="feed"] .fs{display:flex!important;flex-direction:column;padding:0!important;overflow:hidden}
+body[data-route="feed"] .fs .row{padding:12px 14px 0!important;margin-bottom:10px!important}
+body[data-route="feed"] .fs .thumbs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:0 14px!important}
+body[data-route="feed"] .fs .thumbs>div{width:auto!important;min-width:0!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;height:70px!important;display:grid!important;place-items:center;background:radial-gradient(60% 60% at 50% 60%,color-mix(in srgb,var(--c0) 26%,transparent),transparent 72%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/8px 8px!important;border:1px solid var(--line)!important;border-bottom:3px solid var(--c0)!important}
+body[data-route="feed"] .fs .thumbs>div img{width:86%!important;height:58px!important;object-fit:contain!important;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+body[data-route="feed"] .fs .thumbs>div:first-child{grid-column:1/-1;height:170px!important}
+body[data-route="feed"] .fs .thumbs>div:first-child img{width:78%!important;height:150px!important;filter:drop-shadow(0 14px 16px rgba(0,0,0,.65))}
+body[data-route="feed"] .fs .nm{padding:10px 14px 14px!important;margin-top:auto}
+body[data-route="feed"] .fs .who{font:600 1.05rem/1 var(--hud)!important;letter-spacing:.04em}
+body[data-route="blog"] .post-cols{grid-template-columns:minmax(0,1fr) 280px!important;gap:36px!important}
 body[data-route="blog"] .post-cols .post-body{max-width:none!important}
-body[data-route="blog"] .page.doc>.post-cover,body[data-route="blog"] .page.doc>.lead{max-width:calc(100% - 388px)!important;width:100%!important}
+body[data-route="blog"] .page.doc>.post-cover,body[data-route="blog"] .page.doc>.lead{max-width:calc(100% - 316px)!important;width:100%!important}
 body[data-route="blog"] .post-cover img{max-height:440px;width:auto}
 @media(max-width:980px){body[data-route="blog"] .post-cols{grid-template-columns:1fr!important}body[data-route="blog"] .page.doc>.post-cover,body[data-route="blog"] .page.doc>.lead{max-width:none!important}}
+
+/* --- визуал страниц (не конструктор) --- */
+body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed),body:not([data-route="home"])>main:not([class]){position:relative;isolation:isolate}
+body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed)::before,body:not([data-route="home"])>main:not([class])::before{content:"";position:absolute;left:0;right:0;top:0;height:300px;z-index:-1;pointer-events:none;
+ background:radial-gradient(520px 240px at 8% 20%,color-mix(in srgb,var(--pick,#c4161c) 34%,transparent),transparent 72%),radial-gradient(420px 220px at 92% 0%,rgba(110,40,200,.16),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.04),transparent 85%);
+ -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed)::after,body:not([data-route="home"])>main:not([class])::after{content:"";position:absolute;left:8px;right:8px;top:8px;height:34px;z-index:-1;pointer-events:none;
+ background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)) left top/26px 2px no-repeat,linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)) left top/2px 26px no-repeat,
+ linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)) right top/26px 2px no-repeat,linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)) right top/2px 26px no-repeat}
+:is(body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,body[data-route="feed"] aside.feed),body:not([data-route="home"])>main:not([class])) h1{text-shadow:0 0 40px color-mix(in srgb,var(--pick,#c4161c) 35%,transparent),0 2px 0 rgba(0,0,0,.4)}
+:is(body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,body[data-route="feed"] aside.feed),body:not([data-route="home"])>main:not([class])) h2:not(.h1){display:flex;align-items:center;gap:14px}
+:is(body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,body[data-route="feed"] aside.feed),body:not([data-route="home"])>main:not([class])) h2:not(.h1)::after{content:"";flex:1;height:1px;min-width:30px;background:linear-gradient(90deg,var(--line2,rgba(255,255,255,.2)),transparent)}
+:is(body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,body[data-route="feed"] aside.feed),body:not([data-route="home"])>main:not([class])) table{border-collapse:collapse;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid var(--line)}
+:is(body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,body[data-route="feed"] aside.feed),body:not([data-route="home"])>main:not([class])) th{background:rgba(255,255,255,.05);font:500 .74rem/1.2 var(--hud)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+:is(body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,body[data-route="feed"] aside.feed),body:not([data-route="home"])>main:not([class])) tbody tr{transition:background .15s}:is(body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,body[data-route="feed"] aside.feed),body:not([data-route="home"])>main:not([class])) tbody tr:hover{background:color-mix(in srgb,var(--pick,#c4161c) 9%,transparent)}
+:is(body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,body[data-route="feed"] aside.feed),body:not([data-route="home"])>main:not([class])) details{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line);border-left:3px solid transparent;transition:border-color .15s,background .15s}
+:is(body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,body[data-route="feed"] aside.feed),body:not([data-route="home"])>main:not([class])) details:hover{border-color:var(--line2)}:is(body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,body[data-route="feed"] aside.feed),body:not([data-route="home"])>main:not([class])) details[open]{border-left-color:var(--pick,#c4161c);background:linear-gradient(180deg,color-mix(in srgb,var(--pick,#c4161c) 8%,transparent),rgba(255,255,255,.015))}
+:is(body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,body[data-route="feed"] aside.feed),body:not([data-route="home"])>main:not([class])) :is(.post-card,.fs,.step,.mk,.pp-c,.pc,.li,.iv-card,.mt-card,.card2){box-shadow:0 10px 30px rgba(0,0,0,.25)}
+:is(body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,body[data-route="feed"] aside.feed),body:not([data-route="home"])>main:not([class])) :is(.post-card,.step,.mk,.pp-c):hover{box-shadow:0 14px 36px rgba(0,0,0,.4),0 0 0 1px color-mix(in srgb,var(--pick,#c4161c) 40%,transparent)}
 @media(max-width:600px){body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc),body:not([data-route="home"])>main:not([class]),body[data-route="feed"] aside.feed{padding-left:14px!important;padding-right:14px!important}}
 </style></head>
 <body data-rate="18">

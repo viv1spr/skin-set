@@ -1808,7 +1808,7 @@ fetch("/data/prices.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(P
   const skey=s=>key(s.weapon+" | "+s.skin);
   let ME=null,INV=null,open=false;
   function rr(){try{state.offset={};state.frozen=null;state.hist={};render()}catch(e){}}
-  function mark(){const set=new Set((INV&&INV.names||[]).map(key));let n=0;for(const s of SKINS){s.owned=set.has(skey(s));if(s.owned)n++}window.STEAM_INV=INV;INV&&(INV.match=n);rr()}
+  function mark(){const set=new Set((INV&&INV.names||[]).map(key));let n=0;for(const s of SKINS){s.owned=set.has(skey(s));if(s.owned)n++}window.STEAM_INV=INV;INV&&(INV.match=n);try{render()}catch(e){}}
   function draw(){const el=document.getElementById("stm");if(!el||!STL)return;el.hidden=false;
     if(!ME){el.innerHTML=`<button class="stm-btn" id="stmIn" title="${esc(STL.login)}">${STEAM_SVG}<span class="tx">${esc(STL.login)}</span><span class="tx2">${esc(STL.short)}</span></button>`;
       el.querySelector("#stmIn").onclick=()=>{location.href=W+"/login?r="+encodeURIComponent(location.origin+location.pathname+location.search)};return}

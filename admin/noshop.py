@@ -736,6 +736,8 @@ def keeppick(s):
         s=s.replace(b,'wear:state.wear,wearBy:state.wearBy,offset:state.offset,'
           'pick:(()=>{const o={};try{const ks=new Set([...Object.keys(state.offset||{}).filter(k=>state.offset[k]),...Object.keys(state.frozen||{})]);'
           'for(const k of ks){if(state.locked&&state.locked[k]!=null)continue;const c=current(k);if(c&&c.s)o[k]=c.s.weapon+" | "+c.s.skin}}catch(e){}return o})()}))}catch(e){}}',1)
+    m='INV&&(INV.match=n);rr()}'
+    if m in s: s=s.replace(m,'INV&&(INV.match=n);try{render()}catch(e){}}',1)
     return s
 
 def dockbtns(s):

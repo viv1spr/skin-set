@@ -314,6 +314,25 @@ export default {
       await env.KV.put("pubs", JSON.stringify(m));
       return json({ ok: true });
     }
+    /* «Мои сеты» — личные сохранённые сеты, синхронизация между устройствами по Steam-входу */
+    if (p === "/saved") {
+      if (!env.KV) return json({ error: "no kv" }, 500);
+      if (req.method === "GET") {
+        const t = await readToken(env, u.searchParams.get("t")); if (!t) return json({ error: "auth" }, 401);
+        const v = (await env.KV.get("saved:" + t.sid, "json")) || [];
+        return new Response(JSON.stringify(v), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
+      }
+      if (req.method === "POST") {
+        if (!fromSite(req)) return json({ error: "bad request" }, 400);
+        if (await limited(req, "saved", 40, 600)) return tooMany();
+        let b = {}; try { b = await req.json() } catch (e) {}
+        const t = await readToken(env, b.t || ""); if (!t) return json({ error: "auth" }, 401);
+        let a = Array.isArray(b.sets) ? b.sets.slice(0, 50) : null; if (!a) return json({ error: "bad" }, 400);
+        const raw = JSON.stringify(a); if (raw.length > 120000) return json({ error: "too big" }, 413);
+        await env.KV.put("saved:" + t.sid, raw);
+        return json({ ok: true, n: a.length });
+      }
+    }
     if (p === "/api/clicks") {
       { const g = await adminGate(req, env); if (g) return g }
       const out = {}; for (let i = 0; i < 30; i++) { const d = new Date(Date.now() + 3 * 3600e3 - i * 864e5).toISOString().slice(0, 10); const v = env.KV ? await env.KV.get("clk:" + d, "json") : null; if (v) out[d] = v }

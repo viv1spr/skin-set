@@ -2032,12 +2032,18 @@ as.forEach(a=>{const k=K(a.getAttribute("href")||"");const g=k?G[k]:3;if(g!==las
 const t=a.textContent.trim();a.innerHTML='<span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||I.how)+'</svg></span><span class="xt"><b></b>'+(k?'<small></small>':'')+'</span>'+(k==="pro"?'<span class="xn">NEW</span>':'');a.querySelector("b").textContent=t;if(k)a.querySelector("small").textContent=D[k];frag.appendChild(a)});
 m.innerHTML="";m.appendChild(frag);m.classList.add("mm")})();</script><script id="ms-js">(()=>{
 const L=(document.documentElement.lang||"ru").slice(0,2);
-const T={ru:{saveSet:"Сохранить сет",savedShort:"Сохранено ✓",save:"Сохранить",my:"Мои сеты",title:"Мои сеты",sub:"Видны только тебе, хранятся в этом браузере",empty:"Пока пусто. Собери сет и нажми «Сохранить» в нижней панели — он появится здесь.",open:"Открыть",del:"Удалить",saved:"Сет сохранён в «Мои сеты»",opened:"Сет открыт",name:"Сет",items:"предм.",confirm:"Удалить этот сет?"},
-uk:{saveSet:"Зберегти сет",savedShort:"Збережено ✓",save:"Зберегти",my:"Мої сети",title:"Мої сети",sub:"Бачиш лише ти, зберігаються в цьому браузері",empty:"Поки порожньо. Збери сет і натисни «Зберегти» внизу — він з'явиться тут.",open:"Відкрити",del:"Видалити",saved:"Сет збережено в «Мої сети»",opened:"Сет відкрито",name:"Сет",items:"предм.",confirm:"Видалити цей сет?"},
-en:{saveSet:"Save set",savedShort:"Saved ✓",save:"Save",my:"My sets",title:"My sets",sub:"Only you can see them, stored in this browser",empty:"Nothing here yet. Build a set and hit “Save” in the bottom bar — it will show up here.",open:"Open",del:"Delete",saved:"Saved to My sets",opened:"Set opened",name:"Set",items:"items",confirm:"Delete this set?"}};
+const T={ru:{saveSet:"Сохранить сет",savedShort:"Сохранено ✓",save:"Сохранить",my:"Мои сеты",title:"Мои сеты",sub:"Видны только тебе",subSync:"Синхронизируются через Steam на всех устройствах",subLocal:"Хранятся в этом браузере. Войди через Steam — и они будут на всех устройствах",empty:"Пока пусто. Собери сет и нажми «Сохранить» в нижней панели — он появится здесь.",open:"Открыть",del:"Удалить",saved:"Сет сохранён в «Мои сеты»",opened:"Сет открыт",name:"Сет",items:"предм.",confirm:"Удалить этот сет?"},
+uk:{saveSet:"Зберегти сет",savedShort:"Збережено ✓",save:"Зберегти",my:"Мої сети",title:"Мої сети",sub:"Бачиш лише ти",subSync:"Синхронізуються через Steam на всіх пристроях",subLocal:"Зберігаються в цьому браузері. Увійди через Steam — і вони будуть на всіх пристроях",empty:"Поки порожньо. Збери сет і натисни «Зберегти» внизу — він з'явиться тут.",open:"Відкрити",del:"Видалити",saved:"Сет збережено в «Мої сети»",opened:"Сет відкрито",name:"Сет",items:"предм.",confirm:"Видалити цей сет?"},
+en:{saveSet:"Save set",savedShort:"Saved ✓",save:"Save",my:"My sets",title:"My sets",sub:"Only you can see them",subSync:"Synced via Steam across your devices",subLocal:"Stored in this browser. Sign in with Steam to see them on all devices",empty:"Nothing here yet. Build a set and hit “Save” in the bottom bar — it will show up here.",open:"Open",del:"Delete",saved:"Saved to My sets",opened:"Set opened",name:"Set",items:"items",confirm:"Delete this set?"}};
 const t=T[L]||T.en;const K="skinset_saved";
-const load=()=>{try{const a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a.filter(x=>x&&typeof x==="object"&&Array.isArray(x.items)):[]}catch(e){return[]}};
-const store=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
+const W="https://auth.skin-set.com";const tok=()=>{try{return localStorage.getItem("skinset_steam")||""}catch(e){return""}};
+const raw=()=>{try{const a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a.filter(x=>x&&typeof x==="object"&&x.id):[]}catch(e){return[]}};
+const wraw=a=>{try{localStorage.setItem(K,JSON.stringify(a.sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,80)))}catch(e){}};
+const load=()=>raw().filter(x=>!x.del&&Array.isArray(x.items));
+let pt=0;const push=()=>{const k=tok();if(!k)return;clearTimeout(pt);pt=setTimeout(()=>{fetch(W+"/saved",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:k,sets:raw().slice(0,50)})}).catch(()=>{})},600)};
+const store=a=>{const ids=new Set(a.map(x=>x.id));const now=Date.now();const old=raw();const out=a.map(x=>{const o=old.find(y=>y.id===x.id);if(!o||JSON.stringify(o)!==JSON.stringify(x))x.u=now;return x});for(const o of old)if(!ids.has(o.id))out.push(o.del?o:{id:o.id,del:1,u:now,ts:o.ts||0});wraw(out);push()};
+const merge=r=>{const m=new Map();for(const x of [...raw(),...(Array.isArray(r)?r:[])]){if(!x||!x.id)continue;const o=m.get(x.id);if(!o||(x.u||x.ts||0)>(o.u||o.ts||0))m.set(x.id,x)}wraw([...m.values()])};
+function sync(){const k=tok();if(!k)return;fetch(W+"/saved?t="+encodeURIComponent(k)).then(r=>r.ok?r.json():null).then(r=>{if(!r)return;const before=JSON.stringify(raw());merge(r);badge();if(sh&&!sh.hidden)draw();if(JSON.stringify(raw())!==JSON.stringify(r))push()}).catch(()=>{})}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const say=m=>{try{toast(m)}catch(e){}};
 function snap(){const it=[];let rub=0;for(const s of active()){const c=current(s.id);if(!c||!c.s)continue;it.push({slot:s.id,n:c.s.weapon+"|"+c.s.skin,img:c.s.img||""});rub+=c.s.priceRub||0}
@@ -2046,7 +2052,7 @@ function openSet(x){const fz={},ex=[];for(const it of x.items){const [w,sk]=it.n
 const slots=x.items.map(i=>i.slot);state.colors=[...x.colors];state.preset=x.preset;state.wearBy=x.wearBy||{};state.locked={};state.offset={};state.hist={};state.frozen=fz;state.extra=ex;state.hidden=BASE_SLOTS.filter(b=>!slots.includes(b.id)).map(b=>b.id);
 try{render()}catch(e){}try{save()}catch(e){}close();say(t.opened);scrollTo({top:0,behavior:"smooth"})}
 let sh=null;
-function draw(){const a=load();const l=sh.querySelector(".ms-l");sh.querySelector(".ms-h small").textContent=t.sub+" · "+a.length;
+function draw(){const a=load();const l=sh.querySelector(".ms-l");sh.querySelector(".ms-h small").textContent=(tok()?t.subSync:t.subLocal)+" · "+a.length;
 if(!a.length){l.innerHTML='<div class="ms-e">'+esc(t.empty)+'</div>';return}
 l.innerHTML=a.map((x,i)=>{const d=new Date(x.ts).toLocaleDateString(L==="en"?"en-GB":L);const imgs=x.items.slice(0,6).map(it=>it.img?'<img src="'+esc(it.img)+'" alt="" loading="lazy">':'<i></i>').join("");
 let pr="";try{pr=x.rub?fmtMoney(x.rub):""}catch(e){}
@@ -2058,7 +2064,7 @@ if(e.target.closest(".op"))return openSet(a[i]);if(e.target.closest(".dl")){if(c
 sh.addEventListener("change",e=>{const inp=e.target.closest("input");if(!inp)return;const i=+inp.closest(".ms-i").dataset.i;const a=load();if(a[i]){a[i].name=inp.value.trim().slice(0,40);store(a)}});
 sh.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")e.target.blur()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)close()})}
-function show(){ensure();draw();sh.hidden=false}
+function show(){ensure();draw();sh.hidden=false;sync()}
 function close(){if(sh)sh.hidden=true}
 function badge(){const c=load().length;document.querySelectorAll("#msHead .ms-n,.ms-op .ms-n").forEach(n=>n.textContent=c?String(c):"")}
 const IC={save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
@@ -2068,7 +2074,7 @@ const hb=document.createElement("button");hb.type="button";hb.id="msHead";hb.cla
 const sv=document.createElement("button");sv.type="button";sv.id="msSave";sv.className="ms-sv";sv.innerHTML=IC.save+'<span>'+esc(t.saveSet)+'</span>';const row=document.createElement("div");row.className="ms-row";row.appendChild(sv);const op=document.createElement("button");op.type="button";op.className="ms-sv ms-op";op.innerHTML=IC.my+'<span>'+esc(t.my)+'</span><span class="ms-n"></span>';op.addEventListener("click",()=>show());row.appendChild(op);sum.insertAdjacentElement("afterend",row);
 sv.addEventListener("click",()=>{const x=snap();if(!x.items.length)return;const a=load();a.unshift(x);store(a.slice(0,50));badge();sv.classList.add("ok");sv.querySelector("span").textContent=t.savedShort;setTimeout(()=>{sv.classList.remove("ok");sv.querySelector("span").textContent=t.saveSet},1400);say(t.saved)});
 hb.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();show()});badge();
-try{if(/[?&]my=1/.test(location.search))show()}catch(e){}return true}
+try{if(/[?&]my=1/.test(location.search))show()}catch(e){}sync();return true}
 let n=0;(function go(){if(mount()||++n>60)return;setTimeout(go,150)})();
 })()</script><script id="hud-js">(()=>{const r=document.body.dataset.route;if(r==="home")return;const sel=["main.pg",".page.doc",r==="feed"?"aside.feed":null].filter(Boolean).join(",");const f=()=>document.querySelectorAll(sel).forEach(e=>e.classList.add("hz"));f();document.addEventListener("DOMContentLoaded",f)})()</script></body>
 </html>

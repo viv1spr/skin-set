@@ -1118,6 +1118,9 @@ body[data-route="blog"] .page.doc.bt>.eyebrow,body[data-route="blog"] .page.doc.
 @media(max-width:900px){.bt-pg{grid-template-columns:1fr 1fr}.bt-pg .bt-col:first-child{grid-column:1/-1;padding:0 0 18px;border:0;border-bottom:1px solid #23252b;margin-bottom:18px}.bt-pg .bt-col:nth-child(2){padding-left:0}.bt-row{grid-template-columns:repeat(2,minmax(0,1fr))}.bt-row .bt-it:nth-child(2n+1){padding-left:0}.bt-row .bt-it:nth-child(2n){border:0;padding-right:0;padding-left:16px}}
 @media(max-width:600px){.bt-rule{flex-direction:column;align-items:center;gap:4px;text-align:center}.bt-pg{grid-template-columns:1fr}.bt-pg .bt-col{padding:0!important;border:0!important}.bt-pg .bt-col:nth-child(2){border-bottom:1px solid #23252b!important;margin-bottom:14px}.bt-lead .bt-ar{height:210px}.bt-tick{font-size:.7rem;gap:18px}.bt-row .bt-it{padding:0 8px!important}.bt-row .bt-it:nth-child(2n+1){padding-left:0!important}.bt-row .bt-it:nth-child(2n){padding-right:0!important}.bt-row .bt-it .bt-ar{height:90px}.bt-row b{font-size:.95rem}}
 @media(max-width:600px){.bt-pg .bt-col>a:nth-child(n),.bt-row .bt-it:nth-child(n){display:block;background:#111318;border:1px solid #2a2f37!important;padding:12px!important;margin:0 0 10px!important}.bt-pg .bt-col:nth-child(2){border-bottom:0!important;margin-bottom:0!important}.bt-pg .bt-col>a:nth-child(n) .bt-ar,.bt-row .bt-it:nth-child(n) .bt-ar{margin:-12px -12px 12px!important;border-left:0;border-right:0;border-top:0}.bt-row{grid-template-columns:1fr!important;gap:0!important}.bt-row .bt-it .bt-ar{height:150px!important}.bt-pg .bt-col .bt-it .bt-ar{height:150px}.bt-hl h3{margin-top:24px}}
+
+.bt-ar.mx img{left:24%;top:14%;width:52%;height:70%;z-index:2}.bt-ar.mx img.x1{left:3%;top:6%;width:38%;height:56%;transform:rotate(-14deg);z-index:1}.bt-ar.mx img.x2{left:auto;right:3%;top:auto;bottom:6%;width:38%;height:56%;transform:rotate(10deg);z-index:3}
+.bt a:hover .bt-ar.mx img{transform:none}.bt a:hover .bt-ar.mx img.x1{transform:rotate(-18deg) translateX(-4px)}.bt a:hover .bt-ar.mx img.x2{transform:rotate(14deg) translateX(4px)}
 </style>"""
 BT_JS = """<script id="bt-js">(()=>{const r=document.querySelector(".bt");if(!r)return;
 const sec=r.querySelector(".bt-sec");sec&&sec.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sec.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));const f=b.dataset.f;r.querySelectorAll("[data-tag]").forEach(a=>a.hidden=!!f&&a.dataset.tag!==f)});
@@ -1136,6 +1139,10 @@ body:not([data-route="home"]) .bt-mast{padding-top:0!important;text-align:left!i
 body:not([data-route="home"]) .sm-mh{margin-top:0!important}body[data-route="feed"] aside.feed{padding-top:22px!important}
 body[data-route="feed"] aside.feed{top:0!important}body[data-route="feed"] .sm-mh{margin-top:-4px!important}body:not([data-route="home"]) .iv-hero{padding-top:0!important;margin-top:0!important}body:not([data-route="home"]) article.wk{padding-top:0!important}article.wk>h1+.sub{display:block;margin:6px 0 0}
 body.sm-open #gwb{visibility:hidden!important}@media(min-width:901px){.sm-pn{height:min(580px,88vh)!important;max-height:none!important;z-index:99999!important}.sm-pn .sm-its{flex:1 1 auto;min-height:0;overflow:auto;align-content:start}}
+
+.post-cover.mx{position:relative;height:340px;overflow:hidden;display:block!important}.post-cover.mx img{position:absolute;object-fit:contain;max-height:none!important;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6))}
+.post-cover.mx img:first-child{left:22%;top:14%;width:56%!important;height:72%}.post-cover.mx img.x1{left:2%;top:5%;width:38%!important;height:54%;transform:rotate(-14deg)}.post-cover.mx img.x2{left:auto;right:2%;bottom:5%;width:38%!important;height:54%;transform:rotate(10deg);z-index:3}
+@media(max-width:640px){.post-cover.mx{height:220px}}
 </style>"""
 UC_JS = """<script id="uc-js">(()=>{const r=document.body.dataset.route;if(r==="home")return;
 const run=()=>{const c=[...document.querySelectorAll("main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed,body>main:not([class])")].find(e=>e.offsetParent!==null||e.getBoundingClientRect().height>0);if(!c)return;
@@ -1173,19 +1180,19 @@ def blogtimes(s):
     if g < 0: return s
     e = s.find('</a></div>', g) + len('</a></div>')
     block = s[a:e]
-    cards = re.findall(r'<a class="post-card[^"]*" href="([^"]+)" data-tag="([^"]*)" style="--c0:([^"]+)"><div class="pc-art">(?:<img src="([^"]*)"[^>]*>)?(?:<span class="pc-tag">([^<]*)</span>)?</div><div class="pc-body">(?:<span class="pc-feat">[^<]*</span>)?<b>(.*?)</b><p>(.*?)</p><div class="pc-meta"><span>([^<]*)</span><span>([^<]*)</span>', block, flags=re.S)
+    cards = re.findall(r'<a class="post-card[^"]*" href="([^"]+)" data-tag="([^"]*)" style="--c0:([^"]+)"><div class="pc-art">(?:<img src="([^"]*)"(?: data-more="([^"]*)")?[^>]*>)?(?:<span class="pc-tag">([^<]*)</span>)?</div><div class="pc-body">(?:<span class="pc-feat">[^<]*</span>)?<b>(.*?)</b><p>(.*?)</p><div class="pc-meta"><span>([^<]*)</span><span>([^<]*)</span>', block, flags=re.S)
     if len(cards) < 4: return s
     chips = re.findall(r'<button(?: class="on")? data-f="([^"]*)">([^<]*)</button>', block[:block.find('<div class="post-grid">')])
     def sd(d):
         mm = re.match(r'(\d+)\s+(\S+)', d); return d if not mm else d.rsplit(' ', 1)[0] if lang != "en" else d.split(',')[0]
     def it(c, img=False, desc=True, cls="bt-it"):
-        href, tag, c0, im, tl, t, dsc, d, mn = c
-        return (f'<a class="{cls}" href="{href}" data-tag="{tag}" style="--c0:{c0}">' + (f'<div class="bt-ar"><img src="{im}" alt="" loading="lazy"></div>' if img and im else "")
+        href, tag, c0, im, mo, tl, t, dsc, d, mn = c
+        return (f'<a class="{cls}" href="{href}" data-tag="{tag}" style="--c0:{c0}">' + (f'<div class="bt-ar{" mx" if mo else ""}"><img src="{im}" alt="" loading="lazy">' + "".join(f'<img class="x{i+1}" src="{u}" alt="" loading="lazy">' for i, u in enumerate(mo.split("|") if mo else [])) + '</div>' if img and im else "")
                 + f'<span class="bt-k">{tl} · {sd(d)}</span><b>{t}</b>' + (f'<p>{dsc[:120].rsplit(" ",1)[0]}…</p>' if desc and dsc else "") + '</a>')
-    L = cards[0]; href, tag, c0, im, tl, t, dsc, d, mn = L
+    L = cards[0]; href, tag, c0, im, mo, tl, t, dsc, d, mn = L
     import datetime
     today = datetime.date.today(); issue = len(cards)
-    lead = (f'<a class="bt-lead" href="{href}" data-tag="{tag}" style="--c0:{c0}"><div class="bt-ar">' + (f'<img src="{im}" alt="">' if im else "") + f'</div>'
+    lead = (f'<a class="bt-lead" href="{href}" data-tag="{tag}" style="--c0:{c0}"><div class="bt-ar{" mx" if mo else ""}">' + (f'<img src="{im}" alt="">' if im else "") + "".join(f'<img class="x{i+1}" src="{u}" alt="">' for i, u in enumerate(mo.split("|") if mo else [])) + f'</div>'
             f'<span class="bt-k">{tl} · {T[3]}</span><h2>{t}</h2><p>{dsc}</p><div class="bt-meta">{d} · {mn}</div><span class="bt-cta">{T[4]} →</span></a>')
     col2 = "".join(it(c) for c in cards[1:4]); col3 = "".join(it(c, img=(i < 2), desc=False) for i, c in enumerate(cards[4:7]))
     rest = "".join(it(c, img=True, desc=False) for c in cards[7:])

@@ -227,6 +227,10 @@ body:not([data-route="home"]) .bt-mast{padding-top:0!important;text-align:left!i
 body:not([data-route="home"]) .sm-mh{margin-top:0!important}body[data-route="feed"] aside.feed{padding-top:22px!important}
 body[data-route="feed"] aside.feed{top:0!important}body[data-route="feed"] .sm-mh{margin-top:-4px!important}body:not([data-route="home"]) .iv-hero{padding-top:0!important;margin-top:0!important}body:not([data-route="home"]) article.wk{padding-top:0!important}article.wk>h1+.sub{display:block;margin:6px 0 0}
 body.sm-open #gwb{visibility:hidden!important}@media(min-width:901px){.sm-pn{height:min(580px,88vh)!important;max-height:none!important;z-index:99999!important}.sm-pn .sm-its{flex:1 1 auto;min-height:0;overflow:auto;align-content:start}}
+
+.post-cover.mx{position:relative;height:340px;overflow:hidden;display:block!important}.post-cover.mx img{position:absolute;object-fit:contain;max-height:none!important;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6))}
+.post-cover.mx img:first-child{left:22%;top:14%;width:56%!important;height:72%}.post-cover.mx img.x1{left:2%;top:5%;width:38%!important;height:54%;transform:rotate(-14deg)}.post-cover.mx img.x2{left:auto;right:2%;bottom:5%;width:38%!important;height:54%;transform:rotate(10deg);z-index:3}
+@media(max-width:640px){.post-cover.mx{height:220px}}
 </style></head>
 <body>
 <header class="hud">
@@ -308,7 +312,7 @@ var Q=new URLSearchParams(location.search),q0=Q.get("skin"),qf=Q.get("float");si
 load().then(function(p){P=p;show()})})()</script>
 </main>
 <footer><p>Skinset is a fan project, not affiliated with Valve. Item names belong to their owners.</p><p class="tools-ln"><a href="/en/cs2-float-calculator/">Float calculator</a> · <a href="/en/inventory-value/">Inventory value</a></p></footer>
-<script>(()=>{const L=document.querySelector(".langs"),b=L.querySelector(".lbtn");b.onclick=e=>{e.stopPropagation();L.classList.toggle("open")};document.addEventListener("click",e=>{if(!L.contains(e.target))L.classList.remove("open")})})();</script><div class="tmenu" id="tmenu" role="menu" hidden><a href="/en/cs2-pro-player-skins/">Pro player skins</a><a href="/en/inventory-value/">Inventory value</a><a href="/en/cs2-float-calculator/" class="on">Float calculator</a><a href="/en/how-it-works/">How it works</a><a href="/en/where-to-buy/">Marketplaces</a></div><script id="tmore-js">(()=>{const b=document.getElementById("tmore"),m=document.getElementById("tmenu");if(!b||!m)return;
+<script>(()=>{const L=document.querySelector(".langs"),b=L.querySelector(".lbtn");b.onclick=e=>{e.stopPropagation();L.classList.toggle("open")};document.addEventListener("click",e=>{if(!L.contains(e.target))L.classList.remove("open")})})();</script><div class="tmenu" id="tmenu" role="menu" hidden><a href="/en/inventory-value/">Inventory value</a><a href="/en/cs2-float-calculator/" class="on">Float calculator</a><a href="/en/cs2-pro-player-skins/">Pro player skins</a><a href="/en/how-it-works/">How it works</a><a href="/en/where-to-buy/">Marketplaces</a></div><script id="tmore-js">(()=>{const b=document.getElementById("tmore"),m=document.getElementById("tmenu");if(!b||!m)return;
 const p=location.pathname;let on=false;m.querySelectorAll("a").forEach(a=>{if(p.startsWith(a.getAttribute("href"))){a.classList.add("on");on=true}});if(on)b.classList.add("on");
 const place=()=>{const r=b.getBoundingClientRect();const w=m.offsetWidth;m.style.top=(r.bottom+4)+"px";m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px"};
 const close=()=>{m.hidden=true;b.classList.remove("open");b.setAttribute("aria-expanded","false")};

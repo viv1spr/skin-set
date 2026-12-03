@@ -644,6 +644,23 @@ def ukify(s):
         s = s[:i] + cur + s[i:]
     return s
 
+
+MAIL = "viv1stop@proton.me"
+
+
+def admail(s):
+    """Рекламная почта рядом с Telegram в подвале и на странице о проекте."""
+    if MAIL in s:
+        return s
+    ml = f' · <a href="mailto:{MAIL}">{MAIL}</a>'
+    s = re.sub(r'(<p class="contact">.*?Telegram @Vivistop</a>)(</p>)', lambda m: m.group(1) + ml + m.group(2), s, count=1, flags=re.S)
+    s = s.replace('<p><a href="https://t.me/Vivistop" target="_blank" rel="noopener">Telegram @Vivistop</a></p>',
+                  '<p><a href="https://t.me/Vivistop" target="_blank" rel="noopener">Telegram @Vivistop</a>' + ml + '</p>', 1)
+    m = re.search(r'<a class="btn tg" href="https://t\.me/Vivistop"[^>]*>.*?</a>', s, flags=re.S)
+    if m:
+        s = s[:m.end()] + f'<a class="btn" href="mailto:{MAIL}" style="margin-left:8px">✉ {MAIL}</a>' + s[m.end():]
+    return s
+
 def spadocs(s):
     """Скрытые страницы SPA «Как это работает» и «Где покупать» (~500 слов) повторялись в HTML каждой из ~5000 страниц.
     Оставляем их только на своих адресах; на остальных пустые обёртки (с теми же id для скриптов), а ссылки ведут на настоящие страницы."""
@@ -824,7 +841,7 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang))))))))))))))))))))
+    s = admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))))))
     return s
 
 

@@ -1,67 +1,113 @@
 # -*- coding: utf-8 -*-
 """Скины про-игроков CS2 (RU + EN): хаб с карточками игроков + отдельная страница на каждого.
-Данные: data/pro-loadouts.json, цены и картинки: data/catalog.json. Запуск: python3 admin/pros_page.py
+Данные: data/pro-loadouts.json, цены и картинки: data/catalog.json. Фото (необязательно): img/pros/<nick>.jpg
+Запуск: python3 admin/pros_page.py (идемпотентно).
 """
 import json, os, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys; sys.path.insert(0, os.path.join(ROOT, "admin"))
-from price_pages import RC, imgurl, WEARS, WEARN, e, money, wiki_url, HOME, SITE, quote, csmoney  # noqa
-from group_pages import build  # noqa
+from price_pages import RC, imgurl, WEARS, e, money, wiki_url, HOME, SITE, quote, csmoney, head, header, FOOT, LANG_JS, navmore  # noqa
+from group_pages import RAR  # noqa
 
 RATE = {"ru": 90, "en": 1}
 URL = {"ru": "/skiny-pro-igrokov/", "en": "/en/cs2-pro-player-skins/"}
-ROLE = {"ru": {"awp": "Снайпер (AWP)", "rifler": "Райфлер"}, "en": {"awp": "AWPer", "rifler": "Rifler"}}
-CN = {"ru": {"RU": "Россия", "FR": "Франция", "BA": "Босния и Герцеговина", "UA": "Украина", "EE": "Эстония", "LT": "Литва", "DK": "Дания", "CA": "Канада", "TR": "Турция", "LV": "Латвия"},
-      "en": {"RU": "Russia", "FR": "France", "BA": "Bosnia and Herzegovina", "UA": "Ukraine", "EE": "Estonia", "LT": "Lithuania", "DK": "Denmark", "CA": "Canada", "TR": "Turkey", "LV": "Latvia"}}
-flag = lambda c: "".join(chr(0x1F1E6 + ord(ch) - 65) for ch in c)
+ROLE = {"ru": {"awp": "Снайпер", "rifler": "Райфлер"}, "en": {"awp": "AWPer", "rifler": "Rifler"}}
+WEARF = {"ru": {"FN": "Прямо с завода", "MW": "Немного поношенное", "FT": "После полевых", "WW": "Поношенное", "BS": "Закалённое в боях"},
+         "en": {"FN": "Factory New", "MW": "Minimal Wear", "FT": "Field-Tested", "WW": "Well-Worn", "BS": "Battle-Scarred"}}
+CAT = {"ru": {"knife": "Нож", "gloves": "Перчатки"}, "en": {"knife": "Knife", "gloves": "Gloves"}}
+TEAMC = {"Team Spirit": "#e9e9e9", "Team Vitality": "#f5d90a", "Falcons": "#22c55e", "BC.Game": "#f6a31b", "FaZe Clan": "#ef3b2d",
+         "Aurora": "#a874ff", "100 Thieves": "#ff3048", "Free Agent": "#8b8b95"}
 slug = lambda n: n.lower()
 
-CSS = """.pros{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:18px 0 30px}
-.prc{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#121318;color:#f2efe8;text-decoration:none;transition:transform .15s,border-color .15s}
-.prc:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.3)}
-.prc .ph{position:relative;height:150px;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 100%,var(--g1),transparent 70%),linear-gradient(160deg,#1b1c22,#0f1013);overflow:hidden}
-.prc .ph b{position:absolute;left:14px;top:8px;font:800 3.2rem/1 var(--hud);letter-spacing:.02em;color:rgba(255,255,255,.06);text-transform:uppercase;white-space:nowrap}
-.prc .ph img{position:relative;width:78%;max-height:120px;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.6))}
-.prc .ph .gl{position:absolute;right:8px;bottom:6px;width:74px;height:56px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}
-.prc .bd{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
-.prc .nm{display:flex;align-items:baseline;gap:8px}.prc .nm h3{margin:0;font:700 1.45rem/1 var(--hud)}.prc .nm span{font-size:1.05rem}
-.prc .rn{color:#8e8a80;font-size:.84rem}
-.prc .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.prc .tg i{font-style:normal;padding:4px 8px;border-radius:5px;background:rgba(255,255,255,.07);font-size:.76rem;color:#d9d5cc}
-.prc .ft{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:12px}
-.prc .ft small{display:block;color:#8e8a80;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}.prc .ft em{font:700 1.05rem var(--hud);font-style:normal;color:#ffd36a}
-.prc .go{display:block;text-align:center;padding:11px 12px;border-radius:6px;background:#e8402a;color:#fff;font:700 .74rem/1 var(--hud);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.pro-top{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:4px 0 18px}.pro-top .tg{display:flex;flex-wrap:wrap;gap:6px}.pro-top .tg i{font-style:normal;padding:6px 10px;border-radius:6px;background:rgba(255,255,255,.07);font-size:.86rem}
-.pro-top .sum small{display:block;color:#8e8a80;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}.pro-top .sum b{font:700 1.4rem var(--hud);color:#ffd36a}
-.pro-go{display:inline-flex;align-items:center;padding:13px 22px;background:linear-gradient(90deg,#e8402a,#ff6a3d);color:#fff;font:700 .86rem/1 var(--hud);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin:16px 0 6px}
-.pp-c .wr{color:var(--soft);font-size:.75rem}
-.pros.mini{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.pros.mini .ph{height:110px}.pros.mini .ph img{max-height:86px}.pros.mini .nm h3{font-size:1.15rem}
-@media(max-width:600px){.pros{grid-template-columns:1fr 1fr;gap:10px}.prc .ph{height:110px}.prc .ph b{font-size:2rem}.prc .ph .gl{width:48px;height:36px}.prc .bd{padding:10px 10px 12px}.prc .nm h3{font-size:1.1rem}.prc .rn{font-size:.74rem}.prc .tg i{font-size:.68rem;padding:3px 6px}.prc .ft{flex-direction:column;align-items:stretch}.prc .go{text-align:center}.pro-go{width:100%;justify-content:center}}"""
+CSS = """
+.pz{max-width:1220px;margin:0 auto;padding:22px 24px 70px;color:#ecebe7}
+.pz .crumbs{font-size:.86rem;color:#8d8b85;margin-bottom:14px}.pz .crumbs a{color:#b9b6ae}
+.pz h1{font:800 clamp(2rem,4.4vw,3.2rem)/1.05 var(--hud);margin:0 0 12px;letter-spacing:.01em}
+.pz .lead{max-width:860px;color:#b9b6ae;font-size:1.02rem;line-height:1.6;margin:0 0 22px}
+.pz h2{font:700 1.6rem/1.1 var(--hud);margin:44px 0 16px}
+.pz p{color:#b9b6ae;line-height:1.65;max-width:900px}
+.pz .faq h3{font:600 1.05rem var(--hud);margin:20px 0 6px;color:#ecebe7}.pz .faq p{margin:0}
+.pz-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.pz-chips button{padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#cfccc4;font:600 .86rem/1 var(--body,system-ui);cursor:pointer}
+.pz-chips button.on{border-color:#e6b85c;color:#f3d38c;background:rgba(230,184,92,.1)}
+.pz-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.pc{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#17181d;border:1px solid rgba(255,255,255,.08);color:#ecebe7;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.pc:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.pc[hidden]{display:none}
+.ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:radial-gradient(90% 70% at 50% 35%,color-mix(in srgb,var(--tc) 22%,#14151a),#0e0f13 75%)}
+.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--tc),transparent)}
+.ph>img.pf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .mono{position:absolute;left:0;right:0;top:0;height:64%;display:grid;place-items:center;font:900 9rem/1 var(--hud);color:color-mix(in srgb,var(--tc) 85%,#fff);text-transform:uppercase;text-shadow:0 0 60px color-mix(in srgb,var(--tc) 45%,transparent);opacity:.9}
+.ph .tm{position:absolute;left:0;right:0;top:60%;text-align:center;font:600 .66rem/1 var(--hud);letter-spacing:.4em;text-transform:uppercase;color:color-mix(in srgb,var(--tc) 60%,#777)}
+.ph .kn{position:absolute;left:8%;right:8%;bottom:6%;width:84%;height:30%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.7))}
+.ph .bdg{position:absolute;left:12px;top:12px;padding:5px 9px;border-radius:7px;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);font:700 .7rem/1 var(--hud);letter-spacing:.04em;color:var(--tc)}
+.pc .bd{display:flex;flex-direction:column;gap:12px;padding:16px 16px 14px}
+.pc .r1,.pc .r2,.pc .r3{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pc .r1 b{font:800 1.3rem/1 var(--hud)}.pc .r1 small{color:#8d8b85;font-size:.72rem;letter-spacing:.05em}
+.pc .r2 span{padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.07);font-size:.78rem;color:#cfccc4}.pc .r2 i{font-style:normal;font-size:.78rem;color:#8d8b85}
+.pc .r3{font-size:.8rem;color:#9b988f}.pc .r3 em{font-style:normal;color:#f3d38c;font-weight:700}
+.pz-hero{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:48px;align-items:start;margin:6px 0 10px}
+.pz-hero .ph{border-radius:20px;box-shadow:0 30px 80px color-mix(in srgb,var(--tc) 18%,transparent);aspect-ratio:4/5}
+.pz-hero .ph .mono{font-size:15rem}
+.pz-hero .meta{font:600 .78rem/1 var(--hud);letter-spacing:.12em;text-transform:uppercase;color:var(--tc);margin:14px 0 12px}
+.pz-hero h1{font-size:clamp(3rem,7vw,5.2rem);margin:0;text-transform:none}
+.pz-hero .ul{width:64px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--tc),transparent);margin:10px 0 24px}
+.pz-hero .sm{font-weight:600;color:#ecebe7;line-height:1.55;font-size:1.04rem;margin:0 0 14px;max-width:none}
+.pz-hero .sm b{color:#fff}
+.pz-hero .ds{max-width:none}
+.pz-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;border:1.5px solid var(--tc);color:#fff;text-decoration:none;font:700 .95rem/1 var(--body,system-ui);margin:8px 10px 8px 0;transition:background .15s}
+.pz-btn:hover{background:color-mix(in srgb,var(--tc) 18%,transparent)}
+.pz-btn.sec{border-color:rgba(255,255,255,.2);color:#cfccc4}
+.pz-pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 12px;border-radius:999px;background:rgba(34,197,94,.1);color:#86efac;font:600 .74rem/1 var(--hud);letter-spacing:.06em;text-transform:uppercase}
+.pz-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e}
+.lo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.li{position:relative;display:flex;flex-direction:column;border-radius:16px;background:#17181d;border:1px solid rgba(255,255,255,.08);overflow:visible}
+.li .cat{position:absolute;left:14px;top:-10px;z-index:2;padding:4px 10px;border-radius:999px;border:1px solid #22b8cf;background:#0f1418;color:#5fd3e4;font:600 .68rem/1 var(--body,system-ui)}
+.li .st{position:absolute;right:14px;top:-10px;z-index:2;padding:4px 10px;border-radius:999px;border:1px solid #e6b85c;background:#1a150b;color:#f3d38c;font:700 .66rem/1 var(--body,system-ui)}
+.li .im{position:relative;height:190px;display:grid;place-items:center;border-radius:16px 16px 0 0;background:radial-gradient(60% 65% at 50% 55%,color-mix(in srgb,var(--rc) 30%,transparent),transparent 72%),#121318;overflow:hidden}
+.li .im::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--rc),transparent)}
+.li .im img{width:72%;max-height:140px;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(0,0,0,.6));transition:transform .2s}
+.li:hover .im img{transform:scale(1.05) rotate(-2deg)}
+.li .pr{position:absolute;right:12px;top:14px;padding:7px 10px;border-radius:8px;background:#000;color:#fff;font:800 .95rem/1 var(--hud)}
+.li .bd{display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px;flex:1}
+.li .nm{font:700 1rem/1.25 var(--hud);color:#ecebe7;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .rw{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.li .rr{padding:4px 8px;border-radius:6px;border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);color:color-mix(in srgb,var(--rc) 80%,#fff);background:color-mix(in srgb,var(--rc) 10%,transparent);font-size:.74rem}
+.li .wr{color:#9b988f;font-size:.8rem}
+.li .buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding:12px 14px;border-radius:12px;background:#efece4;color:#141414;text-decoration:none;transition:background .15s}
+.li .buy:hover{background:#fff}
+.li .buy span{display:flex;flex-direction:column;gap:3px}.li .buy b{font:700 .9rem/1 var(--body,system-ui)}.li .buy small{font-size:.7rem;color:#6b6860}
+.li .buy em{white-space:nowrap;font-style:normal;font:800 .95rem/1 var(--hud);display:flex;align-items:center;gap:6px}
+.pz-more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pz-cta{display:inline-flex;margin-top:18px;padding:14px 22px;border-radius:999px;background:linear-gradient(90deg,#e8402a,#ff6a3d);color:#fff;font:700 .92rem/1 var(--body,system-ui);text-decoration:none}
+@media(max-width:1000px){.pz-grid,.lo,.pz-more{grid-template-columns:repeat(3,minmax(0,1fr))}.pz-hero{grid-template-columns:1fr;gap:20px}.pz-hero .ph{max-width:420px}}
+@media(max-width:700px){.pz{padding:14px 14px 50px}.pz-grid,.lo,.pz-more{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lo{row-gap:22px}
+.ph .mono{font-size:5.5rem}.pc .bd{padding:12px 12px 12px;gap:9px}.pc .r1 b{font-size:1.05rem}.pc .r2{flex-wrap:wrap}.pc .r2 span{font-size:.7rem;padding:4px 7px}.pc .r3{font-size:.72rem;flex-direction:column;align-items:flex-start;gap:4px}
+.pz-hero .ph{max-width:none;aspect-ratio:16/11}.pz-hero .ph .mono{font-size:9rem}.pz-hero h1{font-size:3rem}
+.li .im{height:130px}.li .im img{max-height:96px}.li .pr{font-size:.78rem;padding:5px 7px;top:10px;right:8px}.li .bd{padding:12px 10px 12px;gap:8px}.li .nm{font-size:.84rem;white-space:normal}
+.li .rw{flex-direction:column;align-items:flex-start;gap:5px}.li .buy{padding:10px}.li .buy b{font-size:.78rem}.li .buy em{font-size:.8rem}
+.pz-btn{width:100%;justify-content:center;margin-right:0}}
+"""
+
+JS = """<script>(()=>{const c=document.querySelector(".pz-chips");if(!c)return;c.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+c.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));const f=b.dataset.f;document.querySelectorAll(".pz-grid .pc").forEach(p=>p.hidden=!!f&&p.dataset.r!==f)})})()</script>"""
 
 
-def item(lang, x, w):
-    n = x["n"]; v = x["p"][WEARS.index(w)] or min([p for p in x["p"] if p] or [0])
-    wu = wiki_url(lang, n)
-    inner = (f'<div class="im"><img src="{e(imgurl(x["i"]))}" alt="{e(n)}" loading="lazy" width="160" height="96"></div>'
-             f'<span class="w">{e(x["w"])}</span><b>{e(x["s"])}</b>'
-             f'<div class="pr"><span class="wr" title="{e(WEARN[lang].get(w, ""))}">{w}</span><em>{e(money(lang, v * RATE[lang])) if v else "—"}</em></div>')
-    lk = f'<a class="pp-l" href="{wu}">{inner}</a>' if wu else f'<div class="pp-l">{inner}</div>'
-    btn = f'<div class="pp-btn"><a class="b-csm" href="{e(csmoney.url(n, w))}" {csmoney.REL}>{e(csmoney.LABEL[lang])}</a></div>'
-    return f'<div class="pp-c" style="--rc:{RC[min(x.get("r", 0), 7)]}">{lk}{btn}</div>', v
+def photo(p):
+    for ext in ("jpg", "webp", "png"):
+        if os.path.exists(os.path.join(ROOT, "img/pros", f"{slug(p['n'])}.{ext}")):
+            return f"/img/pros/{slug(p['n'])}.{ext}"
+    return None
 
 
 def resolve(p, N):
-    out = []
-    for name, w in p["i"]:
-        x = N.get(name.replace("|", " | "))
-        if x: out.append((x, w))
-    return out
+    return [(N[n.replace("|", " | ")], w) for n, w in p["i"] if n.replace("|", " | ") in N]
 
 
-def total(items):
-    return sum((x["p"][WEARS.index(w)] or 0) for x, w in items)
-
-
+def price(x, w): return x["p"][WEARS.index(w)] or min([v for v in x["p"] if v] or [0])
+def total(items): return sum(price(x, w) for x, w in items)
 def purl(lang, p): return URL[lang] + slug(p["n"]) + "/"
+def tc(p): return TEAMC.get(p["t"], "#9aa0aa")
 
 
 def setlink(lang, items):
@@ -73,70 +119,109 @@ def setlink(lang, items):
     return HOME[lang] + "?set=" + quote(";".join(q), safe="|;")
 
 
+def tile(p, items, big=False):
+    ph = photo(p); kn = next((x for x, _ in items if x["c"] == "knife"), None)
+    if ph:
+        inner = f'<img class="pf" src="{ph}" alt="{e(p["n"])}" loading="lazy">'
+    else:
+        inner = (f'<span class="mono">{e(p["n"][0])}</span><span class="tm">{e(p["t"])}</span>'
+                 + (f'<img class="kn" src="{e(imgurl(kn["i"]))}" alt="{e(kn["n"])}" loading="lazy">' if kn else ""))
+    return f'<div class="ph">{inner}</div>'
+
+
 def card(lang, p, items):
-    kn = next((x for x, _ in items if x["c"] == "knife"), None)
-    gl = next((x for x, _ in items if x["c"] == "gloves"), None)
-    g1 = (kn or {}).get("h", ["#444"])[0]
-    img = f'<img src="{e(imgurl(kn["i"]))}" alt="{e(kn["n"])}" loading="lazy" width="200" height="120">' if kn else ""
-    gimg = f'<img class="gl" src="{e(imgurl(gl["i"]))}" alt="{e(gl["n"])}" loading="lazy" width="74" height="56">' if gl else ""
-    rn = p["rn"] if lang == "ru" else p["en"]
-    go = "Смотреть инвентарь" if lang == "ru" else "View inventory"
-    lab = "Сет" if lang == "ru" else "Loadout"
-    return (f'<a class="prc" href="{purl(lang, p)}" style="--g1:{g1}66"><div class="ph"><b>{e(p["n"])}</b>{img}{gimg}</div>'
-            f'<div class="bd"><div class="nm"><h3>{e(p["n"])}</h3><span title="{e(CN[lang][p["c"]])}">{flag(p["c"])}</span></div><div class="rn">{e(rn)}</div>'
-            f'<div class="tg"><i>{e(p["t"])}</i><i>{e(ROLE[lang][p["r"]])}</i></div>'
-            f'<div class="ft"><span><small>{lab}</small><em>{e(money(lang, total(items) * RATE[lang]))}</em></span><span class="go">{go} →</span></div></div></a>')
+    rn = ROLE[lang][p["r"]]; go = "Смотреть инвентарь" if lang == "ru" else "View inventory"
+    return (f'<a class="pc" href="{purl(lang, p)}" data-r="{p["r"]}" style="--tc:{tc(p)}">{tile(p, items)}'
+            f'<div class="bd"><div class="r1"><b>{e(p["n"])}</b><small>{p["c"]}</small></div>'
+            f'<div class="r2"><span>{e(p["t"])}</span><i>{e(rn.lower())}</i></div>'
+            f'<div class="r3"><em>{e(money(lang, total(items) * RATE[lang]))}</em><span>{go} →</span></div></div></a>')
 
 
-def write_css(url):
-    f = os.path.join(ROOT, url.strip("/"), "index.html")
-    h = open(f, encoding="utf-8").read().replace("</head>", f"<style>{CSS}</style></head>", 1)
-    open(f, "w", encoding="utf-8").write(h)
+def litem(lang, x, w):
+    n = x["n"]; v = price(x, w); r = min(x.get("r", 0), 7)
+    cat = CAT[lang].get(x["c"], x["w"])
+    star = "★ " if x["c"] in ("knife", "gloves") else ""
+    wu = wiki_url(lang, n)
+    nm = f'<a class="nm" href="{wu}" title="{e(star + n)}">{e(star + n)}</a>' if wu else f'<span class="nm" title="{e(star + n)}">{e(star + n)}</span>'
+    buy = "Купить" if lang == "ru" else "Buy"
+    sub = WEARF[lang][w]
+    return (f'<div class="li" style="--rc:{RC[r]}"><span class="cat">{e(cat)}</span>'
+            f'<div class="im"><img src="{e(imgurl(x["i"]))}" alt="{e(n)}" loading="lazy"><span class="pr">{e(money(lang, v * RATE[lang]))}</span></div>'
+            f'<div class="bd">{nm}<div class="rw"><span class="rr">{e(RAR[lang][r])}</span><span class="wr">{e(sub)}</span></div>'
+            f'<a class="buy" href="{e(csmoney.url(n, w))}" {csmoney.REL}><span><b>{buy}</b><small>CS.MONEY</small></span><em>{e(money(lang, v * RATE[lang]))} ↗</em></a></div></div>')
+
+
+def write(lang, url, title, desc, crumbs, main, faq, names):
+    ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]},
+          {"@context": "https://schema.org", "@type": "ItemList", "name": title, "numberOfItems": len(names), "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n} for i, n in enumerate(names[:30])]}]
+    alt = URL["en" if lang == "ru" else "ru"] + url[len(URL[lang]):]
+    hl = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">' for l, u in (("ru", url if lang == "ru" else alt), ("en", url if lang == "en" else alt)))
+    h = head(lang, title, desc, SITE + url, hl, ld).replace("</head>", f"<style>{CSS}</style></head>")
+    nav = " › ".join(f'<a href="{u}">{e(n)}</a>' for n, u in crumbs[:-1]) + f" › {e(crumbs[-1][0])}"
+    fq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faq)
+    page = h + f"""
+<body>
+{header(lang, {l: (url if l == lang else HOME[l]) for l in HOME})}
+<main class="pz">
+<nav class="crumbs">{nav}</nav>
+{main}
+<h2>{"Вопросы и ответы" if lang == "ru" else "FAQ"}</h2>
+<div class="faq">{fq}</div>
+</main>
+<footer><p>{e(FOOT[lang])}</p></footer>
+{JS}
+</body>
+</html>
+"""
+    page = page.replace("</body>", LANG_JS + "</body>", 1)
+    out = os.path.join(ROOT, url.strip("/"), "index.html"); os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w", encoding="utf-8").write(navmore.fix(page))
+    return url
 
 
 def player_page(lang, p, items, others):
     n = p["n"]; m = lambda v: money(lang, v * RATE[lang]); tot = total(items)
-    d = datetime.date.fromisoformat(p["u"]); ds = d.strftime("%d.%m.%Y") if lang == "ru" else d.strftime("%b %d, %Y")
+    d = datetime.date.fromisoformat(p["u"]); ds = d.strftime("%d.%m.%Y") if lang == "ru" else d.isoformat()
     kn = [x for x, _ in items if x["c"] == "knife"]; gl = [x for x, _ in items if x["c"] == "gloves"]
-    gn = lambda c: next((f'{x["w"]} | {x["s"]}' for x, _ in items if x["w"] == c), None)
-    role = ROLE[lang][p["r"]]; rn = p["rn"] if lang == "ru" else p["en"]
-    grid = "".join(item(lang, x, w)[0] for x, w in items)
-    tags = f'<div class="tg"><i>{flag(p["c"])} {e(CN[lang][p["c"]])}</i><i>{e(p["t"])}</i><i>{e(role)}</i></div>'
-    others_html = '<div class="pros mini">' + "".join(card(lang, q, qi) for q, qi in others) + "</div>"
+    gn = lambda c: next((x["s"] for x, _ in items if x["w"] == c), None)
+    rn = p["rn"] if lang == "ru" else p["en"]; role = ROLE[lang][p["r"]]
+    main_items = [f'{x["w"]} | {x["s"]}' for x in kn + gl] + [f'{w} | {gn(w)}' for w in ("AWP", "AK-47", "M4A1-S", "M4A4") if gn(w)]
+    lo = '<div class="lo">' + "".join(litem(lang, x, w) for x, w in items) + "</div>"
+    more = '<div class="pz-more">' + "".join(card(lang, q, qi) for q, qi in others) + "</div>"
     if lang == "ru":
+        sm = f'<b>Сет {e(n)} в CS2:</b> {e(", ".join(main_items))}. Весь сет по текущим ценам — примерно {e(m(tot))}.'
+        ds_ = f'{e(n)} ({e(rn)}) — {e(role.lower())} {e(p["t"])}. Ниже все его скины с ценами в том качестве, в котором он играет. Нажми «Собрать сет», чтобы открыть такой же сет в конструкторе и заменить дорогие скины на похожие, но дешевле.'
+        btns = (f'<a class="pz-btn" href="{setlink(lang, items)}">Собрать сет как у {e(n)} ↗</a>'
+                f'<a class="pz-btn sec" href="{URL[lang]}">Все про-игроки</a>')
+        pill = f'<div class="pz-pill">Инвентарь проверен · {ds}</div>'
         title = f"Скины {n} в CS2: нож, перчатки, AK-47, AWP — инвентарь {n} ({p['t']}) — Skinset"
-        desc = f"Какими скинами играет {n} ({rn}, {p['t']}): {', '.join(x['w'] + ' ' + x['s'] for x in (kn + gl))}" + (f", {gn('AK-47')}" if gn("AK-47") else "") + f". Цена всего сета ≈ {m(tot)}."
-        h1 = f"Скины {n} в CS2"
-        lead = (f"{n} ({rn}) — {role.lower()} {p['t']}. Его нож — {', '.join(x['w'] + ' ' + x['s'] for x in kn)}, перчатки — {', '.join(x['w'] + ' ' + x['s'] for x in gl)}"
-                + (f", на AK-47 — {gn('AK-47').split(' | ')[1]}" if gn("AK-47") else "") + (f", на AWP — {gn('AWP').split(' | ')[1]}" if gn("AWP") else "")
-                + f". Весь сет по текущим ценам стоит примерно {m(tot)}. Инвентарь актуален на {ds}.")
-        body = (f'<div class="pro-top">{tags}<div class="sum"><small>Весь сет примерно</small><b>{e(m(tot))}</b></div></div>'
-                f'<div class="pp-grid">{grid}</div><a class="pro-go" href="{setlink(lang, items)}">Собрать сет как у {e(n)} →</a>'
-                f'<p>Нажми кнопку — сет {e(n)} откроется в конструкторе. Там можно заменить дорогие скины на похожие по цвету, но дешевле, и задать свой бюджет.</p>'
-                f'<h2>Скины других про-игроков</h2>{others_html}<p><a href="{URL[lang]}">← Все про-игроки</a></p>')
-        faq = [(f"Какой нож у {n}?", f"{', '.join(x['w'] + ' ' + x['s'] for x in kn)}."),
-               (f"Какие перчатки у {n}?", f"{', '.join(x['w'] + ' ' + x['s'] for x in gl)}."),
-               (f"Сколько стоит инвентарь {n}?", f"Сет из ножа, перчаток и основного оружия стоит примерно {m(tot)} по текущим ценам."),
+        desc = f"Какими скинами играет {n} ({rn}, {p['t']}): {', '.join(main_items[:4])}. Цена всего сета ≈ {m(tot)}."
+        h_lo, h_more = "Инвентарь", "Другие про-игроки"
+        faq = [(f"Какой нож у {n}?", ", ".join(f'{x["w"]} {x["s"]}' for x in kn) + "."),
+               (f"Какие перчатки у {n}?", ", ".join(f'{x["w"]} {x["s"]}' for x in gl) + "."),
+               (f"Сколько стоит инвентарь {n}?", f"Нож, перчатки и основное оружие — примерно {m(tot)} по текущим ценам."),
                (f"Можно собрать сет как у {n} дешевле?", "Да: открой сет в конструкторе Skinset, оставь любимые скины и задай бюджет — остальное подберётся под цвета.")]
         crumbs = [("Главная", "/"), ("Скины про-игроков", URL[lang]), (n, purl(lang, p))]
     else:
+        sm = f'<b>{e(n)}\'s CS2 loadout:</b> {e(", ".join(main_items))}. Whole set at current prices — about {e(m(tot))}.'
+        ds_ = f'{e(n)} ({e(rn)}) plays as {e(role)} for {e(p["t"])}. Below are all of his skins, priced in the wear he uses. Hit “Build” to open the same set in the builder and swap pricey skins for cheaper look-alikes.'
+        btns = (f'<a class="pz-btn" href="{setlink(lang, items)}">Build {e(n)}\'s set ↗</a>'
+                f'<a class="pz-btn sec" href="{URL[lang]}">All pro players</a>')
+        pill = f'<div class="pz-pill">Inventory verified · {ds}</div>'
         title = f"{n} CS2 skins: knife, gloves, AK-47, AWP — {n}'s inventory ({p['t']}) — Skinset"
-        desc = f"The skins {n} ({rn}, {p['t']}) uses: {', '.join(x['w'] + ' ' + x['s'] for x in (kn + gl))}" + (f", {gn('AK-47')}" if gn("AK-47") else "") + f". Whole loadout ≈ {m(tot)}."
-        h1 = f"{n}'s CS2 skins"
-        lead = (f"{n} ({rn}) plays as {role} for {p['t']}. Knife: {', '.join(x['w'] + ' ' + x['s'] for x in kn)}; gloves: {', '.join(x['w'] + ' ' + x['s'] for x in gl)}"
-                + (f"; AK-47: {gn('AK-47').split(' | ')[1]}" if gn("AK-47") else "") + (f"; AWP: {gn('AWP').split(' | ')[1]}" if gn("AWP") else "")
-                + f". The whole loadout costs about {m(tot)} at current prices. Inventory as of {ds}.")
-        body = (f'<div class="pro-top">{tags}<div class="sum"><small>Whole loadout approx.</small><b>{e(m(tot))}</b></div></div>'
-                f'<div class="pp-grid">{grid}</div><a class="pro-go" href="{setlink(lang, items)}">Build {e(n)}\'s loadout →</a>'
-                f'<p>Opens {e(n)}\'s set in the builder, where you can swap pricey skins for cheaper ones in the same colors and set your own budget.</p>'
-                f'<h2>Other pro player skins</h2>{others_html}<p><a href="{URL[lang]}">← All pro players</a></p>')
-        faq = [(f"What knife does {n} use?", f"{', '.join(x['w'] + ' ' + x['s'] for x in kn)}."),
-               (f"What gloves does {n} use?", f"{', '.join(x['w'] + ' ' + x['s'] for x in gl)}."),
+        desc = f"The skins {n} ({rn}, {p['t']}) uses: {', '.join(main_items[:4])}. Whole loadout ≈ {m(tot)}."
+        h_lo, h_more = "Loadout", "More pro players"
+        faq = [(f"What knife does {n} use?", ", ".join(f'{x["w"]} {x["s"]}' for x in kn) + "."),
+               (f"What gloves does {n} use?", ", ".join(f'{x["w"]} {x["s"]}' for x in gl) + "."),
                (f"How much is {n}'s inventory worth?", f"The knife, gloves and main weapons cost about {m(tot)} at current prices."),
                (f"Can I build {n}'s loadout cheaper?", "Yes: open it in the Skinset builder, keep your favourite skins and set a budget — the rest is matched by color.")]
         crumbs = [("Home", "/en/"), ("Pro player skins", URL[lang]), (n, purl(lang, p))]
-    url = build(lang, purl(lang, p), title, desc, h1, crumbs, lead, body, faq, [x["n"] for x, _ in items])
-    write_css(url); return url
+    meta = f'{e(p["t"])} · {e(role)} · {p["c"]}'
+    main = (f'<section class="pz-hero" style="--tc:{tc(p)}">{tile(p, items, True)}<div><div class="meta">{meta}</div><h1>{e(n)}</h1><div class="ul"></div>'
+            f'<p class="sm">{sm}</p><p class="ds">{ds_}</p>{btns}<br>{pill}</div></section>'
+            f'<h2>{h_lo}</h2>{lo}<h2>{h_more}</h2>{more}')
+    return write(lang, purl(lang, p), title, desc, crumbs, main, faq, [x["n"] for x, _ in items])
 
 
 def main():
@@ -148,37 +233,35 @@ def main():
     for lang in ("ru", "en"):
         m = lambda v: money(lang, v * RATE[lang])
         for i, (p, items) in enumerate(R):
-            others = [R[(i + k) % len(R)] for k in range(1, 5)]
-            made.append(player_page(lang, p, items, others))
-        names = [p["n"] for p, _ in R]
-        top = max(R, key=lambda z: total(z[1]))
-        grid = '<div class="pros">' + "".join(card(lang, p, it) for p, it in R) + "</div>"
+            made.append(player_page(lang, p, items, [R[(i + k) % len(R)] for k in range(1, 5)]))
+        names = [p["n"] for p, _ in R]; top = max(R, key=lambda z: total(z[1]))
+        grid = '<div class="pz-grid">' + "".join(card(lang, p, it) for p, it in R) + "</div>"
         if lang == "ru":
+            chips = '<div class="pz-chips"><button class="on" data-f="">Все</button><button data-f="awp">Снайперы</button><button data-f="rifler">Райфлеры</button></div>'
+            h1 = "Скины про-игроков CS2"
+            lead = f"Инвентари {len(R)} топовых игроков CS2: нож, перчатки, AK-47, M4, AWP и пистолеты с ценами. Самый дорогой сет сейчас у {top[0]['n']} — около {m(total(top[1]))}. Выбери игрока, чтобы посмотреть его скины и собрать такой же сет."
+            extra = ('<h2>Как собрать сет как у про-игрока дешевле</h2><p>Открой инвентарь игрока и нажми «Собрать сет». В конструкторе закрепи скины, которые нравятся больше всего, и задай бюджет — Skinset подберёт остальное в той же цветовой гамме.</p>'
+                     '<a class="pz-cta" href="/">Собрать свой сет →</a>')
             title = "Скины про-игроков CS2: какие скины у donk, ZywOo, m0NESY, s1mple, NiKo — Skinset"
             desc = f"Какими скинами играют про-игроки CS2: {', '.join(names[:7])} и другие. Нож, перчатки, AK-47, M4, AWP, цена каждого сета и кнопка «собрать такой же»."
-            lead = (f"Инвентари {len(R)} топовых игроков CS2: нож, перчатки, AK-47, M4A4 и M4A1-S, AWP, Desert Eagle, USP-S и Glock-18. "
-                    f"Самый дорогой сет сейчас у {top[0]['n']} — около {m(total(top[1]))}. Выбери игрока, чтобы посмотреть его скины и собрать такой же сет в конструкторе.")
-            body = grid + ('<h2>Как собрать сет как у про-игрока дешевле</h2><p>Открой инвентарь игрока и нажми «Собрать сет». В конструкторе закрепи скины, которые нравятся больше всего, и задай бюджет — Skinset подберёт остальное в той же цветовой гамме.</p>'
-                           '<p><a class="cta" href="/">Собрать свой сет →</a></p>')
             faq = [("Какие скины у про-игроков CS2?", "Чаще всего — ножи Doppler (Ruby, Sapphire, Black Pearl) и Gamma Doppler, перчатки Crimson Kimono и Hedge Maze, на AK-47 — Case Hardened, Bloodsport и Wild Lotus."),
                    ("У кого самый дорогой инвентарь?", f"Среди игроков на странице — у {top[0]['n']}: около {m(total(top[1]))} только за основной сет."),
                    ("Можно ли собрать такой же сет дешевле?", "Да: открой сет игрока в конструкторе Skinset, оставь любимые скины и задай бюджет.")]
             crumbs = [("Главная", "/"), ("Скины про-игроков", URL[lang])]
-            h1 = "Скины про-игроков CS2"
         else:
+            chips = '<div class="pz-chips"><button class="on" data-f="">All</button><button data-f="awp">AWPers</button><button data-f="rifler">Riflers</button></div>'
+            h1 = "CS2 pro player skins"
+            lead = f"Inventories of {len(R)} top CS2 players: knife, gloves, AK-47, M4, AWP and pistols with prices. The most expensive loadout right now belongs to {top[0]['n']}, about {m(total(top[1]))}. Pick a player to see their skins and build the same set."
+            extra = ('<h2>How to get a pro loadout for less</h2><p>Open a player\'s inventory and hit “Build”. In the builder, lock the skins you like most and set a budget — Skinset fills the rest in the same palette.</p>'
+                     '<a class="pz-cta" href="/en/">Build your own loadout →</a>')
             title = "CS2 pro player skins: donk, ZywOo, m0NESY, s1mple, NiKo inventories — Skinset"
             desc = f"What skins CS2 pros use: {', '.join(names[:7])} and more. Knife, gloves, AK-47, M4, AWP, loadout prices and one-click 'build the same set'."
-            lead = (f"Inventories of {len(R)} top CS2 players: knife, gloves, AK-47, M4A4 and M4A1-S, AWP, Desert Eagle, USP-S and Glock-18. "
-                    f"The most expensive loadout right now belongs to {top[0]['n']}, about {m(total(top[1]))}. Pick a player to see their skins and build the same set.")
-            body = grid + ('<h2>How to get a pro loadout for less</h2><p>Open a player\'s inventory and hit “Build”. In the builder, lock the skins you like most and set a budget — Skinset fills the rest in the same palette.</p>'
-                           '<p><a class="cta" href="/en/">Build your own loadout →</a></p>')
             faq = [("What skins do CS2 pros use?", "Mostly Doppler knives (Ruby, Sapphire, Black Pearl) and Gamma Doppler, Crimson Kimono and Hedge Maze gloves, and AK-47 Case Hardened, Bloodsport and Wild Lotus."),
                    ("Who has the most expensive inventory?", f"Among the players here, {top[0]['n']}: about {m(total(top[1]))} for the main loadout alone."),
                    ("Can I build the same loadout cheaper?", "Yes: open the player's set in the Skinset builder, keep your favourite skins and set a budget.")]
             crumbs = [("Home", "/en/"), ("Pro player skins", URL[lang])]
-            h1 = "CS2 pro player skins"
-        url = build(lang, URL[lang], title, desc, h1, crumbs, lead, body, faq, names)
-        write_css(url); made.append(url)
+        main = f'<h1>{e(h1)}</h1><p class="lead">{e(lead)}</p>{chips}{grid}{extra}'
+        made.append(write(lang, URL[lang], title, desc, crumbs, main, faq, names))
     sm = os.path.join(ROOT, "sitemap.xml"); x = open(sm, encoding="utf-8").read(); d = datetime.date.today().isoformat()
     add = "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{d}</lastmod></url>\n" for p in made if f"<loc>{SITE}{p}</loc>" not in x)
     open(sm, "w", encoding="utf-8").write(x.replace("</urlset>", add + "</urlset>"))

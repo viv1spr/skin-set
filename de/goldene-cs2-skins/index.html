@@ -805,6 +805,44 @@ html{scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
 ::-webkit-scrollbar-thumb:hover{background:var(--pick,#c4161c);background-clip:padding-box}
 ::-webkit-scrollbar-corner{background:transparent}
 @media(max-width:600px){body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc),body:not([data-route="home"])>main:not([class]),body[data-route="feed"] aside.feed{padding-left:14px!important;padding-right:14px!important}}
+</style><style id="hud-css">
+/* CS2 HUD — контентные страницы (сеты, блог, инструменты) */
+:root{--hp:rgba(11,12,15,.88);--hl:rgba(255,255,255,.08);--hl2:rgba(255,255,255,.16);--ha:var(--pick,#c4161c);--mono:ui-monospace,"SFMono-Regular","JetBrains Mono",Consolas,monospace}
+.hz :is(.eyebrow,.pg-eb){display:inline-flex!important;align-items:center;gap:10px!important;padding:6px 10px 6px 8px!important;margin-bottom:16px!important;border:1px solid var(--hl2)!important;background:rgba(255,255,255,.03)!important;font:600 .7rem/1 var(--mono)!important;letter-spacing:.14em!important;text-transform:uppercase;color:var(--soft)!important}
+.hz :is(.eyebrow,.pg-eb)::before{content:""!important;width:8px!important;height:8px!important;margin:0!important;background:var(--ha)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ha) 25%,transparent);animation:hzb 1.6s steps(2) infinite}
+@keyframes hzb{50%{opacity:.25}}
+.hz :is(.eyebrow,.pg-eb) a{color:inherit}
+.hz h1{letter-spacing:.03em!important}
+.hz h1::after{content:"";display:block;flex-basis:100%;width:120px;height:3px;margin-top:14px;background:linear-gradient(90deg,var(--ha) 0 50%,transparent 50% 58%,var(--ha) 58% 70%,transparent 70% 78%,var(--ha) 78% 84%,transparent 84%);background-size:100% 100%}
+.hz{counter-reset:hs}
+.hz h2:not(.h1){counter-increment:hs}
+.hz h2:not(.h1)::before{content:counter(hs,decimal-leading-zero);flex:none;display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;border:1px solid color-mix(in srgb,var(--ha) 60%,transparent);color:#ff6b6b;font:700 .72rem/1 var(--mono);letter-spacing:.06em;background:color-mix(in srgb,var(--ha) 10%,transparent)}
+.hz :is(details,.step,.kpi,.lst,.fc-card,.iv-tool,.iv-pv,.mk,.lvb,.mx-feat,.mt-msg,.pubwrap,.feed-note){position:relative;background:var(--hp)!important;border:1px solid var(--hl)!important;border-radius:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important}
+.hz :is(details,.step,.kpi,.lst,.fc-card,.iv-tool,.iv-pv,.mk,.lvb,.mx-feat,.pubwrap)::after{content:"";position:absolute;inset:-1px;pointer-events:none;border:0;
+ background:linear-gradient(var(--ha),var(--ha)) 0 0/12px 2px no-repeat,linear-gradient(var(--ha),var(--ha)) 0 0/2px 12px no-repeat,linear-gradient(var(--hl2),var(--hl2)) 100% 100%/12px 2px no-repeat,linear-gradient(var(--hl2),var(--hl2)) 100% 100%/2px 12px no-repeat}
+.hz :is(.step,.kpi,.fc-card,.mk,.post-card,.fs){transition:transform .15s,border-color .15s}
+.hz :is(.step,.kpi,.fc-card,.mk):hover{border-color:var(--hl2)!important;transform:translateY(-2px)}
+.hz :is(.post-card,.fs){border-radius:0!important}
+.hz :is(.post-card,.fs):hover{border-color:color-mix(in srgb,var(--ha) 55%,transparent)!important}
+.hz details{margin:0 0 8px!important;padding:0!important}
+.hz details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px!important;cursor:pointer;font:600 .92rem/1.3 var(--hud)!important;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.hz details>summary::-webkit-details-marker{display:none}
+.hz details>summary::after{content:"+"!important;flex:none;display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--hl2);font:600 1rem/1 var(--mono);color:var(--soft);transform:none!important;background:none!important;position:static!important}
+.hz details[open]>summary::after{content:"−"!important;border-color:var(--ha);color:#fff;background:var(--ha)!important}
+.hz details[open]{border-color:var(--hl2)!important}
+.hz details>:not(summary){padding-left:18px!important;padding-right:18px!important}
+.hz details>:last-child:not(summary){padding-bottom:16px!important}
+.hz table{border-collapse:collapse!important;background:var(--hp)!important;border:1px solid var(--hl)!important;font-variant-numeric:tabular-nums}
+.hz th{background:rgba(255,255,255,.05)!important;color:var(--soft)!important;font:600 .7rem/1.2 var(--mono)!important;letter-spacing:.12em!important;text-transform:uppercase;border-bottom:1px solid var(--hl2)!important}
+.hz td{border-bottom:1px solid rgba(255,255,255,.05)!important}
+.hz tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+.hz tbody tr:hover{background:rgba(255,255,255,.045)!important;box-shadow:inset 3px 0 0 var(--ha)}
+.hz :is(.kpi b,.kpi strong,.lvb b,.mn b,.fc-card output,.pr em,.lst b,.iv-pv b,td){font-variant-numeric:tabular-nums}
+.hz :is(.kpi,.lvb .mn,.mn)>:first-child{font-family:var(--mono)}
+.hz :is(input[type=text],input[type=search],input[type=number],input:not([type]),select,textarea){background:rgba(0,0,0,.45)!important;border:1px solid var(--hl2)!important;border-radius:0!important;color:var(--ink)!important;font-family:var(--body)!important}
+.hz :is(input,select,textarea):focus{outline:none!important;border-color:var(--ha)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ha) 22%,transparent)!important}
+.hz .lead,.hz .pg-l{border-left:2px solid var(--hl2);padding-left:14px!important}
+@media(prefers-reduced-motion:reduce){.hz :is(.eyebrow,.pg-eb)::before{animation:none}}
 </style></head>
 <body>
 <div class="scene night" id="scene" aria-hidden="true">
@@ -1942,5 +1980,5 @@ sv.addEventListener("click",()=>{const x=snap();if(!x.items.length)return;const 
 hb.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();show()});badge();
 try{if(/[?&]my=1/.test(location.search))show()}catch(e){}return true}
 let n=0;(function go(){if(mount()||++n>60)return;setTimeout(go,150)})();
-})()</script></body>
+})()</script><script id="hud-js">(()=>{const r=document.body.dataset.route;if(r==="home")return;const sel=["main.pg",".page.doc",r==="feed"?"aside.feed":null].filter(Boolean).join(",");const f=()=>document.querySelectorAll(sel).forEach(e=>e.classList.add("hz"));f();document.addEventListener("DOMContentLoaded",f)})()</script></body>
 </html>

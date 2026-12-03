@@ -1077,6 +1077,86 @@ setInterval(()=>{if(typeof FEED==="undefined")return;const s=FEED.length+":"+FEE
 })()</script>"""
 
 
+BT_T = {
+ "ru": ("Выпуск", "Всё о скинах CS2", "материалов", "Главная тема", "Читать статью", "Ещё в номере", "Все статьи", "мин чтения", "Рынок", "цены обновляются каждые 4 часа", ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"]),
+ "en": ("Issue", "All about CS2 skins", "articles", "Top story", "Read article", "More in this issue", "All articles", "min read", "Market", "prices update every 4 hours", ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]),
+ "de": ("Ausgabe", "Alles über CS2-Skins", "Artikel", "Top-Thema", "Artikel lesen", "Mehr in dieser Ausgabe", "Alle Artikel", "Min. Lesezeit", "Markt", "Preise alle 4 Stunden aktualisiert", ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"]),
+ "pt": ("Edição", "Tudo sobre skins de CS2", "artigos", "Destaque", "Ler artigo", "Mais nesta edição", "Todos os artigos", "min de leitura", "Mercado", "preços atualizados a cada 4 horas", ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"]),
+ "tr": ("Sayı", "CS2 skinleri hakkında her şey", "makale", "Manşet", "Makaleyi oku", "Bu sayıda ayrıca", "Tüm makaleler", "dk okuma", "Piyasa", "fiyatlar 4 saatte bir güncellenir", ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"]),
+ "pl": ("Wydanie", "Wszystko o skinach CS2", "artykułów", "Temat numeru", "Czytaj artykuł", "Więcej w tym numerze", "Wszystkie artykuły", "min czytania", "Rynek", "ceny aktualizowane co 4 godziny", ["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"]),
+}
+BT_CSS = """<style id="bt-css">
+body[data-route="blog"] .page.doc.bt>.eyebrow,body[data-route="blog"] .page.doc.bt>h1:not(.bt-h),body[data-route="blog"] .page.doc.bt>.lead{display:none!important}
+.bt-mast{text-align:center;padding:10px 0 0}.bt-mast small{font:600 .72rem/1 ui-monospace,Consolas,monospace;letter-spacing:.22em;color:#e6b85c;text-transform:uppercase}
+.bt-h{margin:8px 0 0!important;font:700 clamp(2.6rem,8vw,5.2rem)/.95 var(--hud)!important;text-transform:uppercase;letter-spacing:.04em!important;text-shadow:none!important}.bt-h::after{display:none!important}.bt-h span{color:#c4161c}
+.bt-rule{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding:8px 0;border-top:1px solid #f3f1ea;border-bottom:4px double #3a3d44;font:500 .7rem/1.3 ui-monospace,Consolas,monospace;color:#9aa1ad;letter-spacing:.08em;text-transform:uppercase}
+.bt-rule b{color:#f3f1ea;font-weight:500}.bt-rule i{font-style:normal;color:#6fe3a3}
+.bt-sec{display:flex;overflow-x:auto;border-bottom:1px solid #23252b;scrollbar-width:none}.bt-sec::-webkit-scrollbar{display:none}
+.bt-sec button{flex:none;padding:11px 16px;background:none;border:0;border-right:1px solid #23252b;color:#9aa1ad;font:600 .78rem/1 var(--hud);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.bt-sec button:hover{color:#fff}.bt-sec button.on{color:#fff;box-shadow:inset 0 -3px 0 #c4161c}
+.bt-tick{display:flex;gap:26px;margin-top:16px;padding:10px 14px;background:#121317;border:1px solid #23252b;font:500 .78rem/1 ui-monospace,Consolas,monospace;color:#9aa1ad;overflow:hidden;white-space:nowrap;text-decoration:none}
+.bt-tick[hidden]{display:none}.bt-tick span:first-child{color:#c4161c;font-weight:700}.bt-tick b{color:#f3f1ea;font-weight:500}.bt-tick .u{color:#6fe3a3;font-style:normal}.bt-tick .d{color:#ff6b6b;font-style:normal}
+.bt-pg{display:grid;grid-template-columns:2fr 1fr 1fr;margin-top:18px}.bt-col{padding:0 18px;border-right:1px solid #23252b;min-width:0}.bt-col:first-child{padding-left:0}.bt-col:last-child{border:0;padding-right:0}
+.bt a{color:inherit;text-decoration:none}
+.bt-ar{position:relative;display:grid;place-items:center;background:radial-gradient(55% 65% at 50% 55%,color-mix(in srgb,var(--c0) 40%,transparent),transparent 72%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/8px 8px,#121317;border:1px solid #23252b;border-bottom:3px solid var(--c0);overflow:hidden}
+.bt-ar img{max-width:74%;max-height:84%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.6));transition:transform .25s}
+.bt a:hover .bt-ar img{transform:scale(1.05) rotate(-2deg)}
+.bt-k{font:600 .66rem/1 ui-monospace,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--c0) 70%,#fff)}
+.bt-lead .bt-ar{height:300px}.bt-lead .bt-k{display:block;margin-top:14px}.bt-lead h2{margin:12px 0 8px!important;padding:0!important;font:700 clamp(1.6rem,3vw,2.3rem)/1.04 var(--hud)!important;text-transform:uppercase}.bt-lead h2::before,.bt-lead h2::after{display:none!important}
+.bt-lead p{margin:0;color:#b9b4a7;font-size:1rem;line-height:1.6}.bt-lead p::first-letter{float:left;font:700 3.2rem/.85 var(--hud);color:#c4161c;margin:4px 8px 0 0}
+.bt-meta{margin-top:12px;font:500 .72rem/1 ui-monospace,Consolas,monospace;color:#6c7380;letter-spacing:.08em}
+.bt-cta{display:inline-flex;margin-top:14px;height:40px;align-items:center;padding:0 16px;background:#c4161c;color:#fff;font:600 .8rem/1 var(--hud);letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.bt-it{display:block;padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid #23252b}.bt-col .bt-it:last-child{border:0;margin-bottom:0}
+.bt-it b{display:block;margin:6px 0;font:600 1.1rem/1.18 var(--hud);transition:color .15s}.bt-it:hover b,.bt-lead:hover h2{color:#ff6b6b}.bt-it p{margin:0;font-size:.84rem;line-height:1.5;color:#9aa1ad}.bt-it .bt-ar{height:110px;margin-bottom:10px}
+.bt-hl{margin-top:22px;padding-top:10px;border-top:4px double #3a3d44}.bt-hl h3{margin:0 0 14px!important;font:700 1.1rem/1 var(--hud)!important;letter-spacing:.14em;text-transform:uppercase;color:#e6b85c}.bt-hl h3::before,.bt-hl h3::after{display:none!important}
+.bt-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 0}.bt-row .bt-it{padding:0 16px;margin:0;border:0;border-right:1px solid #23252b}.bt-row .bt-it:nth-child(4n+1){padding-left:0}.bt-row .bt-it:nth-child(4n){border:0;padding-right:0}
+.bt [hidden]{display:none!important}
+@media(max-width:900px){.bt-pg{grid-template-columns:1fr 1fr}.bt-pg .bt-col:first-child{grid-column:1/-1;padding:0 0 18px;border:0;border-bottom:1px solid #23252b;margin-bottom:18px}.bt-pg .bt-col:nth-child(2){padding-left:0}.bt-row{grid-template-columns:repeat(2,minmax(0,1fr))}.bt-row .bt-it:nth-child(2n+1){padding-left:0}.bt-row .bt-it:nth-child(2n){border:0;padding-right:0;padding-left:16px}}
+@media(max-width:600px){.bt-rule{flex-direction:column;align-items:center;gap:4px;text-align:center}.bt-pg{grid-template-columns:1fr}.bt-pg .bt-col{padding:0!important;border:0!important}.bt-pg .bt-col:nth-child(2){border-bottom:1px solid #23252b!important;margin-bottom:14px}.bt-lead .bt-ar{height:210px}.bt-tick{font-size:.7rem;gap:18px}.bt-row .bt-it{padding:0 8px!important}.bt-row .bt-it:nth-child(2n+1){padding-left:0!important}.bt-row .bt-it:nth-child(2n){padding-right:0!important}.bt-row .bt-it .bt-ar{height:90px}.bt-row b{font-size:.95rem}}
+</style>"""
+BT_JS = """<script id="bt-js">(()=>{const r=document.querySelector(".bt");if(!r)return;
+const sec=r.querySelector(".bt-sec");sec&&sec.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sec.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));const f=b.dataset.f;r.querySelectorAll("[data-tag]").forEach(a=>a.hidden=!!f&&a.dataset.tag!==f)});
+const t=r.querySelector(".bt-tick");if(!t)return;const ru=document.documentElement.lang.startsWith("ru");const fm=v=>ru?Math.round(v*90).toLocaleString("ru-RU")+" ₽":"$"+(v<100?v.toFixed(2):Math.round(v).toLocaleString("en-US"));
+fetch("/data/market.json",{cache:"no-store"}).then(x=>x.ok?x.json():null).then(m=>{if(!m)return;const a=[...(m.up||[]).slice(0,3).map(x=>[x,1]),...(m.down||[]).slice(0,3).map(x=>[x,0])].sort(()=>Math.random()-.5);
+t.innerHTML='<span>'+t.dataset.l+'</span>'+a.map(([x,u])=>'<span>'+x[0].replace(/</g,"")+' ('+x[1]+') <b>'+fm(x[3])+'</b> <i class="'+(u?"u":"d")+'">'+(u?"▲ ":"▼ ")+Math.abs(x[2]).toFixed(1)+'%</i></span>').join("");t.hidden=false}).catch(()=>{})})()</script>"""
+
+
+def blogtimes(s):
+    """Главная блога — «газета» в стиле Skinset (все языки)."""
+    if 'data-page="blog"' not in s or 'class="post-card big' not in s: return s
+    s = re.sub(r'<style id="bt-css">.*?</style>', '', s, flags=re.S)
+    s = re.sub(r'<script id="bt-js">.*?</script>', '', s, flags=re.S)
+    m = re.search(r'<html[^>]*lang="([a-zA-Z]+)', s); lang = (m.group(1).lower() if m else "ru")[:2]
+    T = BT_T.get(lang, BT_T["en"])
+    a = s.find('<a class="post-card big'); g = s.find('<div class="post-grid">', a)
+    if g < 0: return s
+    e = s.find('</a></div>', g) + len('</a></div>')
+    block = s[a:e]
+    cards = re.findall(r'<a class="post-card[^"]*" href="([^"]+)" data-tag="([^"]*)" style="--c0:([^"]+)"><div class="pc-art">(?:<img src="([^"]*)"[^>]*>)?(?:<span class="pc-tag">([^<]*)</span>)?</div><div class="pc-body">(?:<span class="pc-feat">[^<]*</span>)?<b>(.*?)</b><p>(.*?)</p><div class="pc-meta"><span>([^<]*)</span><span>([^<]*)</span>', block, flags=re.S)
+    if len(cards) < 4: return s
+    chips = re.findall(r'<button(?: class="on")? data-f="([^"]*)">([^<]*)</button>', block[:block.find('<div class="post-grid">')])
+    def sd(d):
+        mm = re.match(r'(\d+)\s+(\S+)', d); return d if not mm else d.rsplit(' ', 1)[0] if lang != "en" else d.split(',')[0]
+    def it(c, img=False, desc=True, cls="bt-it"):
+        href, tag, c0, im, tl, t, dsc, d, mn = c
+        return (f'<a class="{cls}" href="{href}" data-tag="{tag}" style="--c0:{c0}">' + (f'<div class="bt-ar"><img src="{im}" alt="" loading="lazy"></div>' if img and im else "")
+                + f'<span class="bt-k">{tl} · {sd(d)}</span><b>{t}</b>' + (f'<p>{dsc[:120].rsplit(" ",1)[0]}…</p>' if desc and dsc else "") + '</a>')
+    L = cards[0]; href, tag, c0, im, tl, t, dsc, d, mn = L
+    import datetime
+    today = datetime.date.today(); issue = len(cards)
+    lead = (f'<a class="bt-lead" href="{href}" data-tag="{tag}" style="--c0:{c0}"><div class="bt-ar">' + (f'<img src="{im}" alt="">' if im else "") + f'</div>'
+            f'<span class="bt-k">{tl} · {T[3]}</span><h2>{t}</h2><p>{dsc}</p><div class="bt-meta">{d} · {mn}</div><span class="bt-cta">{T[4]} →</span></a>')
+    col2 = "".join(it(c) for c in cards[1:4]); col3 = "".join(it(c, img=(i < 2), desc=False) for i, c in enumerate(cards[4:7]))
+    rest = "".join(it(c, img=True, desc=False) for c in cards[7:])
+    sec = '<div class="bt-sec"><button class="on" data-f="">' + T[6] + '</button>' + "".join(f'<button data-f="{f}">{n}</button>' for f, n in chips if f) + '</div>'
+    html = (f'<div class="bt-mast"><small>{T[0]} № {issue} · {T[10][today.month-1]} {today.year} · CS2</small><h1 class="bt-h">Skinset <span>Times</span></h1></div>'
+            f'<div class="bt-rule"><span><b>{T[1]}</b></span><span>{len(cards)} {T[2]}</span><span><i>●</i> {T[9]}</span></div>{sec}'
+            f'<a class="bt-tick" href="{ {"ru":"/rynok-cs2/"}.get(lang,"/en/cs2-market/")}" data-l="{T[8]}" hidden></a>'
+            f'<div class="bt-pg"><div class="bt-col">{lead}</div><div class="bt-col">{col2}</div><div class="bt-col">{col3}</div></div>'
+            + (f'<div class="bt-hl"><h3>{T[5]}</h3><div class="bt-row">{rest}</div></div>' if rest else ""))
+    s = s[:a] + html + s[e:]
+    s = s.replace('<div class="page doc" data-page="blog">', '<div class="page doc bt" data-page="blog">', 1)
+    return s.replace('</head>', BT_CSS + '</head>', 1).replace('</body>', BT_JS + '</body>', 1)
+
 def setmap(s):
     """Страница «Сеты»: тактическая карта Dust II с сетами по цветовым зонам + панель сета."""
     s = re.sub(r'<style id="sm-css">.*?</style>', '', s, flags=re.S)
@@ -1368,7 +1448,7 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = setmap(hudlook(grid14(variety(mysets(fitcolor(moremenu(prolinks(mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))))))))))))))))))
+    s = blogtimes(setmap(hudlook(grid14(variety(mysets(fitcolor(moremenu(prolinks(mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang))))))))))))))))))))))))))))))))))
     return s
 
 

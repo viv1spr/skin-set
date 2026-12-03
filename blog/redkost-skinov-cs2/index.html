@@ -748,7 +748,34 @@ body[data-route="shops"] h2{margin-top:28px!important}
 #tmenu.mm a:hover,#tmenu.mm a.on{background:rgba(255,255,255,.06)}
 #tmenu.mm a:hover .xi,#tmenu.mm a.on .xi{background:rgba(255,255,255,.11);color:#fff}
 #tmenu.mm hr{border:0;border-top:1px solid rgba(255,255,255,.07);margin:6px 4px}
-}#srcNote{display:none!important}</style></head>
+}#srcNote{display:none!important}</style><style id="ms-css">
+.dock-in .ms-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;flex:none}
+.dock-in .ms-b svg{width:18px;height:18px}
+.dock-in .ms-b .ms-n{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e6b85c;color:#111;font:800 .68rem/18px var(--hud,sans-serif);text-align:center}
+.dock-in .ms-b .ms-n:empty{display:none}
+.dock-in .ms-b.ok{border-color:#22c55e!important;color:#86efac!important}
+@media(max-width:700px){.dock-in .ms-b .ms-t{display:none}.dock-in .ms-b{width:48px;padding:0!important}}
+.ms-sh{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
+.ms-sh[hidden]{display:none}
+.ms-p{width:min(640px,100%);max-height:min(80vh,720px);display:flex;flex-direction:column;background:#15161b;border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.ms-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ms-h b{font:700 1.25rem/1 var(--hud,sans-serif);color:#f2efe8}.ms-h small{display:block;margin-top:6px;color:#8e8a80;font-size:.8rem}
+.ms-x{width:36px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:none;color:#cfcac0;font-size:1.3rem;cursor:pointer}
+.ms-l{overflow:auto;padding:10px 12px 14px;display:flex;flex-direction:column;gap:10px}
+.ms-e{padding:34px 20px;text-align:center;color:#8e8a80;line-height:1.5}
+.ms-i{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;background:#1b1c22;border:1px solid rgba(255,255,255,.07)}
+.ms-i:hover{border-color:rgba(255,255,255,.18)}
+.ms-th{flex:none;display:grid;grid-template-columns:repeat(3,38px);grid-auto-rows:28px;gap:3px;padding:4px;border-radius:9px;background:#111216}
+.ms-th img{width:38px;height:28px;object-fit:contain}
+.ms-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.ms-m input{width:100%;background:none;border:1px solid transparent;border-radius:6px;padding:3px 6px;margin-left:-6px;color:#f2efe8;font:700 1rem/1.2 var(--hud,sans-serif)}
+.ms-m input:hover{border-color:rgba(255,255,255,.12)}.ms-m input:focus{outline:none;border-color:#e6b85c;background:#111216}
+.ms-m small{color:#8e8a80;font-size:.78rem}.ms-m small em{font-style:normal;color:#f3d38c;font-weight:700}
+.ms-a{display:flex;gap:6px;flex:none}
+.ms-a button{height:36px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:none;color:#e6e2d9;font:600 .8rem/1 var(--body,system-ui);cursor:pointer}
+.ms-a .op{background:#e8402a;border-color:#e8402a;color:#fff}.ms-a .dl{width:36px;padding:0;color:#9b988f}.ms-a .dl:hover{color:#ff6b6b;border-color:#ff6b6b}
+@media(max-width:560px){.ms-i{flex-wrap:wrap}.ms-a{width:100%}.ms-a .op{flex:1}}
+</style></head>
 <body>
 <div class="scene night" id="scene" aria-hidden="true">
   <div class="pan" data-par="14"><svg class="panorama" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -1920,5 +1947,44 @@ const K=h=>/pro-(igrokov|player)/.test(h)?"pro":/inventar|inventory|inventarwert
 const G={pro:1,inv:2,mat:2,mkt:2,flt:2,how:3,shop:3};const as=[...m.querySelectorAll("a")].map((a,i)=>[a,i]).sort((x,y)=>((G[K(x[0].getAttribute("href")||"")]||3)-(G[K(y[0].getAttribute("href")||"")]||3))||x[1]-y[1]).map(z=>z[0]);let last=0;const frag=document.createDocumentFragment();
 as.forEach(a=>{const k=K(a.getAttribute("href")||"");const g=k?G[k]:3;if(g!==last){if(last)frag.appendChild(document.createElement("hr"));const h=document.createElement("div");h.className="xg";h.textContent=D["g"+g];frag.appendChild(h);last=g}
 const t=a.textContent.trim();a.innerHTML='<span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||I.how)+'</svg></span><span class="xt"><b></b>'+(k?'<small></small>':'')+'</span>'+(k==="pro"?'<span class="xn">NEW</span>':'');a.querySelector("b").textContent=t;if(k)a.querySelector("small").textContent=D[k];frag.appendChild(a)});
-m.innerHTML="";m.appendChild(frag);m.classList.add("mm")})();</script></body>
+m.innerHTML="";m.appendChild(frag);m.classList.add("mm")})();</script><script id="ms-js">(()=>{
+const L=(document.documentElement.lang||"ru").slice(0,2);
+const T={ru:{save:"Сохранить",my:"Мои сеты",title:"Мои сеты",sub:"Видны только тебе, хранятся в этом браузере",empty:"Пока пусто. Собери сет и нажми «Сохранить» в нижней панели — он появится здесь.",open:"Открыть",del:"Удалить",saved:"Сет сохранён в «Мои сеты»",opened:"Сет открыт",name:"Сет",items:"предм.",confirm:"Удалить этот сет?"},
+uk:{save:"Зберегти",my:"Мої сети",title:"Мої сети",sub:"Бачиш лише ти, зберігаються в цьому браузері",empty:"Поки порожньо. Збери сет і натисни «Зберегти» внизу — він з'явиться тут.",open:"Відкрити",del:"Видалити",saved:"Сет збережено в «Мої сети»",opened:"Сет відкрито",name:"Сет",items:"предм.",confirm:"Видалити цей сет?"},
+en:{save:"Save",my:"My sets",title:"My sets",sub:"Only you can see them, stored in this browser",empty:"Nothing here yet. Build a set and hit “Save” in the bottom bar — it will show up here.",open:"Open",del:"Delete",saved:"Saved to My sets",opened:"Set opened",name:"Set",items:"items",confirm:"Delete this set?"}};
+const t=T[L]||T.en;const K="skinset_my";
+const load=()=>{try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}};
+const store=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const say=m=>{try{toast(m)}catch(e){}};
+function snap(){const it=[];let rub=0;for(const s of active()){const c=current(s.id);if(!c||!c.s)continue;it.push({slot:s.id,n:c.s.weapon+"|"+c.s.skin,img:c.s.img||""});rub+=c.s.priceRub||0}
+return{id:Date.now().toString(36),ts:Date.now(),name:"",colors:[...state.colors],preset:state.preset,wearBy:JSON.parse(JSON.stringify(state.wearBy||{})),items:it,rub}}
+function openSet(x){const fz={},ex=[];for(const it of x.items){const [w,sk]=it.n.split("|");const s=SKINS.find(q=>q.weapon===w&&q.skin===sk&&q.slot===it.slot)||SKINS.find(q=>q.weapon===w&&q.skin===sk);if(!s)continue;fz[it.slot]=s.i;if(EXTRA_SLOTS.some(e=>e.id===it.slot))ex.push(it.slot)}
+const slots=x.items.map(i=>i.slot);state.colors=[...x.colors];state.preset=x.preset;state.wearBy=x.wearBy||{};state.locked={};state.offset={};state.hist={};state.frozen=fz;state.extra=ex;state.hidden=BASE_SLOTS.filter(b=>!slots.includes(b.id)).map(b=>b.id);
+try{render()}catch(e){}try{save()}catch(e){}close();say(t.opened);scrollTo({top:0,behavior:"smooth"})}
+let sh=null;
+function draw(){const a=load();const l=sh.querySelector(".ms-l");sh.querySelector(".ms-h small").textContent=t.sub+" · "+a.length;
+if(!a.length){l.innerHTML='<div class="ms-e">'+esc(t.empty)+'</div>';return}
+l.innerHTML=a.map((x,i)=>{const d=new Date(x.ts).toLocaleDateString(L==="en"?"en-GB":L);const imgs=x.items.slice(0,6).map(it=>it.img?'<img src="'+esc(it.img)+'" alt="" loading="lazy">':'<i></i>').join("");
+let pr="";try{pr=x.rub?fmtMoney(x.rub):""}catch(e){}
+return'<div class="ms-i" data-i="'+i+'"><div class="ms-th">'+imgs+'</div><div class="ms-m"><input value="'+esc(x.name||(t.name+" "+(a.length-i)))+'" maxlength="40" aria-label="name"><small>'+x.items.length+" "+t.items+(pr?' · <em>'+esc(pr)+'</em>':"")+" · "+d+'</small></div><div class="ms-a"><button class="op" type="button">'+esc(t.open)+'</button><button class="dl" type="button" title="'+esc(t.del)+'" aria-label="'+esc(t.del)+'">✕</button></div></div>'}).join("")}
+function ensure(){if(sh)return;sh=document.createElement("div");sh.className="ms-sh";sh.hidden=true;
+sh.innerHTML='<div class="ms-p" role="dialog" aria-modal="true"><div class="ms-h"><div><b>'+esc(t.title)+'</b><small></small></div><button class="ms-x" type="button" aria-label="×">×</button></div><div class="ms-l"></div></div>';document.body.appendChild(sh);
+sh.addEventListener("click",e=>{if(e.target===sh||e.target.closest(".ms-x"))return close();const row=e.target.closest(".ms-i");if(!row)return;const i=+row.dataset.i;const a=load();
+if(e.target.closest(".op"))return openSet(a[i]);if(e.target.closest(".dl")){if(confirm(t.confirm)){a.splice(i,1);store(a);draw();badge()}}});
+sh.addEventListener("change",e=>{const inp=e.target.closest("input");if(!inp)return;const i=+inp.closest(".ms-i").dataset.i;const a=load();if(a[i]){a[i].name=inp.value.trim().slice(0,40);store(a)}});
+sh.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")e.target.blur()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)close()})}
+function show(){ensure();draw();sh.hidden=false}
+function close(){if(sh)sh.hidden=true}
+function badge(){const n=document.querySelector(".ms-b.my .ms-n");if(n){const c=load().length;n.textContent=c?String(c):""}}
+const IC={save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+my:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'};
+function mount(){const d=document.querySelector(".dock-in");if(!d||typeof state==="undefined"||typeof SKINS==="undefined")return false;if(d.querySelector(".ms-b"))return true;
+const rr=d.querySelector("#reroll");const mk=(cls,ic,tx)=>{const b=document.createElement("button");b.type="button";b.className="hudbtn ghost ms-b "+cls;b.innerHTML=ic+'<span class="ms-t">'+esc(tx)+'</span>'+(cls==="my"?'<span class="ms-n"></span>':"");return b};
+const sv=mk("sv",IC.save,t.save),my=mk("my",IC.my,t.my);if(rr){d.insertBefore(sv,rr);d.insertBefore(my,rr)}else{d.append(sv,my)}
+sv.addEventListener("click",()=>{const x=snap();if(!x.items.length)return;const a=load();a.unshift(x);store(a.slice(0,50));badge();sv.classList.add("ok");setTimeout(()=>sv.classList.remove("ok"),1200);say(t.saved)});
+my.addEventListener("click",show);badge();return true}
+let n=0;(function go(){if(mount()||++n>60)return;setTimeout(go,150)})();
+})()</script></body>
 </html>

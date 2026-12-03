@@ -716,6 +716,39 @@ def ctrlbar(s):
 
 MOBBTN_CSS='<style id="mobbtn-css">@media(max-width:700px){.wears>small{font-size:11px!important;margin-bottom:6px!important}.wears>div{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.wears>div::-webkit-scrollbar{display:none}.wears>div>button{flex:0 0 auto!important;min-width:68px!important;height:46px!important;padding:4px 10px!important;scroll-snap-align:start;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:2px}.wears>div>button>b{font-size:15px!important;line-height:1.1}.wears>div>button>small{font-size:11.5px!important}.wears>div>button:last-child{margin-right:20px}.info .buy a.csm,.buy a.csm.csm{height:50px!important;min-height:50px!important;box-sizing:border-box}.acts{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important}.acts>button{width:auto!important;min-width:0!important;flex:none!important;height:42px!important;min-height:42px!important;font-size:11.5px!important;padding:0 4px!important;display:flex!important;align-items:center;justify-content:center;gap:5px;white-space:nowrap}.acts>button svg{width:16px!important;height:16px!important;flex:none}}</style>'
 MOBBTN_JS='<script id="mobbtn-js">(function(){if(innerWidth>700)return;let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{document.querySelectorAll(".wears>div").forEach(r=>{const b=r.querySelector("[aria-pressed=\\"true\\"]");if(b&&!r.dataset.sv){r.dataset.sv=1;r.scrollLeft=Math.max(0,b.offsetLeft-r.offsetLeft-8)}})},60)}).observe(document.body,{childList:true,subtree:true})})()</script>'
+MM_CSS = """<style id="mm-css">@media(min-width:901px){
+#tmenu.mm{min-width:330px;padding:8px;background:#15161b;border:1px solid rgba(255,255,255,.12);border-radius:10px;box-shadow:0 22px 50px rgba(0,0,0,.6)}
+#tmenu.mm .mg{padding:10px 10px 4px;color:#7d7a72;font:600 .66rem/1 var(--hud,sans-serif);letter-spacing:.14em;text-transform:uppercase}
+#tmenu.mm .mg:first-child{padding-top:4px}
+#tmenu.mm a{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:7px;text-transform:none;letter-spacing:0;white-space:normal}
+#tmenu.mm a .mi{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.06);color:#cfcac0}
+#tmenu.mm a .mi svg{width:18px;height:18px}
+#tmenu.mm a .mt{display:flex;flex-direction:column;gap:3px;min-width:0}
+#tmenu.mm a .mt b{font:600 .92rem/1.15 var(--hud,sans-serif);color:#f2efe8;letter-spacing:.01em}
+#tmenu.mm a .mt small{font:400 .76rem/1.25 system-ui,sans-serif;color:#8e8a80}
+#tmenu.mm a .mn{margin-left:auto;padding:3px 6px;border-radius:4px;background:#ff3b4a;color:#fff;font:700 .6rem/1 var(--hud,sans-serif);letter-spacing:.08em}
+#tmenu.mm a:hover,#tmenu.mm a.on{background:rgba(255,255,255,.06)}
+#tmenu.mm a:hover .mi,#tmenu.mm a.on .mi{background:rgba(255,255,255,.11);color:#fff}
+#tmenu.mm hr{border:0;border-top:1px solid rgba(255,255,255,.07);margin:6px 4px}
+}</style>"""
+MM_JS = r"""<script id="mm-js">(()=>{if(innerWidth<901)return;const m=document.getElementById("tmenu");if(!m||m.classList.contains("mm"))return;
+const I={pro:'<path d="M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 16.8 6.1 20l1.3-6.5L2.5 8.9l6.6-.8z"/>',inv:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>',mat:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',mkt:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',flt:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01M9 18h6"/>',how:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/>',shop:'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/>'};
+const ru=document.documentElement.lang.startsWith("ru")||/[а-я]/i.test(m.textContent);
+const D=ru?{pro:"Сеты donk, ZywOo, s1mple и других",inv:"Сколько стоит твой инвентарь Steam",mat:"Расписание и результаты",mkt:"Цены и динамика рынка",flt:"Float и паттерн скина",how:"Как подбирается сет",shop:"Где выгоднее купить",g1:"Скины",g2:"Инструменты",g3:"О сайте"}:{pro:"donk, ZywOo, s1mple and more",inv:"What your Steam inventory is worth",mat:"Schedule and results",mkt:"Prices and market trends",flt:"Check a skin's float",how:"How sets are built",shop:"Where to buy for less",g1:"Skins",g2:"Tools",g3:"About"};
+const K=h=>/pro-(igrokov|player)/.test(h)?"pro":/inventar|inventory|inventarwert|envanter|inwentarz/.test(h)?"inv":/match|matchi|mecz|maclar|partidas|spiele/.test(h)?"mat":/rynok|market|markt|rynek|pazar|mercado/.test(h)?"mkt":/float/.test(h)?"flt":/kak-rabotaet|how-it|so-funk|como-func|nasil|jak-to/.test(h)?"how":/gde-kupit|where-to|wo-kaufen|onde|nereden|gdzie/.test(h)?"shop":null;
+const G={pro:1,inv:2,mat:2,mkt:2,flt:2,how:3,shop:3};const as=[...m.querySelectorAll("a")].map((a,i)=>[a,i]).sort((x,y)=>((G[K(x[0].getAttribute("href")||"")]||3)-(G[K(y[0].getAttribute("href")||"")]||3))||x[1]-y[1]).map(z=>z[0]);let last=0;const frag=document.createDocumentFragment();
+as.forEach(a=>{const k=K(a.getAttribute("href")||"");const g=k?G[k]:3;if(g!==last){if(last)frag.appendChild(document.createElement("hr"));const h=document.createElement("div");h.className="mg";h.textContent=D["g"+g];frag.appendChild(h);last=g}
+const t=a.textContent.trim();a.innerHTML='<span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||I.how)+'</svg></span><span class="mt"><b></b>'+(k?'<small></small>':'')+'</span>'+(k==="pro"?'<span class="mn">NEW</span>':'');a.querySelector("b").textContent=t;if(k)a.querySelector("small").textContent=D[k];frag.appendChild(a)});
+m.innerHTML="";m.appendChild(frag);m.classList.add("mm")})();</script>"""
+
+
+def moremenu(s):
+    """Desktop «Ещё»: grouped dropdown with icons and one-line descriptions."""
+    if 'id="tmenu"' not in s: return s
+    s = re.sub(r'<style id="mm-css">.*?</style>', '', s, flags=re.S)
+    s = re.sub(r'<script id="mm-js">.*?</script>', '', s, flags=re.S)
+    return s.replace('</head>', MM_CSS + '</head>', 1).replace('</body>', MM_JS + '</body>', 1)
+
 def prolinks(s):
     """«Скины про-игроков» в меню «Ещё»."""
     if '/skiny-pro-igrokov/"' in s.split('id="tmenu"')[-1][:400] or '/en/cs2-pro-player-skins/"' in s.split('id="tmenu"')[-1][:400]: return s
@@ -950,7 +983,7 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = prolinks(mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang))))))))))))))))))))))))))
+    s = moremenu(prolinks(mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))))))))))))
     return s
 
 

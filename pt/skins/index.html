@@ -204,7 +204,18 @@
 #tmenu.mm a:hover,#tmenu.mm a.on{background:rgba(255,255,255,.06)}
 #tmenu.mm a:hover .xi,#tmenu.mm a.on .xi{background:rgba(255,255,255,.11);color:#fff}
 #tmenu.mm hr{border:0;border-top:1px solid rgba(255,255,255,.07);margin:6px 4px}
-}#srcNote{display:none!important}</style></head>
+}#srcNote{display:none!important}</style><style id="grid14-css">
+body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,main.wkm,.page.doc),
+body:not([data-route="home"])>main:not([class]),body:not([data-route="home"])>main[class=""],
+body[data-route="feed"] aside.feed{max-width:1448px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box!important}
+body:not([data-route="home"]) main article.wk{max-width:none!important}
+body[data-route="blog"] .post-cols{grid-template-columns:minmax(0,1fr) 340px!important;gap:48px!important}
+body[data-route="blog"] .post-cols .post-body{max-width:none!important}
+body[data-route="blog"] .page.doc>.post-cover,body[data-route="blog"] .page.doc>.lead{max-width:calc(100% - 388px)!important;width:100%!important}
+body[data-route="blog"] .post-cover img{max-height:440px;width:auto}
+@media(max-width:980px){body[data-route="blog"] .post-cols{grid-template-columns:1fr!important}body[data-route="blog"] .page.doc>.post-cover,body[data-route="blog"] .page.doc>.lead{max-width:none!important}}
+@media(max-width:600px){body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc),body:not([data-route="home"])>main:not([class]),body[data-route="feed"] aside.feed{padding-left:14px!important;padding-right:14px!important}}
+</style></head>
 <body data-rate="18" data-home="/pt/" data-cp="skins-vermelhas-cs2">
 <header class="hud">
   <a class="logo" href="/pt/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 L12 6 H20 L28 26 H22 L16 12 L10 26 Z" fill="#e8402a"/><path d="M11 20 H21 L23 26 H9 Z" fill="#fff" opacity=".9"/></svg>Skinset</a>

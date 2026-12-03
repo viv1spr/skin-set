@@ -817,6 +817,25 @@ let n=0;(function go(){if(mount()||++n>60)return;setTimeout(go,150)})();
 })()</script>"""
 
 
+GRID14 = """<style id="grid14-css">
+body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,main.wkm,.page.doc),
+body:not([data-route="home"])>main:not([class]),body:not([data-route="home"])>main[class=""],
+body[data-route="feed"] aside.feed{max-width:1448px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box!important}
+body:not([data-route="home"]) main article.wk{max-width:none!important}
+body[data-route="blog"] .post-cols{grid-template-columns:minmax(0,1fr) 340px!important;gap:48px!important}
+body[data-route="blog"] .post-cols .post-body{max-width:none!important}
+body[data-route="blog"] .page.doc>.post-cover,body[data-route="blog"] .page.doc>.lead{max-width:calc(100% - 388px)!important;width:100%!important}
+body[data-route="blog"] .post-cover img{max-height:440px;width:auto}
+@media(max-width:980px){body[data-route="blog"] .post-cols{grid-template-columns:1fr!important}body[data-route="blog"] .page.doc>.post-cover,body[data-route="blog"] .page.doc>.lead{max-width:none!important}}
+@media(max-width:600px){body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc),body:not([data-route="home"])>main:not([class]),body[data-route="feed"] aside.feed{padding-left:14px!important;padding-right:14px!important}}
+</style>"""
+
+
+def grid14(s):
+    """Единая сетка 1400px на всех страницах, кроме конструктора."""
+    s = re.sub(r'<style id="grid14-css">.*?</style>', '', s, flags=re.S)
+    return s.replace('</head>', GRID14 + '</head>', 1) if '</head>' in s else s
+
 def variety(s):
     """Больше разнообразия в подборе: шире ценовой коридор для ножа/перчаток, мягче штраф за дешёвые, не прятать те же раскраски на других ножах, перемешивание из всех хороших совпадений."""
     a = 'if(SKINS.filter(s=>s.slot===slot&&effP(s,0)<=RC&&effP(s,0)>=RC*f).length>=8)break}'
@@ -1089,7 +1108,7 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = variety(mysets(fitcolor(moremenu(prolinks(mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang))))))))))))))))))))))))))))))
+    s = grid14(variety(mysets(fitcolor(moremenu(prolinks(mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))))))))))))))))
     return s
 
 

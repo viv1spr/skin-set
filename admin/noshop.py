@@ -748,6 +748,8 @@ def dockbtns(s):
         return s
     css = ('<style id="dockbtns-css">#shotBtn,#copy,#reroll2{display:none!important}.dock-in .dk-3d,.dock-in #pubBtn2,.dock-in #reroll{margin:0!important}'
            '.dock-in{gap:8px}.dock-in .dk-3d{min-height:0}'
+           '.dock-in{background:linear-gradient(180deg,#24161a,#121216)!important;border:1px solid rgba(255,70,80,.55)!important;border-top:2px solid #e0242e!important;box-shadow:0 -6px 28px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.6),0 0 22px rgba(224,36,46,.28)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}'
+           '.dock-in #reroll{background:#d71a24!important;border-color:#ff4b55!important;color:#fff!important;box-shadow:0 4px 16px rgba(215,26,36,.45)}.dock-in #reroll:hover{background:#ef2630!important}.dock-in #reroll svg{color:#fff!important;stroke:#fff}'
            '@media(max-width:700px){.dock-in #pubBtn2 .dk-t,.dock-in #pubBtn2 span,.dock-in .dk-3d .dk-t{display:none}.dock-in #pubBtn2,.dock-in .dk-3d{flex:none!important;width:48px;padding:0!important;justify-content:center;font-size:0!important;gap:0!important}.dock-in #pubBtn2 svg,.dock-in .dk-3d svg{width:20px!important;height:20px!important;margin:0!important}.dock-in #reroll{flex:1}}</style>')
     js = ('<script id="dockbtns-js">(function(){function go(){var d=document.querySelector(".dock-in");if(!d)return;var lh=document.querySelector(".lo-head .btns");'
           'var t3=lh&&lh.querySelector(".t3d");var pb=document.getElementById("pubBtn2"),rr=document.getElementById("reroll");'

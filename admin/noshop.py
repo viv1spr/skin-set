@@ -661,6 +661,78 @@ def admail(s):
         s = s[:m.end()] + f'<a class="btn" href="mailto:{MAIL}" style="margin-left:8px">✉ {MAIL}</a>' + s[m.end():]
     return s
 
+
+CBAR_T = {"ru": ("Цвет", "Бюджет", "Без лимита", "до"), "en": ("Color", "Budget", "No limit", "up to"), "de": ("Farbe", "Budget", "Ohne Limit", "bis"),
+          "pt": ("Cor", "Orçamento", "Sem limite", "até"), "tr": ("Renk", "Bütçe", "Limitsiz", "en fazla"), "pl": ("Kolor", "Budżet", "Bez limitu", "do")}
+
+
+def ctrlbar(s):
+    """Цвет и бюджет в одну панель: компактные цвета, ползунок бюджета (крайнее правое положение = без лимита) и 4 быстрые суммы."""
+    s = re.sub(r'<style id="cbar2-css">.*?</style>', '', s, flags=re.S)
+    s = re.sub(r'<script id="cbar2-js">.*?</script>', '', s, flags=re.S)
+    if 'id="budgetRub"' not in s:
+        return s
+    lm = re.search(r'<html lang="([a-z]{2})', s)
+    t = CBAR_T.get(lm.group(1) if lm else "ru", CBAR_T["en"])
+    css = ('<style id="cbar2-css">#cbar2{display:flex;align-items:center;gap:0;margin:12px 20px;padding:10px 14px;background:rgba(14,15,20,.88);border:1px solid rgba(255,255,255,.09);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.25)}'
+           '#cbar2 .cb-sec{display:flex;align-items:center;gap:14px;min-width:0}#cbar2 .cb-col{flex:0 1 auto;padding-right:22px}#cbar2 .cb-bud{flex:1 1 auto;padding-left:22px;border-left:1px solid rgba(255,255,255,.1)}'
+           '#cbar2 .cb-l{font:700 .95rem/1 var(--hud,inherit);color:#fff;letter-spacing:.02em;white-space:nowrap}'
+           '#cbar2 #colors{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;align-items:center}#cbar2 #colors .sw{width:26px!important;height:26px!important;max-width:none;flex:none!important;border-radius:6px;clip-path:none!important;border:1px solid rgba(255,255,255,.18)}'
+           '#cbar2 #colors .sw[aria-pressed="true"]{outline:2px solid #fff;outline-offset:2px}'
+           '#cbar2 #curSel{height:30px!important;flex:none;border-radius:8px;overflow:hidden}#cbar2 #curSel button{min-width:30px!important;padding:0 8px!important;font-size:.85rem}'
+           '#cbar2 .cb-sl{flex:1 1 220px;min-width:160px;max-width:420px;display:flex;flex-direction:column;gap:6px}#cbar2 .cb-v{text-align:center;font:600 .82rem/1 var(--hud,inherit);color:#e8e8ee;letter-spacing:.03em}'
+           '#cbar2 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,#e8405a var(--p,50%),rgba(255,255,255,.18) var(--p,50%));outline:0;margin:6px 0}'
+           '#cbar2 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.5);cursor:pointer}'
+           '#cbar2 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0;cursor:pointer}'
+           '#cbar2 .cb-q{display:flex;gap:6px;flex:none}#cbar2 .cb-q button{height:34px;padding:0 14px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#d7d9e0;font:600 .8rem/1 var(--hud,inherit);letter-spacing:.02em;cursor:pointer;white-space:nowrap}'
+           '#cbar2 .cb-q button:hover{background:rgba(255,255,255,.09)}#cbar2 .cb-q button[aria-pressed="true"]{border-color:#fff;color:#fff;background:rgba(255,255,255,.1)}'
+           '.ctrl.cb-moved,#budget.cb-moved{display:none!important}'
+           '@media(max-width:1100px){#cbar2{flex-wrap:wrap;row-gap:12px}#cbar2 .cb-col{flex:1 1 100%;padding-right:0}#cbar2 .cb-bud{flex:1 1 100%;padding-left:0;border-left:0;flex-wrap:wrap;row-gap:10px}#cbar2 .cb-sl{max-width:none}}'
+           '@media(max-width:700px){#cbar2{margin:10px 12px;padding:10px}#cbar2 .cb-col{gap:10px}#cbar2 .cb-col>.cb-l{display:none}#cbar2 .cb-col #colors{flex:1 1 auto;min-width:0;gap:4px!important}#cbar2 #colors .sw{width:auto!important;height:auto!important;aspect-ratio:1;flex:1 1 0!important;max-width:34px;min-width:0}#cbar2 .cb-sl{flex:1 1 100%;order:3}#cbar2 .cb-q{flex:1 1 100%;order:4}#cbar2 .cb-q button{flex:1;padding:0 6px}}</style>')
+    js = ('<script id="cbar2-js">(function(){function init(){var ctrl=document.querySelector(".ctrl"),bud=document.getElementById("budget"),col=document.getElementById("colors"),inp=document.getElementById("budgetRub"),cs=document.getElementById("curSel");'
+          'if(!ctrl||!bud||!col||!inp||document.getElementById("cbar2"))return;'
+          'var bar=document.createElement("div");bar.id="cbar2";bar.innerHTML=\'<div class="cb-sec cb-col"><span class="cb-l">' + t[0] + '</span></div><div class="cb-sec cb-bud"><span class="cb-l">' + t[1] + '</span><div class="cb-sl"><div class="cb-v"></div><input type="range" min="0" max="1000" step="1" aria-label="' + t[1] + '"></div><div class="cb-q"></div></div>\';'
+          'ctrl.parentNode.insertBefore(bar,ctrl);bar.querySelector(".cb-col").appendChild(col);if(cs)bar.querySelector(".cb-l+.cb-sl")&&bar.querySelector(".cb-bud").insertBefore(cs,bar.querySelector(".cb-sl"));ctrl.classList.add("cb-moved");bud.classList.add("cb-moved");'
+          'var r=bar.querySelector("input[type=range]"),val=bar.querySelector(".cb-v"),qw=bar.querySelector(".cb-q"),drag=false;'
+          'function Q(){return [].slice.call(document.querySelectorAll("#budget .bq")).filter(function(b){return b.dataset.v!==""}).map(function(b){return +b.dataset.v})}'
+          'function sym(){var e=document.getElementById("curSym");return e?e.textContent.trim():""}'
+          'function fmt(v){var s=sym();var n=Math.round(v).toLocaleString("ru-RU").replace(/,/g," ");return s==="$"?"$"+n:n+" "+s}'
+          'function bounds(){var q=Q();return [Math.max(1,(q[0]||50)/5),q[q.length-1]||15000]}'
+          'function nice(v){var p=Math.pow(10,Math.floor(Math.log10(v))-1);return Math.round(v/p)*p}'
+          'function toVal(pos){if(pos>=1000)return null;var b=bounds();return nice(Math.exp(Math.log(b[0])+(Math.log(b[1])-Math.log(b[0]))*pos/990))}'
+          'function toPos(v){if(v==null||v==="")return 1000;var b=bounds();v=Math.min(Math.max(+v,b[0]),b[1]);return Math.round((Math.log(v)-Math.log(b[0]))/(Math.log(b[1])-Math.log(b[0]))*990)}'
+          'function paint(pos){r.style.setProperty("--p",(pos/10)+"%");var v=toVal(pos);val.textContent=v==null?"' + t[2] + '":"' + t[3] + ' "+fmt(v)}'
+          'function chips(){var q=Q().slice(0,4),cur=inp.value;var h=q.map(function(v){return \'<button type="button" data-v="\'+v+\'" aria-pressed="\'+(String(v)===String(cur))+\'">\'+fmt(v)+\'</button>\'}).join("")+\'<button type="button" data-v="" title="' + t[2] + '" aria-pressed="\'+(cur==="")+\'">∞</button>\';if(qw.innerHTML!==h)qw.innerHTML=h}'
+          'function sync(){if(drag)return;var p=toPos(inp.value);if(+r.value!==p)r.value=p;paint(+r.value);chips()}'
+          'function setVal(v,fin){inp.value=v==null?"":v;inp.dispatchEvent(new Event(fin?"change":"input",{bubbles:true}))}'
+          'r.addEventListener("input",function(){drag=true;paint(+r.value);setVal(toVal(+r.value),false)});'
+          'r.addEventListener("change",function(){drag=false;setVal(toVal(+r.value),true);sync()});'
+          'qw.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var o=[].slice.call(document.querySelectorAll("#budget .bq")).find(function(x){return x.dataset.v===b.dataset.v});if(o)o.click();else setVal(b.dataset.v===""?null:+b.dataset.v,true);setTimeout(sync,30)});'
+          'sync();setInterval(sync,300)}'
+          'document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init()})()</script>')
+    s = s.replace('</head>', css + '</head>', 1)
+    i = s.rfind('</body>')
+    return s[:i] + js + s[i:]
+
+
+def dockbtns(s):
+    """Кнопки «Смотреть в 3D», «Опубликовать», «Перемешать» переезжают в нижнюю плашку; «Копировать» и «Картинка сета» убраны."""
+    s = re.sub(r'<style id="dockbtns-css">.*?</style>', '', s, flags=re.S)
+    s = re.sub(r'<script id="dockbtns-js">.*?</script>', '', s, flags=re.S)
+    if '<div class="dock-in">' not in s:
+        return s
+    css = ('<style id="dockbtns-css">#shotBtn,#copy,#reroll2{display:none!important}.dock-in .dk-3d,.dock-in #pubBtn2,.dock-in #reroll{margin:0!important}'
+           '.dock-in{gap:8px}.dock-in .dk-3d{min-height:0}'
+           '@media(max-width:700px){.dock-in #pubBtn2 .dk-t,.dock-in #pubBtn2 span,.dock-in .dk-3d .dk-t{display:none}.dock-in #pubBtn2,.dock-in .dk-3d{flex:none!important;width:48px;padding:0!important;justify-content:center;font-size:0!important;gap:0!important}.dock-in #pubBtn2 svg,.dock-in .dk-3d svg{width:20px!important;height:20px!important;margin:0!important}.dock-in #reroll{flex:1}}</style>')
+    js = ('<script id="dockbtns-js">(function(){function go(){var d=document.querySelector(".dock-in");if(!d)return;var lh=document.querySelector(".lo-head .btns");'
+          'var t3=lh&&lh.querySelector(".t3d");var pb=document.getElementById("pubBtn2"),rr=document.getElementById("reroll");'
+          'function wrapTxt(b){if(!b||b.querySelector(".dk-t"))return;[].slice.call(b.childNodes).forEach(function(n){if(n.nodeType===3&&n.textContent.trim()){var sp=document.createElement("span");sp.className="dk-t";sp.textContent=n.textContent;b.replaceChild(sp,n)}})}'
+          't3=t3||document.getElementById("t3dBtn");var sm=d.querySelector(".sum");if(t3){t3.classList.add("dk-3d");wrapTxt(t3);if(sm&&sm.nextElementSibling!==t3)sm.after(t3);else if(!sm&&!d.contains(t3))d.appendChild(t3)}if(pb&&!d.contains(pb)){wrapTxt(pb);d.appendChild(pb)}if(rr&&!d.contains(rr)){d.appendChild(rr)}}'
+          'function init(){go();var n=0,iv=setInterval(function(){go();if(++n>20)clearInterval(iv)},250)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init()})()</script>')
+    s = s.replace('</head>', css + '</head>', 1)
+    i = s.rfind('</body>')
+    return s[:i] + js + s[i:]
+
 def spadocs(s):
     """Скрытые страницы SPA «Как это работает» и «Где покупать» (~500 слов) повторялись в HTML каждой из ~5000 страниц.
     Оставляем их только на своих адресах; на остальных пустые обёртки (с теми же id для скриптов), а ссылки ведут на настоящие страницы."""
@@ -841,7 +913,7 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))))))
+    s = dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))))))))
     return s
 
 

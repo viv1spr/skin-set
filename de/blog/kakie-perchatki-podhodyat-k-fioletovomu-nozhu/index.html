@@ -753,12 +753,15 @@ body[data-route="shops"] h2{margin-top:28px!important}
 #tmenu.mm a:hover .xi,#tmenu.mm a.on .xi{background:rgba(255,255,255,.11);color:#fff}
 #tmenu.mm hr{border:0;border-top:1px solid rgba(255,255,255,.07);margin:6px 4px}
 }#srcNote{display:none!important}</style><style id="ms-css">
-.dock-in .ms-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;flex:none}
-.dock-in .ms-b svg{width:18px;height:18px}
-.dock-in .ms-b .ms-n{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e6b85c;color:#111;font:800 .68rem/18px var(--hud,sans-serif);text-align:center}
-.dock-in .ms-b .ms-n:empty{display:none}
-.dock-in .ms-b.ok{border-color:#22c55e!important;color:#86efac!important}
-@media(max-width:700px){.dock-in .ms-b .ms-t{display:none}.dock-in .ms-b{width:48px;padding:0!important}}
+.ms-hb{position:relative;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px;margin:0 8px 0 auto!important;order:0;background:rgba(255,255,255,.04);border:1px solid var(--line2,rgba(255,255,255,.18));color:var(--ink,#fff);font:500 .82rem/1 var(--hud,sans-serif);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;flex:none}
+.ms-hb+.langs{margin-left:0!important}.ms-hb:hover{border-color:rgba(255,255,255,.4)}.ms-hb svg{width:16px;height:16px}
+.ms-hb .ms-n{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e6b85c;color:#111;font:800 .66rem/18px var(--hud,sans-serif);letter-spacing:0;text-align:center}
+.ms-hb .ms-n:empty{display:none}
+@media(max-width:900px){.ms-hb .ms-t{display:none}.ms-hb{width:38px;padding:0;justify-content:center}}@media(max-width:700px){.ms-hb{display:none!important}}
+.ms-row{display:flex;gap:6px;margin:6px 0 8px}.ms-row .ms-sv{margin:0;flex:1}.ms-row .ms-op{display:none;position:relative}.ms-op .ms-n{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e6b85c;color:#111;font:800 .66rem/18px var(--hud,sans-serif);letter-spacing:0}.ms-op .ms-n:empty{display:none}@media(max-width:700px){.ms-row .ms-op{display:flex}}
+.ms-sv{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:34px;margin:6px 0 8px;background:rgba(255,255,255,.04);border:1px dashed var(--line2,rgba(255,255,255,.2));color:var(--soft,#b9b4a7);font:500 .78rem/1 var(--hud,sans-serif);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:color .15s,border-color .15s}
+.ms-sv:hover{color:var(--ink,#fff);border-color:rgba(255,255,255,.45)}.ms-sv svg{width:15px;height:15px}
+.ms-sv.ok{color:#86efac;border-color:#22c55e;border-style:solid}
 .ms-sh{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
 .ms-sh[hidden]{display:none}
 .ms-p{width:min(640px,100%);max-height:min(80vh,720px);display:flex;flex-direction:column;background:#15161b;border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
@@ -1665,7 +1668,7 @@ async function shotSet(){
   finally{btn.disabled=false}
 }
 $("#shotBtn").addEventListener("click",shotSet);
-const reroll=()=>{active().forEach(s=>pushHist(s.id));state.frozen=null;if(active().every(s=>state.locked[s.id]!=null)){state.locked={};VIEWING=null;showViewing();toast("Alle Gegenstände waren fixiert — Fixierungen aufgehoben")}for(const s of active()){if(state.locked[s.id]!=null)continue;const prev=state.offset[s.id]||0;const L_=candidates(s.id),n=L_.length;if(n>1){const d0=Math.min(...L_.slice(0,3).map(c=>c.d));let g=L_.filter((c,i)=>i<40&&c.d<=d0+22).length;g=Math.max(Math.min(6,n),Math.min(g,20,n));let o=prev,k=0;while(o===prev&&k++<20){const i=Math.floor(Math.random()*g);o=L_.indexOf(L_.filter((c,j)=>j<40&&c.d<=d0+22)[i]);if(o<0)o=Math.floor(Math.random()*Math.min(6,n))}state.offset[s.id]=o}}render();flashCards()};
+const reroll=()=>{active().forEach(s=>pushHist(s.id));state.frozen=null;if(active().every(s=>state.locked[s.id]!=null)){state.locked={};VIEWING=null;showViewing();toast("Alle Gegenstände waren fixiert — Fixierungen aufgehoben")}for(const s of active()){if(state.locked[s.id]!=null)continue;const prev=state.offset[s.id]||0;const L_=candidates(s.id),n=L_.length;if(n>1){const d0=Math.min(...L_.slice(0,3).map(c=>c.d));const G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46))G_.push(i)});if(G_.length<3)for(let i=0;i<Math.min(3,n);i++)if(!G_.includes(i))G_.push(i);G_.splice(24);let o=prev,k=0;while(o===prev&&k++<20)o=G_[Math.floor(Math.random()*G_.length)];state.offset[s.id]=o}}render();flashCards()};
 $("#reroll").addEventListener("click",reroll);$("#reroll2").addEventListener("click",reroll);
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
 async function copySet(){const text="Mein farblich abgestimmtes CS2-Loadout:\n"+(state._names||[]).join("\n");
@@ -1936,9 +1939,9 @@ as.forEach(a=>{const k=K(a.getAttribute("href")||"");const g=k?G[k]:3;if(g!==las
 const t=a.textContent.trim();a.innerHTML='<span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||I.how)+'</svg></span><span class="xt"><b></b>'+(k?'<small></small>':'')+'</span>'+(k==="pro"?'<span class="xn">NEW</span>':'');a.querySelector("b").textContent=t;if(k)a.querySelector("small").textContent=D[k];frag.appendChild(a)});
 m.innerHTML="";m.appendChild(frag);m.classList.add("mm")})();</script><script id="ms-js">(()=>{
 const L=(document.documentElement.lang||"ru").slice(0,2);
-const T={ru:{save:"Сохранить",my:"Мои сеты",title:"Мои сеты",sub:"Видны только тебе, хранятся в этом браузере",empty:"Пока пусто. Собери сет и нажми «Сохранить» в нижней панели — он появится здесь.",open:"Открыть",del:"Удалить",saved:"Сет сохранён в «Мои сеты»",opened:"Сет открыт",name:"Сет",items:"предм.",confirm:"Удалить этот сет?"},
-uk:{save:"Зберегти",my:"Мої сети",title:"Мої сети",sub:"Бачиш лише ти, зберігаються в цьому браузері",empty:"Поки порожньо. Збери сет і натисни «Зберегти» внизу — він з'явиться тут.",open:"Відкрити",del:"Видалити",saved:"Сет збережено в «Мої сети»",opened:"Сет відкрито",name:"Сет",items:"предм.",confirm:"Видалити цей сет?"},
-en:{save:"Save",my:"My sets",title:"My sets",sub:"Only you can see them, stored in this browser",empty:"Nothing here yet. Build a set and hit “Save” in the bottom bar — it will show up here.",open:"Open",del:"Delete",saved:"Saved to My sets",opened:"Set opened",name:"Set",items:"items",confirm:"Delete this set?"}};
+const T={ru:{saveSet:"Сохранить сет",savedShort:"Сохранено ✓",save:"Сохранить",my:"Мои сеты",title:"Мои сеты",sub:"Видны только тебе, хранятся в этом браузере",empty:"Пока пусто. Собери сет и нажми «Сохранить» в нижней панели — он появится здесь.",open:"Открыть",del:"Удалить",saved:"Сет сохранён в «Мои сеты»",opened:"Сет открыт",name:"Сет",items:"предм.",confirm:"Удалить этот сет?"},
+uk:{saveSet:"Зберегти сет",savedShort:"Збережено ✓",save:"Зберегти",my:"Мої сети",title:"Мої сети",sub:"Бачиш лише ти, зберігаються в цьому браузері",empty:"Поки порожньо. Збери сет і натисни «Зберегти» внизу — він з'явиться тут.",open:"Відкрити",del:"Видалити",saved:"Сет збережено в «Мої сети»",opened:"Сет відкрито",name:"Сет",items:"предм.",confirm:"Видалити цей сет?"},
+en:{saveSet:"Save set",savedShort:"Saved ✓",save:"Save",my:"My sets",title:"My sets",sub:"Only you can see them, stored in this browser",empty:"Nothing here yet. Build a set and hit “Save” in the bottom bar — it will show up here.",open:"Open",del:"Delete",saved:"Saved to My sets",opened:"Set opened",name:"Set",items:"items",confirm:"Delete this set?"}};
 const t=T[L]||T.en;const K="skinset_my";
 const load=()=>{try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}};
 const store=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
@@ -1964,14 +1967,15 @@ sh.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)close()})}
 function show(){ensure();draw();sh.hidden=false}
 function close(){if(sh)sh.hidden=true}
-function badge(){const n=document.querySelector(".ms-b.my .ms-n");if(n){const c=load().length;n.textContent=c?String(c):""}}
+function badge(){const c=load().length;document.querySelectorAll("#msHead .ms-n,.ms-op .ms-n").forEach(n=>n.textContent=c?String(c):"")}
 const IC={save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
 my:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'};
-function mount(){const d=document.querySelector(".dock-in");if(!d||typeof state==="undefined"||typeof SKINS==="undefined")return false;if(d.querySelector(".ms-b"))return true;
-const rr=d.querySelector("#reroll");const mk=(cls,ic,tx)=>{const b=document.createElement("button");b.type="button";b.className="hudbtn ghost ms-b "+cls;b.innerHTML=ic+'<span class="ms-t">'+esc(tx)+'</span>'+(cls==="my"?'<span class="ms-n"></span>':"");return b};
-const sv=mk("sv",IC.save,t.save),my=mk("my",IC.my,t.my);if(rr){d.insertBefore(sv,rr);d.insertBefore(my,rr)}else{d.append(sv,my)}
-sv.addEventListener("click",()=>{const x=snap();if(!x.items.length)return;const a=load();a.unshift(x);store(a.slice(0,50));badge();sv.classList.add("ok");setTimeout(()=>sv.classList.remove("ok"),1200);say(t.saved)});
-my.addEventListener("click",show);badge();return true}
+function mount(){const sum=document.getElementById("setSum"),langs=document.querySelector(".hud .langs");if(!sum||!langs||typeof state==="undefined"||typeof SKINS==="undefined")return false;if(document.getElementById("msHead"))return true;
+const hb=document.createElement("button");hb.type="button";hb.id="msHead";hb.className="ms-hb";hb.setAttribute("aria-label",t.my);hb.innerHTML=IC.save+'<span class="ms-t">'+esc(t.my)+'</span><span class="ms-n"></span>';langs.parentNode.insertBefore(hb,langs);
+const sv=document.createElement("button");sv.type="button";sv.id="msSave";sv.className="ms-sv";sv.innerHTML=IC.save+'<span>'+esc(t.saveSet)+'</span>';const row=document.createElement("div");row.className="ms-row";row.appendChild(sv);const op=document.createElement("button");op.type="button";op.className="ms-sv ms-op";op.innerHTML=IC.my+'<span>'+esc(t.my)+'</span><span class="ms-n"></span>';op.addEventListener("click",()=>show());row.appendChild(op);sum.insertAdjacentElement("afterend",row);
+sv.addEventListener("click",()=>{const x=snap();if(!x.items.length)return;const a=load();a.unshift(x);store(a.slice(0,50));badge();sv.classList.add("ok");sv.querySelector("span").textContent=t.savedShort;setTimeout(()=>{sv.classList.remove("ok");sv.querySelector("span").textContent=t.saveSet},1400);say(t.saved)});
+hb.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();try{show()}catch(err){console.error(err);try{localStorage.removeItem(K)}catch(_){}show()}});badge();
+try{if(/[?&]my=1/.test(location.search))show()}catch(e){}return true}
 let n=0;(function go(){if(mount()||++n>60)return;setTimeout(go,150)})();
 })()</script></body>
 </html>

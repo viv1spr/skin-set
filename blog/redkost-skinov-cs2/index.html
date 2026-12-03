@@ -887,7 +887,7 @@ html{scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
 .sm-hd .sm-h1{margin:6px 0 0;font:700 2.4rem/1 var(--hud);text-transform:uppercase;letter-spacing:.02em;color:#fff}
 body[data-route="feed"] .feed-head{display:none!important}body[data-route="feed"] aside.feed{padding-top:24px!important;margin-top:0!important;min-width:0!important}body[data-route="feed"] .layout{grid-template-columns:minmax(0,1fr)!important}.sm,.sm-wrap,.sm-map{min-width:0}
 .sm-sh #feedSort{display:flex;gap:0}.sm-sh .tgl{padding:8px 14px;background:rgba(255,255,255,.04);border:1px solid #2a2f37;color:#9aa1ad;font:600 .72rem/1 var(--hud);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.sm-sh .tgl.on{background:#c4161c;border-color:#c4161c;color:#fff}
-body:not([data-route="home"]) .scene .mapbg,body:not([data-route="home"]) .scene img{display:none!important}
+body:not([data-route="home"]) .scene,body:not([data-route="home"]) .scene *{display:none!important}html:has(body:not([data-route="home"])),body:not([data-route="home"]){background:#0b0c0f!important;background-image:none!important}body:not([data-route="home"])::before,body:not([data-route="home"])::after{background:none!important;background-image:none!important}
 .sm-ctl{position:absolute;right:12px;top:12px;z-index:3;display:flex;flex-direction:column;gap:4px}
 .sm-ctl button{width:34px;height:34px;display:grid;place-items:center;background:rgba(0,0,0,.72);border:1px solid #2a2f37;color:#fff;font:600 1.05rem/1 var(--hud);cursor:pointer}
 .sm-ctl button:hover{border-color:#e6b85c}
@@ -932,12 +932,12 @@ body[data-route="feed"] #feed{display:none!important}
 .sm-r .it{display:flex;gap:3px;min-width:0;overflow:hidden}.sm-r .it span{flex:none;width:40px;height:30px;display:grid;place-items:center;background:rgba(255,255,255,.035)}.sm-r .it img{width:36px;height:26px;object-fit:contain}
 .sm-r em{font:600 1rem/1 var(--hud);color:#ffd36a;font-style:normal;white-space:nowrap}
 .sm-more{grid-column:1/-1;padding:12px;background:none;border:1px dashed #3a404b;color:#9aa1ad;font:600 .8rem/1 var(--hud);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-@media(max-width:700px){.sm-rows{grid-template-columns:minmax(0,1fr)}.sm-r{grid-template-columns:24px minmax(0,1fr) auto}.sm-r .it{display:none}}
+@media(max-width:700px){.sm-rows{grid-template-columns:minmax(0,1fr);gap:5px}.sm-r{grid-template-columns:20px minmax(0,1fr) auto auto;gap:8px;padding:6px 10px}.sm-r .n{font-size:.66rem}.sm-r b{font-size:.84rem}.sm-r em{font-size:.84rem}.sm-r .it{order:3;display:flex}.sm-r .it span{width:28px;height:22px}.sm-r .it span:nth-child(n+3){display:none}.sm-r .it img{width:26px;height:18px}.sm-r em{order:4}}
 body.sm-open #tgb,body.sm-open .tgb{display:none!important}
 .sm-lead{margin:-6px 0 12px;color:var(--soft);font-size:.9rem}
 @media(max-width:700px){.sm-lh{flex-wrap:wrap;gap:10px}.sm-lh .sm-lt{font-size:1.2rem}.sm-z .sm-zt{display:none!important}.sm-l{display:none}.sm-z b{font-size:.5rem}}
 @media(max-width:900px){.sm.open .sm-wrap{grid-template-columns:minmax(0,1fr)}.sm-map{height:560px}.sm-in{top:74px;bottom:52px;height:auto}.sm-hd{left:12px;top:10px}.sm-p{width:12px!important;height:12px!important}.sm-l{font-size:.62rem;padding:3px 5px}.sm-flt{left:8px;right:8px;bottom:8px;flex-wrap:nowrap;overflow-x:auto}.sm-flt button{flex:none;padding:8px 10px;font-size:.66rem}.sm-ctl{right:8px;top:8px;flex-direction:row}.sm-ctl button{width:30px;height:30px}.sm-ctl [data-fs]{display:none}.sm-hd .sm-h1{font-size:1.6rem}.sm-z span{font-size:.56rem;padding:2px 4px}.sm-z b{font-size:.56rem}
-.sm-pn{position:fixed;left:0;right:0;bottom:0;z-index:420;height:min(82vh,640px);border-width:1px 0 0}
+.sm-pn{position:fixed;inset:0;z-index:2000;height:auto;border:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.sm-ph{padding:12px 14px 10px}.sm-nm b{font-size:1.25rem}.sm-av{width:34px;height:34px}.sm-art{height:96px}.sm-it{grid-template-columns:44px minmax(0,1fr) auto;padding:2px 8px}.sm-it img{width:44px;height:28px}.sm-it b{font-size:.84rem}.sm-it em{font-size:.8rem}.sm-ft{grid-template-columns:auto 1fr 40px 40px;padding:8px 10px}.sm-ft b{font-size:1.05rem}body.sm-open #gwb,body.sm-open .tgb,body.sm-open #tgb,body.sm-open .hud,body.sm-open #ny-root{display:none!important}.sm-pn{z-index:99999!important}
 .sm-hd p{display:none}.sm-hint{display:none}.sm-l{font-size:.66rem}}
 </style></head>
 <body>

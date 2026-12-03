@@ -675,7 +675,7 @@ def ctrlbar(s):
     lm = re.search(r'<html lang="([a-z]{2})', s)
     t = CBAR_T.get(lm.group(1) if lm else "ru", CBAR_T["en"])
     css = ('<style id="cbar2-css">#cbar2{display:flex;align-items:center;gap:0;padding:12px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(10,11,13,.55),rgba(10,11,13,.25))}'
-           '#cbar2 .cb-sec{display:flex;align-items:center;gap:12px;min-width:0}#cbar2 .cb-col{flex:0 1 auto;padding-right:22px}#cbar2 .cb-bud{flex:1 1 auto;padding-left:22px;border-left:1px solid var(--line)}'
+           '#cbar2 .cb-sec{display:flex;align-items:center;gap:12px;min-width:0}#cbar2 .cb-col{flex:0 1 auto;padding-right:22px}#cbar2 .cb-bud{flex:0 1 auto;padding-left:22px;border-left:1px solid var(--line)}'
            '#cbar2 .cb-l{font:600 .95rem/1 var(--hud,inherit);letter-spacing:.12em;text-transform:uppercase;color:var(--ink,#fff);white-space:nowrap}'
            '#cbar2 #colors{display:flex!important;flex-wrap:nowrap!important;align-items:center}#cbar2 #colors .sw{flex:none!important}'
            '#cbar2 #curSel{flex:none}'
@@ -683,13 +683,13 @@ def ctrlbar(s):
            '#cbar2 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:linear-gradient(90deg,var(--pick,#c4161c) var(--p,50%),var(--line2,rgba(255,255,255,.18)) var(--p,50%));outline:0;margin:6px 0}'
            '#cbar2 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--ink,#fff);border:0;cursor:pointer;clip-path:polygon(3px 0,100% 0,100% calc(100% - 3px),calc(100% - 3px) 100%,0 100%,0 3px)}'
            '#cbar2 input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--ink,#fff);border:0;border-radius:0;cursor:pointer}'
-           '#cbar2 .cb-q{display:flex;gap:6px;flex:none;margin-left:auto}#cbar2 .cb-q button{height:34px;padding:0 12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--soft);font:500 .82rem/1 var(--hud,inherit);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}'
+           '#cbar2 .cb-q{display:flex;gap:6px;flex:none;margin-left:8px}#cbar2 .cb-q button{height:34px;padding:0 12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--soft);font:500 .82rem/1 var(--hud,inherit);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}'
            '#cbar2 .cb-q button:hover{color:var(--ink);border-color:#fff}#cbar2 .cb-q button[aria-pressed="true"]{background:var(--ink);color:#0d0e10;border-color:transparent}'
-           '.ctrl.cb-moved,#budget.cb-moved{display:none!important}'
+           '@media(min-width:701px){.ctrl.cb-moved,#budget.cb-moved{display:none!important}}'
            '@media(max-width:1100px){#cbar2{flex-wrap:wrap;row-gap:12px}#cbar2 .cb-col{flex:1 1 100%;padding-right:0}#cbar2 .cb-bud{flex:1 1 100%;padding-left:0;border-left:0;flex-wrap:wrap;row-gap:10px}#cbar2 .cb-q{margin-left:0}}'
            '@media(max-width:700px){#cbar2{padding:10px 12px}#cbar2 .cb-col>.cb-l{display:none}#cbar2 .cb-col #colors{flex:1 1 auto;min-width:0;gap:6px!important}#cbar2 #colors .sw{flex:1 1 0!important;width:auto!important;height:30px!important;max-width:40px;min-width:0}#cbar2 .cb-sl{flex:1 1 100%;max-width:none;order:3}#cbar2 .cb-q{flex:1 1 100%;order:4}#cbar2 .cb-q button{flex:1;padding:0 4px}}</style>')
     js = ('<script id="cbar2-js">(function(){function init(){var ctrl=document.querySelector(".ctrl"),bud=document.getElementById("budget"),col=document.getElementById("colors"),inp=document.getElementById("budgetRub"),cs=document.getElementById("curSel");'
-          'if(!ctrl||!bud||!col||!inp||document.getElementById("cbar2"))return;'
+          'if(!ctrl||!bud||!col||!inp||document.getElementById("cbar2")||innerWidth<=700)return;'
           'var bar=document.createElement("div");bar.id="cbar2";bar.innerHTML=\'<div class="cb-sec cb-col"><span class="cb-l">' + t[0] + '</span></div><div class="cb-sec cb-bud"><span class="cb-l">' + t[1] + '</span><div class="cb-sl"><div class="cb-v"></div><input type="range" min="0" max="1000" step="1" aria-label="' + t[1] + '"></div><div class="cb-q"></div></div>\';'
           'ctrl.parentNode.insertBefore(bar,ctrl);bar.querySelector(".cb-col").appendChild(col);if(cs)bar.querySelector(".cb-l+.cb-sl")&&bar.querySelector(".cb-bud").insertBefore(cs,bar.querySelector(".cb-sl"));ctrl.classList.add("cb-moved");bud.classList.add("cb-moved");'
           'var r=bar.querySelector("input[type=range]"),val=bar.querySelector(".cb-v"),qw=bar.querySelector(".cb-q"),drag=false;'

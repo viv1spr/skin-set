@@ -813,6 +813,18 @@ let n=0;(function go(){if(mount()||++n>60)return;setTimeout(go,150)})();
 })()</script>"""
 
 
+def variety(s):
+    """Больше разнообразия в подборе: шире ценовой коридор для ножа/перчаток, мягче штраф за дешёвые, не прятать те же раскраски на других ножах, перемешивание из всех хороших совпадений."""
+    a = 'if(SKINS.filter(s=>s.slot===slot&&effP(s,0)<=RC&&effP(s,0)>=RC*f).length>=8)break}'
+    if a in s and 'FL=Math.min(FL,0.25)' not in s:
+        s = s.replace(a, a + 'if(slot==="knife"||slot==="gloves")FL=Math.min(FL,0.25);', 1)
+    s = s.replace('fit:d+(ownU(s)?-25:12*Math.max(0,Math.log2(RC/p)-0.6))', 'fit:d+(ownU(s)?-25:7*Math.max(0,Math.log2(RC/p)-0.9))', 1)
+    s = s.replace('const key=c.s.skin.replace(/\\s*\\(.*\\)/,"")', 'const key=c.s.weapon+"|"+c.s.skin.replace(/\\s*\\(.*\\)/,"")', 1)
+    b = 'const n=candidates(s.id).length;if(n>1){let o=prev;while(o===prev)o=Math.floor(Math.random()*Math.min(5,n));state.offset[s.id]=o}'
+    if b in s:
+        s = s.replace(b, 'const L_=candidates(s.id),n=L_.length;if(n>1){const d0=Math.min(...L_.slice(0,3).map(c=>c.d));let g=L_.filter((c,i)=>i<40&&c.d<=Math.max(d0+34,58)).length;g=Math.max(Math.min(12,n),Math.min(g,24,n));let o=prev,k=0;while(o===prev&&k++<20){const i=Math.floor(Math.random()*g);o=i}state.offset[s.id]=o}', 1)
+    return s
+
 def mysets(s):
     """Кнопки «Сохранить» и «Мои сеты» в нижней панели конструктора (localStorage, только для себя)."""
     if 'class="dock-in"' not in s or 'id="reroll' not in s: return s
@@ -1070,7 +1082,7 @@ def fix(s):
         s = s.replace("</head>", AD_CSS + "</head>", 1)
     import navmore
     s = navmore.nogw(navmore.gametab(navmore.setsmain(navmore.hideabout(navmore.updlink(navmore.gwfirst(s))))))
-    s = mysets(fitcolor(moremenu(prolinks(mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang)))))))))))))))))))))))))))))
+    s = variety(mysets(fitcolor(moremenu(prolinks(mobbtns(keeppick(dockbtns(ctrlbar(admail(uklinks(newyear(anywear(nodemo(steamfeed(tgbanner(toollinks(spadocs(notwitch(nolimft(feedcache(blogseo(invproxy(sharelinks(feedsafe(cbsheet(mapbg(threed(clicks(blogbud(halloween(shopsfix(gate(perf(brand(s))))), lang))))))))))))))))))))))))))))))
     return s
 
 

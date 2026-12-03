@@ -946,8 +946,8 @@ body.sm-open #ny-root{display:none!important}.sm-map{display:none!important}.sm.
 body[data-route="feed"] #feed{display:none!important}
 .sm-lt::before{display:none!important}.sm-lh{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}.sm-lh .sm-lt{margin:0}.sm-lh span{font:500 .74rem/1 ui-monospace,Consolas,monospace;color:#9aa1ad}
 .sm-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.sm-r{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"n b e" "i i i";row-gap:14px!important;padding:16px 18px!important;align-items:start!important;gap:12px;align-items:center;padding:10px 14px;background:#14171c;border:1px solid #2a2f37;border-left:3px solid var(--c);color:inherit;text-align:left;cursor:pointer;font:inherit;transition:background .15s,border-color .15s}
-.sm-r:hover{background:#1a1e24;border-color:#3a404b;border-left-color:var(--c)}
+.sm-r{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"n b e" "i i i";row-gap:14px!important;padding:16px 18px!important;align-items:start!important;gap:12px;align-items:center;padding:10px 14px;background:transparent;border:1px solid #2a2f37;border-left:3px solid var(--c);color:inherit;text-align:left;cursor:pointer;font:inherit;transition:background .15s,border-color .15s}
+.sm-r:hover{background:transparent;border-color:#3a404b;border-left-color:var(--c)}
 .sm-r .n{font:600 .8rem/1 ui-monospace,Consolas,monospace;color:#6c7380}
 .sm-r b{font:600 .98rem/1.1 var(--hud);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sm-r .it{display:flex;gap:3px;min-width:0;overflow:hidden}.sm-r .it span{flex:none;width:52px;height:40px;display:grid;place-items:center;background:rgba(255,255,255,.035)}.sm-r .it img{width:48px;height:34px;object-fit:contain}
@@ -977,6 +977,8 @@ body:not([data-route="home"]) :is(.pg-eb,.page.doc.on>.eyebrow,.fh-eyebrow,.sm-m
 body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed,body>main:not([class])) h1{margin-top:0!important}
 body:not([data-route="home"]) .bt-mast{padding-top:0!important;text-align:left!important}body:not([data-route="home"]) .bt-h{margin-top:0!important}
 body:not([data-route="home"]) .sm-mh{margin-top:0!important}body[data-route="feed"] aside.feed{padding-top:22px!important}
+body[data-route="feed"] aside.feed{top:0!important}body[data-route="feed"] .sm-mh{margin-top:-4px!important}body:not([data-route="home"]) .iv-hero{padding-top:0!important;margin-top:0!important}body:not([data-route="home"]) article.wk{padding-top:0!important}article.wk>h1+.sub{display:block;margin:6px 0 0}
+body.sm-open #gwb{visibility:hidden!important}@media(min-width:901px){.sm-pn{height:min(580px,88vh)!important;max-height:none!important;z-index:99999!important}.sm-pn .sm-its{flex:1 1 auto;min-height:0;overflow:auto;align-content:start}}
 </style></head>
 <body>
 <div class="scene night" id="scene" aria-hidden="true">
@@ -2193,7 +2195,7 @@ setInterval(()=>{if(typeof FEED==="undefined")return;const s=FEED.length+":"+(wi
 })()</script><script id="uc-js">(()=>{const r=document.body.dataset.route;if(r==="home")return;
 const run=()=>{const c=[...document.querySelectorAll("main.cat,main.pg,main.pz,main.pp,.page.doc.on,aside.feed,body>main:not([class])")].find(e=>e.offsetParent!==null||e.getBoundingClientRect().height>0);if(!c)return;
 let cr=c.querySelector(".crumbs");const h=[...c.querySelectorAll("h1")].find(e=>e.getBoundingClientRect().height>0);if(!h)return;
-if(cr&&cr.parentElement!==c){c.insertBefore(cr,c.firstChild)}if(cr&&cr.getBoundingClientRect().height>0)return;if(cr)cr.remove();
+const sb=h.previousElementSibling;if(sb&&sb.classList.contains("sub")&&h.parentElement.matches("article.wk"))h.after(sb);if(cr&&cr.parentElement!==c){c.insertBefore(cr,c.firstChild)}if(cr&&cr.getBoundingClientRect().height>0)return;if(cr)cr.remove();
 const L=(document.documentElement.lang||"ru").slice(0,2);const home={ru:"Главная",uk:"Головна",en:"Home",de:"Start",pt:"Início",tr:"Ana sayfa",pl:"Strona główna"}[L]||"Home";
 const logo=document.querySelector(".hud .logo");const hh=logo?logo.getAttribute("href")||"/":"/";
 const bl=document.querySelector('.hud .tabs a[data-route="blog"]');const parts=[[home,hh]];

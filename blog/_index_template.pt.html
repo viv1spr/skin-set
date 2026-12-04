@@ -778,7 +778,7 @@ body[data-route="shops"] h2{margin-top:28px!important}
 .ms-a .op{background:var(--pick,#c4161c);color:#fff}.ms-a .op:hover{filter:brightness(1.15)}
 .ms-a .dl{width:38px;padding:0;color:var(--soft,#b9b4a7);clip-path:none}.ms-a .dl:hover{color:#ff6b6b;border-color:#ff6b6b}
 @media(max-width:560px){.ms-i{flex-wrap:wrap}.ms-a{width:100%}.ms-a .op{flex:1}.ms-h b{font-size:1.25rem}}
-</style><style id="grid14-css">
+</style><style id="spob-css">#spList .sp-ob{grid-column:1/-1;margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font:600 .78rem/1 var(--hud,inherit);letter-spacing:.12em;text-transform:uppercase;color:#8a8f99}#spList button.ob{opacity:.45}#spList button.ob:hover{opacity:.8}</style><style id="grid14-css">
 body:not([data-route="home"]) :is(main.cat,main.pg,main.pz,main.pp,main.wkm,.page.doc),
 body:not([data-route="home"])>main:not([class]),body:not([data-route="home"])>main[class=""],
 body[data-route="feed"] aside.feed{max-width:1048px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box!important}
@@ -1627,7 +1627,7 @@ function allocateRub(){CAPRUB=null;if(state.budgetRub==null||state.budgetRub<=0|
   const R=state.budgetRub,slots=active(),pr=s=>effP(s,0);CAPRUB={};let rest=R;let free=[];
   // иерархия: 1 — нож и перчатки, 2 — AK/M4/AWP, 3 — пистолеты и остальное
   const lvl=s=>s.premium?1:(["ak","m4","m4s","awp"].includes(s.id)?2:3);
-  const W=s=>s.premium?(s.id==="knife"?42:30):(lvl(s)===2?8:3);
+  const W=s=>s.premium?(s.id==="knife"?42*(state.kw||1):30):(lvl(s)===2?8:3);
   for(const sl of slots){const li=state.locked[sl.id];const sk=li!=null?SKINS[li]:null;if(sk){rest-=pr(sk);CAPRUB[sl.id]=Infinity}else free.push(sl)}
   rest=Math.max(0,rest);
   const minP={};for(const s of SKINS){const p=pr(s);if(p>0&&(minP[s.slot]==null||p<minP[s.slot]))minP[s.slot]=p}
@@ -1795,10 +1795,10 @@ $("#info").addEventListener("click",e=>{const b=e.target.closest("[data-wear]");
 let SP_SLOT=null;
 function openPick(id){SP_SLOT=id;const slot=SLOTS.find(s=>s.id===id);$("#spTitle").textContent=slot?slot.label:id;$("#spQ").value="";const p=$("#spick");p.hidden=false;drawPick();p.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{if(!matchMedia("(pointer:coarse)").matches)$("#spQ").focus()},350)}
 function drawPick(){const q=$("#spQ").value.trim().toLowerCase();const T=state.colors.map(hexToLab);const slot=SLOTS.find(x=>x.id===SP_SLOT)||{shape:"rifle"};
-  let list=SKINS.filter(s=>s.slot===SP_SLOT).map(s=>({s,d:score(s,T)})).sort((a,b)=>a.d-b.d);
+  const MAXP_=(()=>{if(state.budgetRub==null||!window.PRICES)return Infinity;let o=0;for(const sl of active()){if(sl.id===SP_SLOT)continue;let m=Infinity;const li=state.locked[sl.id];if(li!=null&&SKINS[li]){o+=effP(SKINS[li],0)||0;continue}for(const x of SKINS)if(x.slot===sl.id){const v=effP(x,0);if(v>0&&v<m)m=v}if(isFinite(m))o+=m}return Math.max(0,state.budgetRub-o)})();let list=SKINS.filter(s=>s.slot===SP_SLOT).map(s=>{const p_=effP(s,0)||0;return{s,d:score(s,T),ob:p_>MAXP_}}).sort((a,b)=>(a.ob-b.ob)||(a.d-b.d));
   if(q)list=list.filter(c=>(c.s.weapon+" "+c.s.skin).toLowerCase().includes(q));
   const cur=state.locked[SP_SLOT];
-  $("#spList").innerHTML=list.length?list.map(c=>{const s=c.s;return `<button data-pick="${s.i}" aria-pressed="${cur===s.i}" style="--c0:${s.colors[0]}"><i class="th">${pic(slot,s,"sp"+s.i)}</i><span><b>${s.skin}</b><small>${s.weapon}</small></span><em class="${c.d<32?"fit":""}">${wearBadge(s)}${priceLabel(s)}</em></button>`}).join(""):`<div class="sp-sub">Nada encontrado</div>`}
+  $("#spList").innerHTML=list.length?list.map((c,ix)=>{const s=c.s;return `${c.ob&&(ix===0||!list[ix-1].ob)?`<div class="sp-ob">${({ru:"Дороже бюджета сета",en:"Over the set budget"})[(document.documentElement.lang||"ru").slice(0,2)]||"Over the set budget"}</div>`:""}<button class="${c.ob?"ob":""}" data-pick="${s.i}" aria-pressed="${cur===s.i}" style="--c0:${s.colors[0]}"><i class="th">${pic(slot,s,"sp"+s.i)}</i><span><b>${s.skin}</b><small>${s.weapon}</small></span><em class="${c.d<32?"fit":""}">${wearBadge(s)}${priceLabel(s)}</em></button>`}).join(""):`<div class="sp-sub">Nada encontrado</div>`}
 $("#spQ").addEventListener("input",drawPick);
 $("#spClose").addEventListener("click",()=>{$("#spick").hidden=true});
 $("#spList").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;const s=SKINS[+b.dataset.pick];if(!s)return;
@@ -1861,7 +1861,7 @@ async function shotSet(){
   finally{btn.disabled=false}
 }
 $("#shotBtn").addEventListener("click",shotSet);
-const reroll=()=>{active().forEach(s=>pushHist(s.id));state.frozen=null;if(active().every(s=>state.locked[s.id]!=null)){state.locked={};VIEWING=null;showViewing();toast("Todos os itens estavam fixados — fixações removidas")}for(const s of active()){if(state.locked[s.id]!=null)continue;const prev=state.offset[s.id]||0;const L_=candidates(s.id),n=L_.length;if(n>1){const d0=Math.min(...L_.slice(0,3).map(c=>c.d));const RS_=typeof CAPRUB!=="undefined"&&CAPRUB&&CAPRUB[s.id]!=null&&isFinite(CAPRUB[s.id])?CAPRUB[s.id]:null;const PF_=RS_!=null&&(s.id==="knife"||s.id==="gloves")?0.6:RS_!=null?0.4:0;const okP_=c=>!PF_||ownU(c.s)||(effP(c.s,0)||0)>=RS_*PF_;let G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46)&&okP_(c))G_.push(i)});if(G_.length<3){G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46))G_.push(i)})}if(G_.length<3)for(let i=0;i<Math.min(3,n);i++)if(!G_.includes(i))G_.push(i);G_.splice(24);let o=prev,k=0;while(o===prev&&k++<20)o=G_[Math.floor(Math.random()*G_.length)];state.offset[s.id]=o}}render();flashCards()};
+const reroll=()=>{state.kw=state.locked&&state.locked.knife!=null?1:(Math.random()<0.45?1:1.5+Math.random()*1.8);try{allocateRub()}catch(e){}active().forEach(s=>pushHist(s.id));state.frozen=null;if(active().every(s=>state.locked[s.id]!=null)){state.locked={};VIEWING=null;showViewing();toast("Todos os itens estavam fixados — fixações removidas")}for(const s of active()){if(state.locked[s.id]!=null)continue;const prev=state.offset[s.id]||0;const L_=candidates(s.id),n=L_.length;if(n>1){const d0=Math.min(...L_.slice(0,3).map(c=>c.d));const RS_=typeof CAPRUB!=="undefined"&&CAPRUB&&CAPRUB[s.id]!=null&&isFinite(CAPRUB[s.id])?CAPRUB[s.id]:null;const PF_=RS_!=null&&(s.id==="knife"||s.id==="gloves")?0.35:RS_!=null?0.3:0;const okP_=c=>!PF_||ownU(c.s)||(effP(c.s,0)||0)>=RS_*PF_;let G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46)&&okP_(c))G_.push(i)});if(G_.length<3){G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46))G_.push(i)})}if(G_.length<3)for(let i=0;i<Math.min(3,n);i++)if(!G_.includes(i))G_.push(i);G_.splice(40);const W_=G_.map(i=>RS_!=null?Math.pow(Math.max(0.05,Math.min(1.2,(effP(L_[i].s,0)||1)/RS_)),1.6):1),WS_=W_.reduce((a,b)=>a+b,0);const pick_=()=>{let r=Math.random()*WS_;for(let j=0;j<G_.length;j++){r-=W_[j];if(r<=0)return G_[j]}return G_[G_.length-1]};let o=prev,k=0;while(o===prev&&k++<20)o=pick_();state.offset[s.id]=o}}render();flashCards()};
 $("#reroll").addEventListener("click",reroll);$("#reroll2").addEventListener("click",reroll);
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
 async function copySet(){const text="Meu set de CS2 combinando:\n"+(state._names||[]).join("\n");

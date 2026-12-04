@@ -1239,16 +1239,32 @@ def variety(s):
     b = 'const n=candidates(s.id).length;if(n>1){let o=prev;while(o===prev)o=Math.floor(Math.random()*Math.min(5,n));state.offset[s.id]=o}'
     NEW = ('const L_=candidates(s.id),n=L_.length;if(n>1){const d0=Math.min(...L_.slice(0,3).map(c=>c.d));'
            'const RS_=typeof CAPRUB!=="undefined"&&CAPRUB&&CAPRUB[s.id]!=null&&isFinite(CAPRUB[s.id])?CAPRUB[s.id]:null;'
-           'const PF_=RS_!=null&&(s.id==="knife"||s.id==="gloves")?0.6:RS_!=null?0.4:0;'
+           'const PF_=RS_!=null&&(s.id==="knife"||s.id==="gloves")?0.35:RS_!=null?0.3:0;'
            'const okP_=c=>!PF_||ownU(c.s)||(effP(c.s,0)||0)>=RS_*PF_;'
            'let G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46)&&okP_(c))G_.push(i)});'
            'if(G_.length<3){G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46))G_.push(i)})}'
-           'if(G_.length<3)for(let i=0;i<Math.min(3,n);i++)if(!G_.includes(i))G_.push(i);G_.splice(24);'
-           'let o=prev,k=0;while(o===prev&&k++<20)o=G_[Math.floor(Math.random()*G_.length)];state.offset[s.id]=o}')
+           'if(G_.length<3)for(let i=0;i<Math.min(3,n);i++)if(!G_.includes(i))G_.push(i);G_.splice(40);'
+           'const W_=G_.map(i=>RS_!=null?Math.pow(Math.max(0.05,Math.min(1.2,(effP(L_[i].s,0)||1)/RS_)),1.6):1),WS_=W_.reduce((a,b)=>a+b,0);'
+           'const pick_=()=>{let r=Math.random()*WS_;for(let j=0;j<G_.length;j++){r-=W_[j];if(r<=0)return G_[j]}return G_[G_.length-1]};'
+           'let o=prev,k=0;while(o===prev&&k++<20)o=pick_();state.offset[s.id]=o}')
     if b in s:
         s = s.replace(b, NEW, 1)
     else:
         s = re.sub(r'const L_=candidates\(s\.id\),n=L_\.length;if\(n>1\)\{.*?state\.offset\[s\.id\]=o\}', lambda m: NEW, s, count=1, flags=re.S)
+    # доля ножа меняется при перемешивании: иногда «дорогой нож + попроще остальное», чтобы топовые ножи тоже выпадали
+    s = s.replace('const W=s=>s.premium?(s.id==="knife"?42:30)', 'const W=s=>s.premium?(s.id==="knife"?42*(state.kw||1):30)', 1)
+    if 'state.kw=Math.random()' not in s:
+        s = s.replace('const reroll=()=>{active().forEach(s=>pushHist(s.id));', 'const reroll=()=>{state.kw=state.locked&&state.locked.knife!=null?1:(Math.random()<0.45?1:1.5+Math.random()*1.8);try{allocateRub()}catch(e){}active().forEach(s=>pushHist(s.id));', 1)
+    # выбор предмета: сначала то, что влезает в бюджет сета, остальное ниже и приглушено
+    a1 = 'let list=SKINS.filter(s=>s.slot===SP_SLOT).map(s=>({s,d:score(s,T)})).sort((a,b)=>a.d-b.d);'
+    if a1 in s:
+        s = s.replace(a1, 'const MAXP_=(()=>{if(state.budgetRub==null||!window.PRICES)return Infinity;let o=0;for(const sl of active()){if(sl.id===SP_SLOT)continue;let m=Infinity;const li=state.locked[sl.id];if(li!=null&&SKINS[li]){o+=effP(SKINS[li],0)||0;continue}for(const x of SKINS)if(x.slot===sl.id){const v=effP(x,0);if(v>0&&v<m)m=v}if(isFinite(m))o+=m}return Math.max(0,state.budgetRub-o)})();'
+                       'let list=SKINS.filter(s=>s.slot===SP_SLOT).map(s=>{const p_=effP(s,0)||0;return{s,d:score(s,T),ob:p_>MAXP_}}).sort((a,b)=>(a.ob-b.ob)||(a.d-b.d));', 1)
+    a2 = '$("#spList").innerHTML=list.length?list.map(c=>{const s=c.s;return `<button data-pick="${s.i}" aria-pressed="${cur===s.i}" style="--c0:${s.colors[0]}">'
+    if a2 in s:
+        s = s.replace(a2, '$("#spList").innerHTML=list.length?list.map((c,ix)=>{const s=c.s;return `${c.ob&&(ix===0||!list[ix-1].ob)?`<div class="sp-ob">${({ru:"Дороже бюджета сета",en:"Over the set budget"})[(document.documentElement.lang||"ru").slice(0,2)]||"Over the set budget"}</div>`:""}<button class="${c.ob?"ob":""}" data-pick="${s.i}" aria-pressed="${cur===s.i}" style="--c0:${s.colors[0]}">', 1)
+    if 'id="spob-css"' not in s and 'class="sp-list"' in s:
+        s = s.replace('</head>', '<style id="spob-css">#spList .sp-ob{grid-column:1/-1;margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font:600 .78rem/1 var(--hud,inherit);letter-spacing:.12em;text-transform:uppercase;color:#8a8f99}#spList button.ob{opacity:.45}#spList button.ob:hover{opacity:.8}</style></head>', 1)
     return s
 
 def mysets(s):

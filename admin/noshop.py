@@ -1225,6 +1225,8 @@ def grid14(s):
     s = re.sub(r'<style id="grid14-css">.*?</style>', '', s, flags=re.S)
     return s.replace('</head>', GRID14 + '</head>', 1) if '</head>' in s else s
 
+FILL_JS = r'''function FILL_(){try{if(state.budgetRub==null||!window.PRICES||!CAPRUB)return;const R=state.budgetRub,ids=active().map(s=>s.id),fz={},P={},D={};for(const id of ids){const c=current(id);if(!c)continue;P[id]=effP(c.s,0)||0;D[id]=c.d;if(state.locked[id]==null)fz[id]=c.s.i}let L=R-ids.reduce((a,id)=>a+(P[id]||0),0);const lv=id=>id==="knife"?0:id==="gloves"?1:["ak","m4","m4s","awp"].includes(id)?2:3;const order=ids.filter(id=>state.locked[id]==null&&fz[id]!=null&&(id!=="knife"||(P.knife||0)<R*0.4)).sort((a,b)=>lv(a)-lv(b));const nW=Math.max(1,order.filter(x=>lv(x)>=2).length);for(let pass=0;pass<3&&L>R*0.01;pass++)for(const id of order){if(L<=R*0.01)break;let lim=P[id]+L;if(id==="knife")lim=Math.min(lim,R*0.6);else if(id==="gloves")lim=Math.min(lim,R*0.72-(P.knife||0));else if(pass===0)lim=Math.min(lim,P[id]+2*L/nW);if(lim<=P[id]*1.05)continue;const old=CAPRUB[id];CAPRUB[id]=lim;let L2=[];try{L2=candidates(id)}finally{CAPRUB[id]=old}if(!L2.length)continue;const dmin=Math.min(...L2.slice(0,5).map(c=>c.d)),dl=Math.max(D[id]+8,dmin+14,46);const cs_=SKINS[fz[id]],opts=[];let best=null;for(const c of L2){const p=effP(c.s,0)||0;if(p<=P[id]||p>lim||c.d>dl)continue;if(id==="knife"&&(KT_(c.s.weapon)>KT_(cs_.weapon)||(c.s.weapon!==cs_.weapon&&c.s.skin!==cs_.skin)))continue;opts.push({c,p});if(!best||p>best.p)best={c,p}}if((id==="knife"||id==="gloves")&&opts.length>1){const ws=opts.map(o=>Math.pow(o.p/lim,3)),S=ws.reduce((a,b)=>a+b,0);let r=Math.random()*S;for(let j=0;j<opts.length;j++){r-=ws[j];if(r<=0){best=opts[j];break}}}if(best){L-=best.p-P[id];P[id]=best.p;D[id]=best.c.d;fz[id]=best.c.s.i}}state.frozen=fz}catch(e){console.warn(e)}}'''
+
 def variety(s):
     """Разнообразие в подборе, но с уважением к бюджету: нож/перчатки из коридора 35–100% своей доли, «Перемешать» — только из хороших по цвету И по цене вариантов."""
     # коридор цены для ножа/перчаток
@@ -1289,6 +1291,10 @@ def variety(s):
     # «дорогой нож»: после распределения бюджета поднимаем долю ножа до 50–78%, остальные слоты ужимаем
     if 'allocateRub._kw' not in s and 'const KT_=' in s:
         s = s.replace('const KT_=', 'if(typeof allocateRub==="function"&&!allocateRub._kw){const A0_=allocateRub;allocateRub=function(){A0_();try{if(!CAPRUB||state.budgetRub==null||state.locked&&state.locked.knife!=null||!isFinite(CAPRUB.knife))return;const R=state.budgetRub;const sh=Math.min(0.78,0.55+0.1*((state.kw||1)-1));const nk=R*sh;if(nk<=CAPRUB.knife)return;let other=0;for(const k in CAPRUB)if(k!=="knife"&&isFinite(CAPRUB[k]))other+=CAPRUB[k];const f=other>0?Math.max(0.15,(R-nk)/other):1;if(f<1)for(const k in CAPRUB)if(k!=="knife"&&isFinite(CAPRUB[k]))CAPRUB[k]*=f;CAPRUB.knife=nk}catch(e){}};allocateRub._kw=1}const KT_=', 1)
+    # 100% бюджета: после перемешивания добиваем остаток более дорогими вариантами в тот же цвет (нож до 60%, нож+перчатки до ~72%)
+    if 'function FILL_' not in s and 'const KT_=' in s:
+        s = s.replace('const KT_=', FILL_JS + 'const KT_=', 1)
+    s = s.replace('state.offset[s.id]=o}}render();flashCards()};', 'state.offset[s.id]=o}}FILL_();render();flashCards()};', 1)
     return s
 
 def mysets(s):

@@ -1244,7 +1244,7 @@ def variety(s):
            'let G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46)&&okP_(c))G_.push(i)});'
            'if(G_.length<3){G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46))G_.push(i)})}'
            'if(G_.length<3)for(let i=0;i<Math.min(3,n);i++)if(!G_.includes(i))G_.push(i);G_.splice(40);'
-           'const W_=G_.map(i=>RS_!=null?Math.pow(Math.max(0.05,Math.min(1.2,(effP(L_[i].s,0)||1)/RS_)),1.6):1),WS_=W_.reduce((a,b)=>a+b,0);'
+           'const W_=G_.map(i=>(RS_!=null?Math.pow(Math.max(0.05,Math.min(1.2,(effP(L_[i].s,0)||1)/RS_)),1.6):1)*(s.id==="knife"&&/^★ (M9 Bayonet|Butterfly Knife|Karambit|Stiletto Knife|Talon Knife|Skeleton Knife|Flip Knife)$/.test(L_[i].s.weapon)?2:1)),WS_=W_.reduce((a,b)=>a+b,0);'
            'const pick_=()=>{let r=Math.random()*WS_;for(let j=0;j<G_.length;j++){r-=W_[j];if(r<=0)return G_[j]}return G_[G_.length-1]};'
            'let o=prev,k=0;while(o===prev&&k++<20)o=pick_();state.offset[s.id]=o}')
     if b in s:
@@ -1265,6 +1265,24 @@ def variety(s):
         s = s.replace(a2, '$("#spList").innerHTML=list.length?list.map((c,ix)=>{const s=c.s;return `${c.ob&&(ix===0||!list[ix-1].ob)?`<div class="sp-ob">${({ru:"Дороже бюджета сета",en:"Over the set budget"})[(document.documentElement.lang||"ru").slice(0,2)]||"Over the set budget"}</div>`:""}<button class="${c.ob?"ob":""}" data-pick="${s.i}" aria-pressed="${cur===s.i}" style="--c0:${s.colors[0]}">', 1)
     if 'id="spob-css"' not in s and 'class="sp-list"' in s:
         s = s.replace('</head>', '<style id="spob-css">#spList .sp-ob{grid-column:1/-1;margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font:600 .78rem/1 var(--hud,inherit);letter-spacing:.12em;text-transform:uppercase;color:#8a8f99}#spList button.ob{opacity:.45}#spList button.ob:hover{opacity:.8}</style></head>', 1)
+    # любимые ножи игроков: M9, Butterfly, Karambit, Stiletto, Talon — бонус в подборе и чаще в «Перемешать»
+    FAV = '/^★ (M9 Bayonet|Butterfly Knife|Karambit|Stiletto Knife|Talon Knife|Skeleton Knife|Flip Knife)$/'
+    s = s.replace('fit:d+(ownU(s)?-25:10*Math.max(0,Math.log2(RC/p)-0.7))}', 'fit:d+(ownU(s)?-25:10*Math.max(0,Math.log2(RC/p)-0.7))-(slot==="knife"&&' + FAV + '.test(s.weapon)?9:0)}', 1)
+    if 'c.d-=6});' not in s:
+      s = s.replace('const TOP=/^★ (Karambit|Butterfly Knife|M9 Bayonet|Talon Knife|Skeleton Knife)$/;pool0.forEach(c=>{if(TOP.test(c.s.weapon))c.d-=4})}',
+                  'const TOP=/^★ (Karambit|Butterfly Knife|M9 Bayonet|Talon Knife|Skeleton Knife)$/;pool0.forEach(c=>{if(TOP.test(c.s.weapon))c.d-=4})}if(slot==="knife")pool0.forEach(c=>{if(' + FAV + '.test(c.s.weapon))c.d-=6});', 1)
+    # если бюджет позволяет — без Bowie, Shadow Daggers, Navaja, Kukri, Gut
+    a3 = 'const seen=new Set(),first=[],rest=[];for(const c of list)'
+    if a3 in s:
+        s = s.replace(a3, 'let LST_=list;if(slot==="knife"&&list.length){const LOWK_=/^★ (Bowie Knife|Shadow Daggers|Navaja Knife|Kukri Knife|Gut Knife)$/;const d0_=Math.min(...list.map(c=>c.d));const good_=list.filter(c=>!LOWK_.test(c.s.weapon)&&c.d<=Math.max(d0_+14,46));if(good_.length>=3)LST_=list.filter(c=>!LOWK_.test(c.s.weapon)||ownU(c.s))}const seen=new Set(),first=[],rest=[];for(const c of LST_)', 1)
+    # чёрно-белая палитра: без предметов с ярким основным цветом, если есть нейтральные
+    a4 = 'const seen=new Set(),first=[],rest=[];for(const c of LST_)'
+    if a4 in s and 'NEU_' not in s:
+        s = s.replace(a4, '{const TL_=state.colors.map(hexToLab);if(TL_.length&&TL_.every(t=>Math.hypot(t[1],t[2])<14)){const ch_=c=>{const l=hexToLab(c.s.colors[0]);return Math.hypot(l[1],l[2])};const NEU_=LST_.filter(c=>ch_(c)<28||ownU(c.s));if(NEU_.length>=3)LST_=NEU_}}' + a4, 1)
+    # нож и перчатки: основной цвет палитры весит втрое больше второго (чёрный — дополнение, а не тема)
+    a5 = 'function candidates(slot){const T=state.colors.map(hexToLab);'
+    if a5 in s:
+        s = s.replace(a5, 'function candidates(slot){const T0_=state.colors.map(hexToLab);const T=(slot==="knife"||slot==="gloves")&&T0_.length>1&&Math.hypot(T0_[0][1],T0_[0][2])>14?[T0_[0],T0_[0],T0_[0],...T0_.slice(1)]:T0_;', 1)
     return s
 
 def mysets(s):

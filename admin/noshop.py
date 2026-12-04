@@ -1244,7 +1244,7 @@ def variety(s):
            'let G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46)&&okP_(c))G_.push(i)});'
            'if(G_.length<3){G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46))G_.push(i)})}'
            'if(G_.length<3)for(let i=0;i<Math.min(3,n);i++)if(!G_.includes(i))G_.push(i);G_.splice(40);'
-           'const W_=G_.map(i=>(RS_!=null?Math.pow(Math.max(0.05,Math.min(1.2,(effP(L_[i].s,0)||1)/RS_)),1.6):1)*(s.id==="knife"&&/^★ (M9 Bayonet|Butterfly Knife|Karambit|Stiletto Knife|Talon Knife|Skeleton Knife|Flip Knife)$/.test(L_[i].s.weapon)?2:1)),WS_=W_.reduce((a,b)=>a+b,0);'
+           'const W_=G_.map(i=>(RS_!=null?Math.pow(Math.max(0.05,Math.min(1.2,(effP(L_[i].s,0)||1)/RS_)),1.6):1)*(s.id==="knife"?[3,2.2,1.3,0.8,0.4][KT_(L_[i].s.weapon)]:1)),WS_=W_.reduce((a,b)=>a+b,0);'
            'const pick_=()=>{let r=Math.random()*WS_;for(let j=0;j<G_.length;j++){r-=W_[j];if(r<=0)return G_[j]}return G_[G_.length-1]};'
            'let o=prev,k=0;while(o===prev&&k++<20)o=pick_();state.offset[s.id]=o}')
     if b in s:
@@ -1267,14 +1267,14 @@ def variety(s):
         s = s.replace('</head>', '<style id="spob-css">#spList .sp-ob{grid-column:1/-1;margin:14px 0 4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font:600 .78rem/1 var(--hud,inherit);letter-spacing:.12em;text-transform:uppercase;color:#8a8f99}#spList button.ob{opacity:.45}#spList button.ob:hover{opacity:.8}</style></head>', 1)
     # любимые ножи игроков: M9, Butterfly, Karambit, Stiletto, Talon — бонус в подборе и чаще в «Перемешать»
     FAV = '/^★ (M9 Bayonet|Butterfly Knife|Karambit|Stiletto Knife|Talon Knife|Skeleton Knife|Flip Knife)$/'
-    s = s.replace('fit:d+(ownU(s)?-25:10*Math.max(0,Math.log2(RC/p)-0.7))}', 'fit:d+(ownU(s)?-25:10*Math.max(0,Math.log2(RC/p)-0.7))-(slot==="knife"&&' + FAV + '.test(s.weapon)?9:0)}', 1)
-    if 'c.d-=6});' not in s:
+    s = s.replace('fit:d+(ownU(s)?-25:10*Math.max(0,Math.log2(RC/p)-0.7))}', 'fit:d+(ownU(s)?-25:10*Math.max(0,Math.log2(RC/p)-0.7))-(slot==="knife"?[14,9,4,0,-6][KT_(s.weapon)]:0)}', 1)
+    if 'KT_(c.s.weapon)]});' not in s:
       s = s.replace('const TOP=/^★ (Karambit|Butterfly Knife|M9 Bayonet|Talon Knife|Skeleton Knife)$/;pool0.forEach(c=>{if(TOP.test(c.s.weapon))c.d-=4})}',
-                  'const TOP=/^★ (Karambit|Butterfly Knife|M9 Bayonet|Talon Knife|Skeleton Knife)$/;pool0.forEach(c=>{if(TOP.test(c.s.weapon))c.d-=4})}if(slot==="knife")pool0.forEach(c=>{if(' + FAV + '.test(c.s.weapon))c.d-=6});', 1)
+                  'const TOP=/^★ (Karambit|Butterfly Knife|M9 Bayonet|Talon Knife|Skeleton Knife)$/;pool0.forEach(c=>{if(TOP.test(c.s.weapon))c.d-=4})}if(slot==="knife")pool0.forEach(c=>{c.d-=[10,6,3,0,-4][KT_(c.s.weapon)]});', 1)
     # если бюджет позволяет — без Bowie, Shadow Daggers, Navaja, Kukri, Gut
     a3 = 'const seen=new Set(),first=[],rest=[];for(const c of list)'
     if a3 in s:
-        s = s.replace(a3, 'let LST_=list;if(slot==="knife"&&list.length){const LOWK_=/^★ (Bowie Knife|Shadow Daggers|Navaja Knife|Kukri Knife|Gut Knife)$/;const d0_=Math.min(...list.map(c=>c.d));const good_=list.filter(c=>!LOWK_.test(c.s.weapon)&&c.d<=Math.max(d0_+14,46));if(good_.length>=3)LST_=list.filter(c=>!LOWK_.test(c.s.weapon)||ownU(c.s))}const seen=new Set(),first=[],rest=[];for(const c of LST_)', 1)
+        s = s.replace(a3, 'let LST_=list;if(slot==="knife"&&list.length){const LOWK_={test:w=>KT_(w)===4||/^★ (Gut Knife|Kukri Knife)$/.test(w)};const d0_=Math.min(...list.map(c=>c.d));const good_=list.filter(c=>!LOWK_.test(c.s.weapon)&&c.d<=Math.max(d0_+14,46));if(good_.length>=3)LST_=list.filter(c=>!LOWK_.test(c.s.weapon)||ownU(c.s))}const seen=new Set(),first=[],rest=[];for(const c of LST_)', 1)
     # чёрно-белая палитра: без предметов с ярким основным цветом, если есть нейтральные
     a4 = 'const seen=new Set(),first=[],rest=[];for(const c of LST_)'
     if a4 in s and 'NEU_' not in s:
@@ -1283,6 +1283,9 @@ def variety(s):
     a5 = 'function candidates(slot){const T=state.colors.map(hexToLab);'
     if a5 in s:
         s = s.replace(a5, 'function candidates(slot){const T0_=state.colors.map(hexToLab);const T=(slot==="knife"||slot==="gloves")&&T0_.length>1&&Math.hypot(T0_[0][1],T0_[0][2])>14?[T0_[0],T0_[0],T0_[0],...T0_.slice(1)]:T0_;', 1)
+    # тир-лист ножей (S: Butterfly, Karambit, Talon · A: Skeleton, Stiletto, M9, Flip · B: Bayonet, Classic · C: Falchion, Nomad, Survival, Gut, Kukri · D: остальные)
+    if 'const KT_=' not in s:
+        s = s.replace('function candidates(slot){', 'const KT_=w=>/^★ (Butterfly Knife|Karambit|Talon Knife)$/.test(w)?0:/^★ (Skeleton Knife|Stiletto Knife|M9 Bayonet|Flip Knife)$/.test(w)?1:/^★ (Bayonet|Classic Knife)$/.test(w)?2:/^★ (Falchion Knife|Nomad Knife|Survival Knife|Gut Knife|Kukri Knife)$/.test(w)?3:4;function candidates(slot){', 1)
     return s
 
 def mysets(s):

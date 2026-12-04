@@ -1,17 +1,17 @@
 {
- "started": "2026-12-04T10:15:20.767Z",
+ "started": "2026-12-04T20:48:13.558Z",
  "ls": {
   "url": "https://lis-skins.com/market_export_json/csgo.json",
-  "items": 27633,
-  "names": 13330
+  "items": 27491,
+  "names": 13294
  },
  "sp": {
-  "items": 37642,
-  "names": 13068
+  "items": 37649,
+  "names": 13058
  },
- "all": 30251,
+ "all": 30136,
  "st": 1396,
- "finished": "2026-12-04T10:15:22.766Z",
+ "finished": "2026-12-04T20:48:15.562Z",
  "names": 2120,
  "priced": 2099
 }

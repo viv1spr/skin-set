@@ -1226,14 +1226,25 @@ def grid14(s):
     return s.replace('</head>', GRID14 + '</head>', 1) if '</head>' in s else s
 
 def variety(s):
-    """Больше разнообразия в подборе: шире ценовой коридор для ножа/перчаток, мягче штраф за дешёвые, не прятать те же раскраски на других ножах, перемешивание из всех хороших совпадений."""
+    """Разнообразие в подборе, но с уважением к бюджету: нож/перчатки из коридора 35–100% своей доли, «Перемешать» — только из хороших по цвету И по цене вариантов."""
+    # коридор цены для ножа/перчаток
+    s = s.replace('if(slot==="knife"||slot==="gloves")FL=Math.min(FL,0.25);', 'if(slot==="knife"||slot==="gloves")FL=Math.min(FL,0.35);', 1)
     a = 'if(SKINS.filter(s=>s.slot===slot&&effP(s,0)<=RC&&effP(s,0)>=RC*f).length>=8)break}'
-    if a in s and 'FL=Math.min(FL,0.25)' not in s:
-        s = s.replace(a, a + 'if(slot==="knife"||slot==="gloves")FL=Math.min(FL,0.25);', 1)
-    s = s.replace('fit:d+(ownU(s)?-25:12*Math.max(0,Math.log2(RC/p)-0.6))', 'fit:d+(ownU(s)?-25:7*Math.max(0,Math.log2(RC/p)-0.9))', 1)
+    if a in s and 'if(slot==="knife"||slot==="gloves")FL=Math.min(FL,' not in s:
+        s = s.replace(a, a + 'if(slot==="knife"||slot==="gloves")FL=Math.min(FL,0.35);', 1)
+    # штраф за дешёвые: умеренный
+    for old in ('fit:d+(ownU(s)?-25:12*Math.max(0,Math.log2(RC/p)-0.6))', 'fit:d+(ownU(s)?-25:7*Math.max(0,Math.log2(RC/p)-0.9))'):
+        s = s.replace(old, 'fit:d+(ownU(s)?-25:10*Math.max(0,Math.log2(RC/p)-0.7))', 1)
     s = s.replace('const key=c.s.skin.replace(/\\s*\\(.*\\)/,"")', 'const key=c.s.weapon+"|"+c.s.skin.replace(/\\s*\\(.*\\)/,"")', 1)
     b = 'const n=candidates(s.id).length;if(n>1){let o=prev;while(o===prev)o=Math.floor(Math.random()*Math.min(5,n));state.offset[s.id]=o}'
-    NEW = 'const L_=candidates(s.id),n=L_.length;if(n>1){const d0=Math.min(...L_.slice(0,3).map(c=>c.d));const G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46))G_.push(i)});if(G_.length<3)for(let i=0;i<Math.min(3,n);i++)if(!G_.includes(i))G_.push(i);G_.splice(24);let o=prev,k=0;while(o===prev&&k++<20)o=G_[Math.floor(Math.random()*G_.length)];state.offset[s.id]=o}'
+    NEW = ('const L_=candidates(s.id),n=L_.length;if(n>1){const d0=Math.min(...L_.slice(0,3).map(c=>c.d));'
+           'const RS_=typeof CAPRUB!=="undefined"&&CAPRUB&&CAPRUB[s.id]!=null&&isFinite(CAPRUB[s.id])?CAPRUB[s.id]:null;'
+           'const PF_=RS_!=null&&(s.id==="knife"||s.id==="gloves")?0.6:RS_!=null?0.4:0;'
+           'const okP_=c=>!PF_||ownU(c.s)||(effP(c.s,0)||0)>=RS_*PF_;'
+           'let G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46)&&okP_(c))G_.push(i)});'
+           'if(G_.length<3){G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46))G_.push(i)})}'
+           'if(G_.length<3)for(let i=0;i<Math.min(3,n);i++)if(!G_.includes(i))G_.push(i);G_.splice(24);'
+           'let o=prev,k=0;while(o===prev&&k++<20)o=G_[Math.floor(Math.random()*G_.length)];state.offset[s.id]=o}')
     if b in s:
         s = s.replace(b, NEW, 1)
     else:

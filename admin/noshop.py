@@ -1286,6 +1286,9 @@ def variety(s):
     # тир-лист ножей (S: Butterfly, Karambit, Talon · A: Skeleton, Stiletto, M9, Flip · B: Bayonet, Classic · C: Falchion, Nomad, Survival, Gut, Kukri · D: остальные)
     if 'const KT_=' not in s:
         s = s.replace('function candidates(slot){', 'const KT_=w=>/^★ (Butterfly Knife|Karambit|Talon Knife)$/.test(w)?0:/^★ (Skeleton Knife|Stiletto Knife|M9 Bayonet|Flip Knife)$/.test(w)?1:/^★ (Bayonet|Classic Knife)$/.test(w)?2:/^★ (Falchion Knife|Nomad Knife|Survival Knife|Gut Knife|Kukri Knife)$/.test(w)?3:4;function candidates(slot){', 1)
+    # «дорогой нож»: после распределения бюджета поднимаем долю ножа до 50–78%, остальные слоты ужимаем
+    if 'allocateRub._kw' not in s and 'const KT_=' in s:
+        s = s.replace('const KT_=', 'if(typeof allocateRub==="function"&&!allocateRub._kw){const A0_=allocateRub;allocateRub=function(){A0_();try{if(!CAPRUB||state.budgetRub==null||!(state.kw>1)||state.locked&&state.locked.knife!=null||!isFinite(CAPRUB.knife))return;const R=state.budgetRub;const sh=Math.min(0.78,0.5+0.12*(state.kw-1));const nk=R*sh;if(nk<=CAPRUB.knife)return;let other=0;for(const k in CAPRUB)if(k!=="knife"&&isFinite(CAPRUB[k]))other+=CAPRUB[k];const f=other>0?Math.max(0.15,(R-nk)/other):1;if(f<1)for(const k in CAPRUB)if(k!=="knife"&&isFinite(CAPRUB[k]))CAPRUB[k]*=f;CAPRUB.knife=nk}catch(e){}};allocateRub._kw=1}const KT_=', 1)
     return s
 
 def mysets(s):

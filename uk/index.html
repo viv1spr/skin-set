@@ -1112,7 +1112,7 @@ const RAW = [
  ["knife","★ Ursus Knife","Tiger Tooth",4,"#f2b400","#e8742a"],
  ["knife","★ Gut Knife","Night",3,"#1c2430","#3a4250"],
  
- ["knife","★ Navaja Knife","Forest DDPAT",3,"#4b5a3a","#6a6a4a"],
+ ["knife","★ Navaja Knife","Forest DDPAT",3,"#3f6a3a","#6a6a4a","#2a3320"],
  ["knife","★ Shadow Daggers","Damascus Steel",3,"#8a8a8a","#5a5a5a"],
  ["knife","★ Huntsman Knife","Black Laminate",3,"#1a1a1a","#6a6a6a"],
  ["knife","★ Paracord Knife","Safari Mesh",3,"#8a7a5a","#5a5040"],
@@ -1261,7 +1261,7 @@ const RAW = [
  ["knife","★ Navaja Knife","Crimson Web",3,"#b0101e","#1a1a1a"],
  ["knife","★ Navaja Knife","Ultraviolet",3,"#5a2a8a","#2a2a2a"],
  ["knife","★ Navaja Knife","Marble Fade",3,"#e33b2e","#2a6fd6","#ffcc33"],
- ["knife","★ Navaja Knife","Boreal Forest",3,"#4b5a3a","#2a3320"],
+ ["knife","★ Navaja Knife","Boreal Forest",3,"#3f6a3a","#2a3320"],
  ["knife","★ Shadow Daggers","Crimson Web",3,"#b0101e","#1a1a1a"],
  ["knife","★ Shadow Daggers","Doppler (Sapphire)",5,"#1f4fd6","#0d2470"],
  ["knife","★ Shadow Daggers","Tiger Tooth",3,"#f2b400","#e8742a"],
@@ -1656,7 +1656,7 @@ const $=s=>document.querySelector(s);
 const fitText=d=>d<18?"В точку":d<32?"Відмінно":d<50?"В тон":"Найближчий";
 const active=()=>[...BASE_SLOTS.filter(s=>!(state.hidden||[]).includes(s.id)),...(state.extra||[]).map(id=>EXTRA_SLOTS.find(s=>s.id===id)).filter(Boolean)];
 /* подбор с учётом бюджета: чем выше лимит, тем сильнее предпочитаем дорогие предметы; слишком дешёвые для бюджета штрафуем */
-const KT_=w=>/^★ (Butterfly Knife|Karambit|Talon Knife)$/.test(w)?0:/^★ (Skeleton Knife|Stiletto Knife|M9 Bayonet|Flip Knife)$/.test(w)?1:/^★ (Bayonet|Classic Knife)$/.test(w)?2:/^★ (Falchion Knife|Nomad Knife|Survival Knife|Gut Knife|Kukri Knife)$/.test(w)?3:4;function candidates(slot){const T0_=state.colors.map(hexToLab);const T=(slot==="knife"||slot==="gloves")&&T0_.length>1&&Math.hypot(T0_[0][1],T0_[0][2])>14?[T0_[0],T0_[0],T0_[0],...T0_.slice(1)]:T0_;const BD=state.budgetRub==null?Math.min(...SKINS.filter(s=>s.slot===slot).map(s=>score(s,T))):0;const cap=ALLOC[slot]==null?5:ALLOC[slot];const target=state.budgetRub==null?null:cap;
+if(typeof allocateRub==="function"&&!allocateRub._kw){const A0_=allocateRub;allocateRub=function(){A0_();try{if(!CAPRUB||state.budgetRub==null||!(state.kw>1)||state.locked&&state.locked.knife!=null||!isFinite(CAPRUB.knife))return;const R=state.budgetRub;const sh=Math.min(0.78,0.5+0.12*(state.kw-1));const nk=R*sh;if(nk<=CAPRUB.knife)return;let other=0;for(const k in CAPRUB)if(k!=="knife"&&isFinite(CAPRUB[k]))other+=CAPRUB[k];const f=other>0?Math.max(0.15,(R-nk)/other):1;if(f<1)for(const k in CAPRUB)if(k!=="knife"&&isFinite(CAPRUB[k]))CAPRUB[k]*=f;CAPRUB.knife=nk}catch(e){}};allocateRub._kw=1}const KT_=w=>/^★ (Butterfly Knife|Karambit|Talon Knife)$/.test(w)?0:/^★ (Skeleton Knife|Stiletto Knife|M9 Bayonet|Flip Knife)$/.test(w)?1:/^★ (Bayonet|Classic Knife)$/.test(w)?2:/^★ (Falchion Knife|Nomad Knife|Survival Knife|Gut Knife|Kukri Knife)$/.test(w)?3:4;function candidates(slot){const T0_=state.colors.map(hexToLab);const T=(slot==="knife"||slot==="gloves")&&T0_.length>1&&Math.hypot(T0_[0][1],T0_[0][2])>14?[T0_[0],T0_[0],T0_[0],...T0_.slice(1)]:T0_;const BD=state.budgetRub==null?Math.min(...SKINS.filter(s=>s.slot===slot).map(s=>score(s,T))):0;const cap=ALLOC[slot]==null?5:ALLOC[slot];const target=state.budgetRub==null?null:cap;
   const RC=CAPRUB&&CAPRUB[slot]!=null&&isFinite(CAPRUB[slot])?CAPRUB[slot]:null;let FL=0.35;if(RC!=null)for(const f of [0.5,0.35,0.2,0.1]){FL=f;if(SKINS.filter(s=>s.slot===slot&&effP(s,0)<=RC&&effP(s,0)>=RC*f).length>=8)break}if(slot==="knife"||slot==="gloves")FL=Math.min(FL,0.35);const inSeg=s=>{const p=effP(s,0);return ownU(s)||p<=RC&&p>=RC*FL};const segOk=RC!=null&&SKINS.filter(s=>s.slot===slot&&inSeg(s)).length>=6;
   const NOLIM=state.budgetRub==null&&!!window.PRICES;const RCX=RC!=null?RC:Infinity;const BIG=(RC!=null&&state.budgetRub>=150000)||NOLIM;
   /* сочетающиеся цвета для дорогих сетов: к зелёному идёт золото (Lore, Tiger Tooth), к фиолетовому розовый и т.д. */

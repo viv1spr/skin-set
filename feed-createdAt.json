@@ -1,0 +1,6475 @@
+{
+  "documents": [
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/VdsiddxYoyNiE2eDKHX1",
+      "fields": {
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#6a2bb5"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "553"
+                    },
+                    "n": {
+                      "stringValue": "Flip Knife | Freehand"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "30"
+                    },
+                    "n": {
+                      "stringValue": "Moto Gloves | Polygon"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "preset": {
+          "stringValue": "Фиолетовый"
+        },
+        "name": {
+          "stringValue": "Koz1r SKINS CS2SKINS.GIF"
+        },
+        "createdAt": {
+          "integerValue": "1796395917700"
+        },
+        "likes": {
+          "integerValue": "0"
+        }
+      },
+      "createTime": "2026-12-04T14:52:02.153288Z",
+      "updateTime": "2026-12-05T08:59:56.414274Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/uJNhLa2CMqzhCuEJhF68",
+      "fields": {
+        "name": {
+          "stringValue": "Kori prime"
+        },
+        "createdAt": {
+          "integerValue": "1796318768022"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "148"
+                    },
+                    "n": {
+                      "stringValue": "Gut Knife | Doppler (Phase 2)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "228"
+                    },
+                    "n": {
+                      "stringValue": "Moto Gloves | Finish Line"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "491"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Blue Laminate"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "58"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Desolate Space"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "512"
+                    },
+                    "n": {
+                      "stringValue": "AWP | POP AWP"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "522"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Light Rail"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "536"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Purple DDPAT"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "132"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Vogue"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "likes": {
+          "integerValue": "0"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#6a2bb5"
+              }
+            ]
+          }
+        },
+        "preset": {
+          "stringValue": "Фиолетовый"
+        }
+      },
+      "createTime": "2026-12-03T17:26:05.999922Z",
+      "updateTime": "2026-12-04T16:35:56.578859Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/nmjc1llXzKVfNYoH4hKP",
+      "fields": {
+        "likes": {
+          "integerValue": "0"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1053"
+                    },
+                    "n": {
+                      "stringValue": "Survival Knife | Damascus Steel"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "207"
+                    },
+                    "n": {
+                      "stringValue": "Driver Gloves | Overtake"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "48"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Elite Build"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "1519"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Faded Zebra"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "667"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Ice Coaled"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "778"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Directive"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "123"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Cyrex"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "956"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | High Beam"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "preset": {
+          "stringValue": "Чёрно-белый"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#f4f4f4"
+              },
+              {
+                "stringValue": "#1a1a1a"
+              }
+            ]
+          }
+        },
+        "name": {
+          "stringValue": "Steam"
+        },
+        "createdAt": {
+          "integerValue": "1796314221967"
+        }
+      },
+      "createTime": "2026-12-03T16:10:22.124527Z",
+      "updateTime": "2026-12-03T16:10:22.124527Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/NSnNu9yk8EY4XOYk2dtL",
+      "fields": {
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1139"
+                    },
+                    "n": {
+                      "stringValue": "Flip Knife | Gamma Doppler (Phase 4)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "569"
+                    },
+                    "n": {
+                      "stringValue": "Driver Gloves | Hand Sweaters"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "36"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Fire Serpent"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "1488"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Full Throttle"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "90"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Containment Breach"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "113"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Emerald Jörmungandr"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#1d9b5a"
+              }
+            ]
+          }
+        },
+        "preset": {
+          "stringValue": "Зелёный"
+        },
+        "likes": {
+          "integerValue": "1"
+        },
+        "name": {
+          "stringValue": "amir4ik"
+        },
+        "createdAt": {
+          "integerValue": "1796238209829"
+        }
+      },
+      "createTime": "2026-12-02T19:03:29.803636Z",
+      "updateTime": "2026-12-02T23:12:03.788061Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/OHYBa2XPXOOQcDWRPE3F",
+      "fields": {
+        "preset": {
+          "stringValue": "Фиолетовый"
+        },
+        "likes": {
+          "integerValue": "1"
+        },
+        "name": {
+          "stringValue": "amir4ik"
+        },
+        "createdAt": {
+          "integerValue": "1796237846446"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#6a2bb5"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "204"
+                    },
+                    "n": {
+                      "stringValue": "Classic Knife | Fade"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "211"
+                    },
+                    "n": {
+                      "stringValue": "Driver Gloves | Imperial Plaid"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "39"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Neon Rider"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "58"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Desolate Space"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "86"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Lightning Strike"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "108"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Ocean Drive"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "536"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Purple DDPAT"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "547"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Shinobu"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "p250"
+                    },
+                    "i": {
+                      "integerValue": "1754"
+                    },
+                    "n": {
+                      "stringValue": "P250 | Vino Primo"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "fiveseven"
+                    },
+                    "i": {
+                      "integerValue": "269"
+                    },
+                    "n": {
+                      "stringValue": "Five-SeveN | Fairy Tale"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "tec9"
+                    },
+                    "i": {
+                      "integerValue": "278"
+                    },
+                    "n": {
+                      "stringValue": "Tec-9 | Decimator"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "r8"
+                    },
+                    "i": {
+                      "integerValue": "289"
+                    },
+                    "n": {
+                      "stringValue": "R8 Revolver | Fade"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "duals"
+                    },
+                    "i": {
+                      "integerValue": "804"
+                    },
+                    "n": {
+                      "stringValue": "Dual Berettas | Flora Carnivora"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4s"
+                    },
+                    "i": {
+                      "integerValue": "81"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Black Lotus"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "galil"
+                    },
+                    "i": {
+                      "integerValue": "390"
+                    },
+                    "n": {
+                      "stringValue": "Galil AR | Chromatic Aberration"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "sg553"
+                    },
+                    "i": {
+                      "integerValue": "399"
+                    },
+                    "n": {
+                      "stringValue": "SG 553 | Ultraviolet"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mac10"
+                    },
+                    "i": {
+                      "integerValue": "313"
+                    },
+                    "n": {
+                      "stringValue": "MAC-10 | Neon Rider"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mp9"
+                    },
+                    "i": {
+                      "integerValue": "1649"
+                    },
+                    "n": {
+                      "stringValue": "MP9 | Mount Fuji"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mp7"
+                    },
+                    "i": {
+                      "integerValue": "334"
+                    },
+                    "n": {
+                      "stringValue": "MP7 | Fade"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ump"
+                    },
+                    "i": {
+                      "integerValue": "2003"
+                    },
+                    "n": {
+                      "stringValue": "UMP-45 | Moonrise"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "xm"
+                    },
+                    "i": {
+                      "integerValue": "452"
+                    },
+                    "n": {
+                      "stringValue": "XM1014 | XOXO"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "nova"
+                    },
+                    "i": {
+                      "integerValue": "1730"
+                    },
+                    "n": {
+                      "stringValue": "Nova | Smart Gun"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mag7"
+                    },
+                    "i": {
+                      "integerValue": "461"
+                    },
+                    "n": {
+                      "stringValue": "MAG-7 | Monster Call"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "sawed"
+                    },
+                    "i": {
+                      "integerValue": "470"
+                    },
+                    "n": {
+                      "stringValue": "Sawed-Off | Kiss♥Love"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-12-02T18:57:26.438007Z",
+      "updateTime": "2026-12-02T23:12:04.021369Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/OgK1oHH3tljxKcerMXyU",
+      "fields": {
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#1d9b5a"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "3"
+                    },
+                    "n": {
+                      "stringValue": "Karambit | Gamma Doppler (Emerald)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "21"
+                    },
+                    "n": {
+                      "stringValue": "Sport Gloves | Hedge Maze"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "36"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Fire Serpent"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "60"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | 龍王 (Dragon King)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "82"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Dragon Lore"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "113"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Emerald Jörmungandr"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "2051"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Tropical Breeze"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "543"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Franklin"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "name": {
+          "stringValue": "makaphone"
+        },
+        "preset": {
+          "stringValue": "Зелёный"
+        },
+        "createdAt": {
+          "integerValue": "1796194533806"
+        },
+        "likes": {
+          "integerValue": "2"
+        }
+      },
+      "createTime": "2026-12-02T06:55:34.125043Z",
+      "updateTime": "2026-12-03T03:55:48.285919Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/wxZ62wQtzW3TqAwiHmq5",
+      "fields": {
+        "preset": {
+          "stringValue": "Красный с чёрным"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#c4161c"
+              },
+              {
+                "stringValue": "#1a1a1a"
+              }
+            ]
+          }
+        },
+        "createdAt": {
+          "integerValue": "1796112943190"
+        },
+        "likes": {
+          "integerValue": "1"
+        },
+        "name": {
+          "stringValue": "Carousel"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "195"
+                    },
+                    "n": {
+                      "stringValue": "Talon Knife | Doppler (Ruby)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "22"
+                    },
+                    "n": {
+                      "stringValue": "Specialist Gloves | Crimson Kimono"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "38"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Bloodsport"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "1469"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Bullet Rain"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "87"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Redline"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "772"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Sunset Storm 弐"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "115"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Kill Confirmed"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "137"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Dragon Tattoo"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-12-01T08:14:54.826408Z",
+      "updateTime": "2026-12-03T04:00:09.099044Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/BlehGlJm3beP8ojUrI4i",
+      "fields": {
+        "name": {
+          "stringValue": "Penisaken228"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#c4161c"
+              },
+              {
+                "stringValue": "#1a1a1a"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "181"
+                    },
+                    "n": {
+                      "stringValue": "Karambit | Autotronic"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "22"
+                    },
+                    "n": {
+                      "stringValue": "Specialist Gloves | Crimson Kimono"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "34"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Redline"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "87"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Redline"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "105"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Code Red"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "115"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Kill Confirmed"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "137"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Dragon Tattoo"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "preset": {
+          "stringValue": "Красный с чёрным"
+        },
+        "createdAt": {
+          "integerValue": "1795963418999"
+        },
+        "likes": {
+          "integerValue": "0"
+        }
+      },
+      "createTime": "2026-11-29T14:43:39.303412Z",
+      "updateTime": "2026-11-29T14:43:39.303412Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/QYCAfzqsspDKEhwNLDmv",
+      "fields": {
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#c4161c"
+              },
+              {
+                "stringValue": "#1a1a1a"
+              }
+            ]
+          }
+        },
+        "name": {
+          "stringValue": "xash"
+        },
+        "createdAt": {
+          "integerValue": "1795862009783"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1149"
+                    },
+                    "n": {
+                      "stringValue": "Flip Knife | Scorched"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "227"
+                    },
+                    "n": {
+                      "stringValue": "Moto Gloves | Blood Pressure"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "599"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Cartel"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "67"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Spider Lily"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "672"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Green Energy"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "109"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Mecha Industries"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "123"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Cyrex"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "547"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Shinobu"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4s"
+                    },
+                    "i": {
+                      "integerValue": "1496"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Leaded Glass"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "preset": {
+          "stringValue": "Красный с чёрным"
+        },
+        "likes": {
+          "integerValue": "0"
+        }
+      },
+      "createTime": "2026-11-28T10:33:27.953563Z",
+      "updateTime": "2026-11-28T10:33:27.953563Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/2Ey4EjqfR7h4RomFcVu1",
+      "fields": {
+        "preset": {
+          "stringValue": "custom"
+        },
+        "name": {
+          "stringValue": "вф"
+        },
+        "createdAt": {
+          "integerValue": "1795795793525"
+        },
+        "likes": {
+          "integerValue": "2"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#fa0000"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1305"
+                    },
+                    "n": {
+                      "stringValue": "Skeleton Knife | Doppler (Ruby)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "22"
+                    },
+                    "n": {
+                      "stringValue": "Specialist Gloves | Crimson Kimono"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "609"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | X-Ray"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "54"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Howl"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "514"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Oni Taiji"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "103"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Blaze"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "534"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Target Acquired"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "970"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Ghost Protocol"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mp7"
+                    },
+                    "i": {
+                      "integerValue": "331"
+                    },
+                    "n": {
+                      "stringValue": "MP7 | Bloodsport"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ump"
+                    },
+                    "i": {
+                      "integerValue": "349"
+                    },
+                    "n": {
+                      "stringValue": "UMP-45 | Blaze"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "p90"
+                    },
+                    "i": {
+                      "integerValue": "357"
+                    },
+                    "n": {
+                      "stringValue": "P90 | Death by Kitty"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "nova"
+                    },
+                    "i": {
+                      "integerValue": "1728"
+                    },
+                    "n": {
+                      "stringValue": "Nova | Candy Apple"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "galil"
+                    },
+                    "i": {
+                      "integerValue": "384"
+                    },
+                    "n": {
+                      "stringValue": "Galil AR | Cerberus"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "sg553"
+                    },
+                    "i": {
+                      "integerValue": "392"
+                    },
+                    "n": {
+                      "stringValue": "SG 553 | Integrale"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ssg"
+                    },
+                    "i": {
+                      "integerValue": "413"
+                    },
+                    "n": {
+                      "stringValue": "SSG 08 | Death Strike"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mac10"
+                    },
+                    "i": {
+                      "integerValue": "320"
+                    },
+                    "n": {
+                      "stringValue": "MAC-10 | Allure"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "p250"
+                    },
+                    "i": {
+                      "integerValue": "1752"
+                    },
+                    "n": {
+                      "stringValue": "P250 | Mehndi"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "tec9"
+                    },
+                    "i": {
+                      "integerValue": "1970"
+                    },
+                    "n": {
+                      "stringValue": "Tec-9 | Isaac"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "duals"
+                    },
+                    "i": {
+                      "integerValue": "297"
+                    },
+                    "n": {
+                      "stringValue": "Dual Berettas | Cobra Strike"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-11-27T16:09:55.892297Z",
+      "updateTime": "2026-11-28T03:25:44.450436Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/QItDUaIhf3E4Ssigk4x0",
+      "fields": {
+        "name": {
+          "stringValue": "faf"
+        },
+        "likes": {
+          "integerValue": "1"
+        },
+        "preset": {
+          "stringValue": "Green"
+        },
+        "createdAt": {
+          "integerValue": "1795722565843"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#1d9b5a"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1276"
+                    },
+                    "n": {
+                      "stringValue": "Shadow Daggers | Gamma Doppler (Phase 2)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "253"
+                    },
+                    "n": {
+                      "stringValue": "Broken Fang Gloves | Jade"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "49"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Aquamarine Revenge"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "98"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Pit Viper"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "794"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Tilted"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "2059"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Para Green"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "545"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Nuclear Garden"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4s"
+                    },
+                    "i": {
+                      "integerValue": "1510"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Fatal Glitch"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "galil"
+                    },
+                    "i": {
+                      "integerValue": "930"
+                    },
+                    "n": {
+                      "stringValue": "Galil AR | Galigator"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ssg"
+                    },
+                    "i": {
+                      "integerValue": "1967"
+                    },
+                    "n": {
+                      "stringValue": "SSG 08 | Spring Twilly"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "famas"
+                    },
+                    "i": {
+                      "integerValue": "841"
+                    },
+                    "n": {
+                      "stringValue": "FAMAS | Meow 36"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "fiveseven"
+                    },
+                    "i": {
+                      "integerValue": "900"
+                    },
+                    "n": {
+                      "stringValue": "Five-SeveN | Jungle"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "tec9"
+                    },
+                    "i": {
+                      "integerValue": "279"
+                    },
+                    "n": {
+                      "stringValue": "Tec-9 | Toxic"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-11-26T19:49:26.092154Z",
+      "updateTime": "2026-11-27T17:15:27.727746Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/2X4IG2sydQ5WVDSV5U5o",
+      "fields": {
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#ff5cb0"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "559"
+                    },
+                    "n": {
+                      "stringValue": "Butterfly Knife | Doppler (Phase 2)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "20"
+                    },
+                    "n": {
+                      "stringValue": "Sport Gloves | Vice"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "497"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Leet Museo"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "64"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Temukau"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "88"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Fade"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "523"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Starcade"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "120"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Cortex"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "136"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Snack Attack"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4s"
+                    },
+                    "i": {
+                      "integerValue": "503"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Flashback"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "tec9"
+                    },
+                    "i": {
+                      "integerValue": "276"
+                    },
+                    "n": {
+                      "stringValue": "Tec-9 | Remote Control"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "nova"
+                    },
+                    "i": {
+                      "integerValue": "440"
+                    },
+                    "n": {
+                      "stringValue": "Nova | Bloomstick"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "sg553"
+                    },
+                    "i": {
+                      "integerValue": "1929"
+                    },
+                    "n": {
+                      "stringValue": "SG 553 | Tornado"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "name": {
+          "stringValue": "rudine"
+        },
+        "createdAt": {
+          "integerValue": "1794971386013"
+        },
+        "preset": {
+          "stringValue": "custom"
+        },
+        "likes": {
+          "integerValue": "1"
+        }
+      },
+      "createTime": "2026-11-18T03:09:47.723060Z",
+      "updateTime": "2026-11-18T19:54:22.184815Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/5mBKOQWNLp3Gyb6jkES3",
+      "fields": {
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "174"
+                    },
+                    "n": {
+                      "stringValue": "Flip Knife | Doppler (Phase 2)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "20"
+                    },
+                    "n": {
+                      "stringValue": "Sport Gloves | Vice"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "601"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Neon Revolution"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "684"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Crakow!"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "809"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Mulberry"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "132"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Vogue"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "name": {
+          "stringValue": "red"
+        },
+        "likes": {
+          "integerValue": "0"
+        },
+        "createdAt": {
+          "integerValue": "1794890420140"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#6a2bb5"
+              }
+            ]
+          }
+        },
+        "preset": {
+          "stringValue": "Фиолетовый"
+        }
+      },
+      "createTime": "2026-11-17T04:40:21.737337Z",
+      "updateTime": "2026-11-17T04:40:21.737337Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/HidI9H7nDiDun0qoPPYo",
+      "fields": {
+        "createdAt": {
+          "integerValue": "1794786969125"
+        },
+        "likes": {
+          "integerValue": "0"
+        },
+        "name": {
+          "stringValue": "full"
+        },
+        "preset": {
+          "stringValue": "Бирюза"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1194"
+                    },
+                    "n": {
+                      "stringValue": "Karambit | Gamma Doppler (Phase 2)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "230"
+                    },
+                    "n": {
+                      "stringValue": "Moto Gloves | Spearmint"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "49"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Aquamarine Revenge"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "65"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Poseidon"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "99"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Medusa"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "108"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Ocean Drive"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "125"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Whiteout"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "540"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Bunsen Burner"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mp7"
+                    },
+                    "i": {
+                      "integerValue": "333"
+                    },
+                    "n": {
+                      "stringValue": "MP7 | Whiteout"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ump"
+                    },
+                    "i": {
+                      "integerValue": "354"
+                    },
+                    "n": {
+                      "stringValue": "UMP-45 | Plastique"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "p90"
+                    },
+                    "i": {
+                      "integerValue": "358"
+                    },
+                    "n": {
+                      "stringValue": "P90 | Emerald Dragon"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "nova"
+                    },
+                    "i": {
+                      "integerValue": "438"
+                    },
+                    "n": {
+                      "stringValue": "Nova | Hyper Beast"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "galil"
+                    },
+                    "i": {
+                      "integerValue": "391"
+                    },
+                    "n": {
+                      "stringValue": "Galil AR | Aqua Terrace"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "sg553"
+                    },
+                    "i": {
+                      "integerValue": "397"
+                    },
+                    "n": {
+                      "stringValue": "SG 553 | Pulse"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ssg"
+                    },
+                    "i": {
+                      "integerValue": "1956"
+                    },
+                    "n": {
+                      "stringValue": "SSG 08 | Sand Dune"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mac10"
+                    },
+                    "i": {
+                      "integerValue": "1562"
+                    },
+                    "n": {
+                      "stringValue": "MAC-10 | Tornado"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "p250"
+                    },
+                    "i": {
+                      "integerValue": "257"
+                    },
+                    "n": {
+                      "stringValue": "P250 | See Ya Later"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "tec9"
+                    },
+                    "i": {
+                      "integerValue": "276"
+                    },
+                    "n": {
+                      "stringValue": "Tec-9 | Remote Control"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "duals"
+                    },
+                    "i": {
+                      "integerValue": "303"
+                    },
+                    "n": {
+                      "stringValue": "Dual Berettas | Marina"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#00c2c7"
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-11-15T23:55:55.655141Z",
+      "updateTime": "2026-11-15T23:55:55.655141Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/gIXYghqy0Zvg3LKKZ425",
+      "fields": {
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#6a2bb5"
+              }
+            ]
+          }
+        },
+        "createdAt": {
+          "integerValue": "1794786692376"
+        },
+        "name": {
+          "stringValue": "123"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "560"
+                    },
+                    "n": {
+                      "stringValue": "Karambit | Doppler (Phase 2)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "580"
+                    },
+                    "n": {
+                      "stringValue": "Specialist Gloves | Cloud Chaser"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "45"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Nightwish"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "96"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Chromatic Aberration"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "528"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Night Heist"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "529"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Royal Blue"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "132"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Vogue"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4s"
+                    },
+                    "i": {
+                      "integerValue": "69"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Hyper Beast"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "fiveseven"
+                    },
+                    "i": {
+                      "integerValue": "269"
+                    },
+                    "n": {
+                      "stringValue": "Five-SeveN | Fairy Tale"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "preset": {
+          "stringValue": "Фиолетовый"
+        },
+        "likes": {
+          "integerValue": "0"
+        }
+      },
+      "createTime": "2026-11-15T23:51:18.918988Z",
+      "updateTime": "2026-11-15T23:51:18.918988Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/w7lqhgkGFtKPDKS0Gn8O",
+      "fields": {
+        "likes": {
+          "integerValue": "2"
+        },
+        "preset": {
+          "stringValue": "Red & black"
+        },
+        "name": {
+          "stringValue": "Toxuki"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#c4161c"
+              },
+              {
+                "stringValue": "#1a1a1a"
+              }
+            ]
+          }
+        },
+        "createdAt": {
+          "integerValue": "1794495554575"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1122"
+                    },
+                    "n": {
+                      "stringValue": "Falchion Knife | Autotronic"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "205"
+                    },
+                    "n": {
+                      "stringValue": "Driver Gloves | Rezan the Red"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "34"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Redline"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "87"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Redline"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "112"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Crimson Web"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "130"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Water Elemental"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mp7"
+                    },
+                    "i": {
+                      "integerValue": "1618"
+                    },
+                    "n": {
+                      "stringValue": "MP7 | Urban Hazard"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ump"
+                    },
+                    "i": {
+                      "integerValue": "2031"
+                    },
+                    "n": {
+                      "stringValue": "UMP-45 | Fallout Warning"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "p90"
+                    },
+                    "i": {
+                      "integerValue": "362"
+                    },
+                    "n": {
+                      "stringValue": "P90 | Trigon"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "nova"
+                    },
+                    "i": {
+                      "integerValue": "440"
+                    },
+                    "n": {
+                      "stringValue": "Nova | Bloomstick"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "galil"
+                    },
+                    "i": {
+                      "integerValue": "386"
+                    },
+                    "n": {
+                      "stringValue": "Galil AR | Firefight"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "sg553"
+                    },
+                    "i": {
+                      "integerValue": "1922"
+                    },
+                    "n": {
+                      "stringValue": "SG 553 | Candy Apple"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ssg"
+                    },
+                    "i": {
+                      "integerValue": "1937"
+                    },
+                    "n": {
+                      "stringValue": "SSG 08 | Slashed"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mac10"
+                    },
+                    "i": {
+                      "integerValue": "1542"
+                    },
+                    "n": {
+                      "stringValue": "MAC-10 | Tatter"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "p250"
+                    },
+                    "i": {
+                      "integerValue": "258"
+                    },
+                    "n": {
+                      "stringValue": "P250 | Muertos"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "tec9"
+                    },
+                    "i": {
+                      "integerValue": "1970"
+                    },
+                    "n": {
+                      "stringValue": "Tec-9 | Isaac"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "duals"
+                    },
+                    "i": {
+                      "integerValue": "300"
+                    },
+                    "n": {
+                      "stringValue": "Dual Berettas | Hemoglobin"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-11-12T14:59:15.608199Z",
+      "updateTime": "2026-11-12T18:06:08.912207Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/1SZcZnCpRUs621O0lBmg",
+      "fields": {
+        "createdAt": {
+          "integerValue": "1794495428355"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1122"
+                    },
+                    "n": {
+                      "stringValue": "Falchion Knife | Autotronic"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "205"
+                    },
+                    "n": {
+                      "stringValue": "Driver Gloves | Rezan the Red"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "34"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Redline"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "87"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Redline"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "112"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Crimson Web"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "130"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Water Elemental"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mp7"
+                    },
+                    "i": {
+                      "integerValue": "1618"
+                    },
+                    "n": {
+                      "stringValue": "MP7 | Urban Hazard"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ump"
+                    },
+                    "i": {
+                      "integerValue": "2031"
+                    },
+                    "n": {
+                      "stringValue": "UMP-45 | Fallout Warning"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "p90"
+                    },
+                    "i": {
+                      "integerValue": "362"
+                    },
+                    "n": {
+                      "stringValue": "P90 | Trigon"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "nova"
+                    },
+                    "i": {
+                      "integerValue": "440"
+                    },
+                    "n": {
+                      "stringValue": "Nova | Bloomstick"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "galil"
+                    },
+                    "i": {
+                      "integerValue": "386"
+                    },
+                    "n": {
+                      "stringValue": "Galil AR | Firefight"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "sg553"
+                    },
+                    "i": {
+                      "integerValue": "1922"
+                    },
+                    "n": {
+                      "stringValue": "SG 553 | Candy Apple"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ssg"
+                    },
+                    "i": {
+                      "integerValue": "1937"
+                    },
+                    "n": {
+                      "stringValue": "SSG 08 | Slashed"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mac10"
+                    },
+                    "i": {
+                      "integerValue": "1542"
+                    },
+                    "n": {
+                      "stringValue": "MAC-10 | Tatter"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "p250"
+                    },
+                    "i": {
+                      "integerValue": "258"
+                    },
+                    "n": {
+                      "stringValue": "P250 | Muertos"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "tec9"
+                    },
+                    "i": {
+                      "integerValue": "1970"
+                    },
+                    "n": {
+                      "stringValue": "Tec-9 | Isaac"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "duals"
+                    },
+                    "i": {
+                      "integerValue": "300"
+                    },
+                    "n": {
+                      "stringValue": "Dual Berettas | Hemoglobin"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#c4161c"
+              },
+              {
+                "stringValue": "#1a1a1a"
+              }
+            ]
+          }
+        },
+        "name": {
+          "stringValue": "Toxuki"
+        },
+        "preset": {
+          "stringValue": "Red & black"
+        },
+        "likes": {
+          "integerValue": "2"
+        }
+      },
+      "createTime": "2026-11-12T14:57:09.522500Z",
+      "updateTime": "2026-11-12T18:06:08.207848Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/XaoHzrQgeFN4YHbKcYKz",
+      "fields": {
+        "likes": {
+          "integerValue": "1"
+        },
+        "preset": {
+          "stringValue": "custom"
+        },
+        "createdAt": {
+          "integerValue": "1794444138129"
+        },
+        "name": {
+          "stringValue": "red"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#c10606"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1244"
+                    },
+                    "n": {
+                      "stringValue": "M9 Bayonet | Autotronic"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "240"
+                    },
+                    "n": {
+                      "stringValue": "Sport Gloves | Scarlet Shamagh"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "38"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Bloodsport"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "515"
+                    },
+                    "n": {
+                      "stringValue": "AWP | BOOM"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "105"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Code Red"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "541"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Candy Apple"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-11-12T00:42:19.520167Z",
+      "updateTime": "2026-11-12T04:59:37.332742Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/BCesRdUhlfFTnDss3n0p",
+      "fields": {
+        "createdAt": {
+          "integerValue": "1794286023158"
+        },
+        "name": {
+          "stringValue": "S_CHILLA"
+        },
+        "preset": {
+          "stringValue": "Красный с чёрным"
+        },
+        "likes": {
+          "integerValue": "0"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#c4161c"
+              },
+              {
+                "stringValue": "#1a1a1a"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "182"
+                    },
+                    "n": {
+                      "stringValue": "Karambit | Crimson Web"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "241"
+                    },
+                    "n": {
+                      "stringValue": "Sport Gloves | Nocts"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "627"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Red Laminate"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "1526"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Radiation Hazard"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "87"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Redline"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "112"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Crimson Web"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "115"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Kill Confirmed"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "137"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Dragon Tattoo"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4s"
+                    },
+                    "i": {
+                      "integerValue": "505"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Cyrex"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "tec9"
+                    },
+                    "i": {
+                      "integerValue": "273"
+                    },
+                    "n": {
+                      "stringValue": "Tec-9 | Fuel Injector"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "nova"
+                    },
+                    "i": {
+                      "integerValue": "444"
+                    },
+                    "n": {
+                      "stringValue": "Nova | Baroque Orange"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "sg553"
+                    },
+                    "i": {
+                      "integerValue": "392"
+                    },
+                    "n": {
+                      "stringValue": "SG 553 | Integrale"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-11-10T04:47:03.282682Z",
+      "updateTime": "2026-11-10T04:47:03.282682Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/Di0XMWPzMXGwXrkSe0tv",
+      "fields": {
+        "likes": {
+          "integerValue": "0"
+        },
+        "name": {
+          "stringValue": "DEKO"
+        },
+        "createdAt": {
+          "integerValue": "1794285936465"
+        },
+        "preset": {
+          "stringValue": "Розовый"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "559"
+                    },
+                    "n": {
+                      "stringValue": "Butterfly Knife | Doppler (Phase 2)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "20"
+                    },
+                    "n": {
+                      "stringValue": "Sport Gloves | Vice"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "497"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Leet Museo"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "64"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Temukau"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "88"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Fade"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "523"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Starcade"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "120"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Cortex"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "136"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Snack Attack"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4s"
+                    },
+                    "i": {
+                      "integerValue": "503"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Flashback"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "tec9"
+                    },
+                    "i": {
+                      "integerValue": "276"
+                    },
+                    "n": {
+                      "stringValue": "Tec-9 | Remote Control"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "nova"
+                    },
+                    "i": {
+                      "integerValue": "440"
+                    },
+                    "n": {
+                      "stringValue": "Nova | Bloomstick"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "sg553"
+                    },
+                    "i": {
+                      "integerValue": "1929"
+                    },
+                    "n": {
+                      "stringValue": "SG 553 | Tornado"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#ff5cb0"
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-11-10T04:45:36.635631Z",
+      "updateTime": "2026-11-10T04:45:36.635631Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/EL5Bscsa61BB6qchLq1H",
+      "fields": {
+        "createdAt": {
+          "integerValue": "1794285868354"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#1d9b5a"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "3"
+                    },
+                    "n": {
+                      "stringValue": "Karambit | Gamma Doppler (Emerald)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "234"
+                    },
+                    "n": {
+                      "stringValue": "Specialist Gloves | Emerald Web"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "629"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | AUTOEXEC"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "1483"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Modern Hunter"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "691"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Snake Camo"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "113"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Emerald Jörmungandr"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "537"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Overgrowth"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "543"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Franklin"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4s"
+                    },
+                    "i": {
+                      "integerValue": "69"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Hyper Beast"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "tec9"
+                    },
+                    "i": {
+                      "integerValue": "279"
+                    },
+                    "n": {
+                      "stringValue": "Tec-9 | Toxic"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "nova"
+                    },
+                    "i": {
+                      "integerValue": "438"
+                    },
+                    "n": {
+                      "stringValue": "Nova | Hyper Beast"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "sg553"
+                    },
+                    "i": {
+                      "integerValue": "1931"
+                    },
+                    "n": {
+                      "stringValue": "SG 553 | Gator Mesh"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "preset": {
+          "stringValue": "Зелёный"
+        },
+        "name": {
+          "stringValue": "EVELONE"
+        },
+        "likes": {
+          "integerValue": "1"
+        }
+      },
+      "createTime": "2026-11-10T04:44:28.453202Z",
+      "updateTime": "2026-11-10T04:44:30.006484Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/VdFmXCPd4nBOtl9EB1QH",
+      "fields": {
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1424"
+                    },
+                    "n": {
+                      "stringValue": "Ursus Knife | Urban Masked"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "229"
+                    },
+                    "n": {
+                      "stringValue": "Moto Gloves | Smoke Out"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#6a2bb5"
+              },
+              {
+                "stringValue": "#000000"
+              }
+            ]
+          }
+        },
+        "name": {
+          "stringValue": "wattoha"
+        },
+        "createdAt": {
+          "integerValue": "1794067751294"
+        },
+        "preset": {
+          "stringValue": "custom"
+        },
+        "likes": {
+          "integerValue": "2"
+        }
+      },
+      "createTime": "2026-11-07T16:09:12.070072Z",
+      "updateTime": "2026-12-04T16:35:38.707283Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/QG1Afr4x0v0eXvnvy3ue",
+      "fields": {
+        "createdAt": {
+          "integerValue": "1794067615645"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "12"
+                    },
+                    "n": {
+                      "stringValue": "Flip Knife | Ultraviolet"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "228"
+                    },
+                    "n": {
+                      "stringValue": "Moto Gloves | Finish Line"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "name": {
+          "stringValue": "Игрок"
+        },
+        "likes": {
+          "integerValue": "1"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#6a2bb5"
+              },
+              {
+                "stringValue": "#000000"
+              }
+            ]
+          }
+        },
+        "preset": {
+          "stringValue": "custom"
+        }
+      },
+      "createTime": "2026-11-07T16:06:56.635656Z",
+      "updateTime": "2026-11-07T17:15:05.538269Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/mN0d1rtIszySubPGXpVN",
+      "fields": {
+        "name": {
+          "stringValue": "Forsaken"
+        },
+        "likes": {
+          "integerValue": "3"
+        },
+        "preset": {
+          "stringValue": "Красный с чёрным"
+        },
+        "createdAt": {
+          "integerValue": "1793795985936"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#c4161c"
+              },
+              {
+                "stringValue": "#1a1a1a"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1325"
+                    },
+                    "n": {
+                      "stringValue": "Stiletto Knife | Marble Fade"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "211"
+                    },
+                    "n": {
+                      "stringValue": "Driver Gloves | Imperial Plaid"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "34"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Redline"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "1469"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Bullet Rain"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "87"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Redline"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "112"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Crimson Web"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "2092"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Business Class"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "133"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Neo-Noir"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-11-04T12:39:47.166663Z",
+      "updateTime": "2026-12-03T04:00:04.650876Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/ngV23xq7t58McpqV21v3",
+      "fields": {
+        "preset": {
+          "stringValue": "Чёрно-белый"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#f4f4f4"
+              },
+              {
+                "stringValue": "#1a1a1a"
+              }
+            ]
+          }
+        },
+        "likes": {
+          "integerValue": "1"
+        },
+        "name": {
+          "stringValue": "Игрок"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1115"
+                    },
+                    "n": {
+                      "stringValue": "Falchion Knife | Black Laminate"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "210"
+                    },
+                    "n": {
+                      "stringValue": "Driver Gloves | Black Tie"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "599"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Cartel"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "1466"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Griffin"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "508"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Exoskeleton"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "109"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Mecha Industries"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "123"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Cyrex"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "978"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Trace Lock"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4s"
+                    },
+                    "i": {
+                      "integerValue": "72"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Decimator"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "createdAt": {
+          "integerValue": "1793781046171"
+        }
+      },
+      "createTime": "2026-11-04T08:30:46.823447Z",
+      "updateTime": "2026-11-05T18:10:43.567629Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/1PcklM8XKxhY75bYJ0r1",
+      "fields": {
+        "preset": {
+          "stringValue": "Чёрно-белый"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#f4f4f4"
+              },
+              {
+                "stringValue": "#1a1a1a"
+              }
+            ]
+          }
+        },
+        "likes": {
+          "integerValue": "3"
+        },
+        "name": {
+          "stringValue": "Игрок"
+        },
+        "createdAt": {
+          "integerValue": "1793738536463"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1115"
+                    },
+                    "n": {
+                      "stringValue": "Falchion Knife | Black Laminate"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "210"
+                    },
+                    "n": {
+                      "stringValue": "Driver Gloves | Black Tie"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "599"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Cartel"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "1485"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Falak"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "683"
+                    },
+                    "n": {
+                      "stringValue": "AWP | The End"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "104"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Printstream"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "123"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Cyrex"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "978"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Trace Lock"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4s"
+                    },
+                    "i": {
+                      "integerValue": "72"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Decimator"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-11-03T20:42:16.806146Z",
+      "updateTime": "2026-11-30T20:58:00.959313Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/59MAnnM9Vg2PAULy2Dbg",
+      "fields": {
+        "preset": {
+          "stringValue": "Зелёный"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#1d9b5a"
+              }
+            ]
+          }
+        },
+        "likes": {
+          "integerValue": "1"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1177"
+                    },
+                    "n": {
+                      "stringValue": "Gut Knife | Urban Masked"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "496"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Rat Rod"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "1516"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Dark Blossom"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "519"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Black Nile"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "788"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Urban Rubble"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "536"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Purple DDPAT"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "966"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Catacombs"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4s"
+                    },
+                    "i": {
+                      "integerValue": "81"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Black Lotus"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "galil"
+                    },
+                    "i": {
+                      "integerValue": "389"
+                    },
+                    "n": {
+                      "stringValue": "Galil AR | Stone Cold"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "mp7"
+                    },
+                    "i": {
+                      "integerValue": "1635"
+                    },
+                    "n": {
+                      "stringValue": "MP7 | Smoking Kills"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "createdAt": {
+          "integerValue": "1793384747561"
+        },
+        "name": {
+          "stringValue": "zzpoll"
+        }
+      },
+      "createTime": "2026-10-30T18:25:47.475444Z",
+      "updateTime": "2026-12-04T16:35:46.676827Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/0Hi7CstpTMBTHW22ptXa",
+      "fields": {
+        "likes": {
+          "integerValue": "1"
+        },
+        "name": {
+          "stringValue": "12"
+        },
+        "preset": {
+          "stringValue": "Синий"
+        },
+        "createdAt": {
+          "integerValue": "1792359996953"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "2"
+                    },
+                    "n": {
+                      "stringValue": "Karambit | Doppler (Sapphire)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "28"
+                    },
+                    "n": {
+                      "stringValue": "Hand Wraps | Cobalt Skulls"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "491"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Blue Laminate"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "498"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | X-Ray"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "509"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Capillary"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "111"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Cobalt Disruption"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "529"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Royal Blue"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "138"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Twilight Galaxy"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "fiveseven"
+                    },
+                    "i": {
+                      "integerValue": "272"
+                    },
+                    "n": {
+                      "stringValue": "Five-SeveN | Berries And Cherries"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "tec9"
+                    },
+                    "i": {
+                      "integerValue": "1974"
+                    },
+                    "n": {
+                      "stringValue": "Tec-9 | Ice Cap"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#1f4fd6"
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-10-18T21:46:37.116456Z",
+      "updateTime": "2026-11-21T20:16:34.089304Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/eGlPOQ9MpKeAWsyzNWGC",
+      "fields": {
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "31"
+                    },
+                    "n": {
+                      "stringValue": "Hydra Gloves | Emerald"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "620"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Breakthrough"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "1514"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Tornado"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "517"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Mortis"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "527"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Serpent Strike"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "120"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Cortex"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "968"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Oxide Blaze"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#00c2c7"
+              }
+            ]
+          }
+        },
+        "createdAt": {
+          "integerValue": "1792219681042"
+        },
+        "likes": {
+          "integerValue": "1"
+        },
+        "name": {
+          "stringValue": "iq"
+        },
+        "preset": {
+          "stringValue": "Бирюза"
+        }
+      },
+      "createTime": "2026-10-17T06:45:55.546658Z",
+      "updateTime": "2026-11-10T04:44:02.284156Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/rFz4eqgR7RJu9ooIZuTZ",
+      "fields": {
+        "preset": {
+          "stringValue": "Красный с чёрным"
+        },
+        "name": {
+          "stringValue": "DEN"
+        },
+        "likes": {
+          "integerValue": "0"
+        },
+        "createdAt": {
+          "integerValue": "1792219186404"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#c4161c"
+              },
+              {
+                "stringValue": "#1a1a1a"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1325"
+                    },
+                    "n": {
+                      "stringValue": "Stiletto Knife | Marble Fade"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "211"
+                    },
+                    "n": {
+                      "stringValue": "Driver Gloves | Imperial Plaid"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "34"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Redline"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "1469"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Bullet Rain"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "87"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Redline"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "112"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Crimson Web"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "2092"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Business Class"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "133"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Neo-Noir"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-10-17T06:37:40.807093Z",
+      "updateTime": "2026-10-17T06:37:40.807093Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/DradhOC13Tyh61NPg6ny",
+      "fields": {
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "178"
+                    },
+                    "n": {
+                      "stringValue": "Bayonet | Doppler (Phase 4)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "28"
+                    },
+                    "n": {
+                      "stringValue": "Hand Wraps | Cobalt Skulls"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "491"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Blue Laminate"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "498"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | X-Ray"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "509"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Capillary"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "520"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Blue Ply"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "529"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Royal Blue"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "548"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Ramese's Reach"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#1f4fd6"
+              }
+            ]
+          }
+        },
+        "preset": {
+          "stringValue": "Синий"
+        },
+        "createdAt": {
+          "integerValue": "1792219086060"
+        },
+        "likes": {
+          "integerValue": "0"
+        },
+        "name": {
+          "stringValue": "FUJY"
+        }
+      },
+      "createTime": "2026-10-17T06:36:00.590131Z",
+      "updateTime": "2026-10-17T06:36:00.590131Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/peSrXfYMk6PId7qe2mfC",
+      "fields": {
+        "likes": {
+          "integerValue": "1"
+        },
+        "preset": {
+          "stringValue": "Розовый"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#ff5cb0"
+              }
+            ]
+          }
+        },
+        "name": {
+          "stringValue": "RICH"
+        },
+        "createdAt": {
+          "integerValue": "1792219018041"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "174"
+                    },
+                    "n": {
+                      "stringValue": "Flip Knife | Doppler (Phase 2)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "20"
+                    },
+                    "n": {
+                      "stringValue": "Sport Gloves | Vice"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "45"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Nightwish"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "64"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Temukau"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "512"
+                    },
+                    "n": {
+                      "stringValue": "AWP | POP AWP"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "523"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Starcade"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "120"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Cortex"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "547"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Shinobu"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-10-17T06:34:52.344331Z",
+      "updateTime": "2026-11-10T04:44:04.168659Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/hh1cPMkzvIIqzPq7ZZZq",
+      "fields": {
+        "likes": {
+          "integerValue": "1"
+        },
+        "name": {
+          "stringValue": "VIV1S"
+        },
+        "createdAt": {
+          "integerValue": "1792218857806"
+        },
+        "preset": {
+          "stringValue": "Фиолетовый"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1304"
+                    },
+                    "n": {
+                      "stringValue": "Skeleton Knife | Doppler (Sapphire)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "19"
+                    },
+                    "n": {
+                      "stringValue": "Sport Gloves | Pandora's Box"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "35"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Vulcan"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "74"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Blue Phosphor"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "86"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Lightning Strike"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "528"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Night Heist"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "536"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Purple DDPAT"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "129"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Fade"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#6a2bb5"
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-10-17T06:32:12.125699Z",
+      "updateTime": "2026-11-10T04:44:05.778462Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/ijT6fOewl7Sls0fLehRU",
+      "fields": {
+        "name": {
+          "stringValue": "VIV1S"
+        },
+        "likes": {
+          "integerValue": "1"
+        },
+        "preset": {
+          "stringValue": "Зелёный"
+        },
+        "createdAt": {
+          "integerValue": "1792218782911"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#1d9b5a"
+              }
+            ]
+          }
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "3"
+                    },
+                    "n": {
+                      "stringValue": "Karambit | Gamma Doppler (Emerald)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "21"
+                    },
+                    "n": {
+                      "stringValue": "Sport Gloves | Hedge Maze"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "47"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Wild Lotus"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "504"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Welcome to the Jungle"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "675"
+                    },
+                    "n": {
+                      "stringValue": "AWP | The Prince"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "113"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Emerald Jörmungandr"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "537"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Overgrowth"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "543"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Franklin"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-10-17T06:30:57.323676Z",
+      "updateTime": "2026-11-21T20:16:32.969430Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/rZX2jYxDnNCPNTevKfv9",
+      "fields": {
+        "preset": {
+          "stringValue": "Золото"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#d4af37"
+              }
+            ]
+          }
+        },
+        "likes": {
+          "integerValue": "1"
+        },
+        "name": {
+          "stringValue": "VIV1S"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "4"
+                    },
+                    "n": {
+                      "stringValue": "Karambit | Lore"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "238"
+                    },
+                    "n": {
+                      "stringValue": "Specialist Gloves | Foundation"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "46"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Gold Arabesque"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "54"
+                    },
+                    "n": {
+                      "stringValue": "M4A4 | Howl"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "100"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Desert Hydra"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "113"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Emerald Jörmungandr"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "535"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Ancient Visions"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "129"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Fade"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "createdAt": {
+          "integerValue": "1792218677963"
+        }
+      },
+      "createTime": "2026-10-17T06:29:12.297905Z",
+      "updateTime": "2026-10-17T06:29:16.097858Z"
+    },
+    {
+      "name": "projects/skinset-e5ac2/databases/(default)/documents/sets/4DKUIRiLDQjgQgZOQsWf",
+      "fields": {
+        "likes": {
+          "integerValue": "1"
+        },
+        "preset": {
+          "stringValue": "Чёрно-белый"
+        },
+        "name": {
+          "stringValue": "VIV1S"
+        },
+        "colors": {
+          "arrayValue": {
+            "values": [
+              {
+                "stringValue": "#f4f4f4"
+              },
+              {
+                "stringValue": "#1a1a1a"
+              }
+            ]
+          }
+        },
+        "createdAt": {
+          "integerValue": "1792218414656"
+        },
+        "items": {
+          "arrayValue": {
+            "values": [
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "knife"
+                    },
+                    "i": {
+                      "integerValue": "1195"
+                    },
+                    "n": {
+                      "stringValue": "Karambit | Gamma Doppler (Phase 4)"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "gloves"
+                    },
+                    "i": {
+                      "integerValue": "210"
+                    },
+                    "n": {
+                      "stringValue": "Driver Gloves | Black Tie"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "ak"
+                    },
+                    "i": {
+                      "integerValue": "497"
+                    },
+                    "n": {
+                      "stringValue": "AK-47 | Leet Museo"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "m4"
+                    },
+                    "i": {
+                      "integerValue": "1495"
+                    },
+                    "n": {
+                      "stringValue": "M4A1-S | Knight"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "awp"
+                    },
+                    "i": {
+                      "integerValue": "97"
+                    },
+                    "n": {
+                      "stringValue": "AWP | Printstream"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "deagle"
+                    },
+                    "i": {
+                      "integerValue": "782"
+                    },
+                    "n": {
+                      "stringValue": "Desert Eagle | Hand Cannon"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "usp"
+                    },
+                    "i": {
+                      "integerValue": "116"
+                    },
+                    "n": {
+                      "stringValue": "USP-S | Neo-Noir"
+                    }
+                  }
+                }
+              },
+              {
+                "mapValue": {
+                  "fields": {
+                    "slot": {
+                      "stringValue": "glock"
+                    },
+                    "i": {
+                      "integerValue": "133"
+                    },
+                    "n": {
+                      "stringValue": "Glock-18 | Neo-Noir"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "createTime": "2026-10-17T06:24:49.113798Z",
+      "updateTime": "2026-10-17T06:29:15.716223Z"
+    }
+  ]
+}

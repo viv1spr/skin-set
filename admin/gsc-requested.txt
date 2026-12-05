@@ -1092,3 +1092,30 @@
 2026-12-04 https://skin-set.com/en/skins/karambit-doppler-black-pearl/ indexed
 2026-12-04 https://skin-set.com/en/skins/butterfly-knife-doppler-phase-2/ indexed
 2026-12-04 https://skin-set.com/en/skins/m9-bayonet-gamma-doppler-phase-2/ indexed
+2026-12-05 https://skin-set.com/en/skins/karambit-lore/ indexed
+2026-12-05 https://skin-set.com/en/skins/butterfly-knife-fade/ indexed
+2026-12-05 https://skin-set.com/en/skins/butterfly-knife-marble-fade/ indexed
+2026-12-05 https://skin-set.com/en/skins/m9-bayonet-tiger-tooth/ indexed
+2026-12-05 https://skin-set.com/en/skins/bayonet-autotronic/ indexed
+2026-12-05 https://skin-set.com/en/skins/talon-knife-case-hardened/ indexed
+2026-12-05 https://skin-set.com/en/skins/skeleton-knife-slaughter/ indexed
+2026-12-05 https://skin-set.com/en/skins/flip-knife-ultraviolet/ indexed
+2026-12-05 https://skin-set.com/en/skins/ursus-knife-tiger-tooth/ indexed
+2026-12-05 https://skin-set.com/en/skins/gut-knife-night/ indexed
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/donk/
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/zywoo/
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/m0nesy/
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/niko/
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/s1mple/
+2026-12-05 https://skin-set.com/en/cs2-pro-player-skins/ indexed
+2026-12-05 https://skin-set.com/en/cs2-collections-and-cases/ indexed
+2026-12-05 https://skin-set.com/kollekcii-i-kejsy-cs2/fever-case/ indexed
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/sh1ro/
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/ropz/
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/jl/ indexed
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/device/ indexed
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/twistzz/ indexed
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/xantares/ indexed
+2026-12-05 https://skin-set.com/skiny-pro-igrokov/broky/
+2026-12-05 https://skin-set.com/en/cs2-pro-player-skins/donk/

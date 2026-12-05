@@ -19,14 +19,15 @@ html,body{margin:0;background:#050607;color:#f3f1ea;font-family:"Roboto Condense
 
 /* ===== карточка 1080×1350 ===== */
 #card{position:relative;width:1080px;height:1350px;background:#0b0c0f;overflow:hidden;padding:56px 56px 0}
-#card::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+#bg{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(var(--bl,0px)) saturate(.9)}
+#shade{position:absolute;inset:0;background:rgba(8,9,12,.72)}
 .top{position:relative;display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:14px;font:700 34px/1 Oswald,sans-serif;font-style:italic;letter-spacing:.06em}
 .logo i{width:34px;height:34px;background:#c4161c;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .tag{font:500 15px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8a8f99;border:1px solid #2a2f37;padding:10px 14px}
 .hero{position:relative;margin-top:34px;display:flex;align-items:flex-end;justify-content:space-between}
 .hero small{display:block;font:600 30px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9b4a7}
-.hero h1{margin:8px 0 0;font:700 168px/.82 Oswald,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1{margin:8px 0 0;font:700 186px/.82 Oswald,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
 .hero h1 em{font-style:normal;color:#c4161c}
 .team{margin-top:16px;font:500 22px/1 "Roboto Condensed",sans-serif;color:#8a8f99;letter-spacing:.04em}
 .team b{color:#f3f1ea;font-weight:700}
@@ -34,7 +35,7 @@ html,body{margin:0;background:#050607;color:#f3f1ea;font-family:"Roboto Condense
 .sum span{display:block;font:500 15px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8a8f99}
 .sum b{display:block;margin-top:10px;font:700 76px/1 Oswald,sans-serif;color:#f2c14e;white-space:nowrap}
 .grid{position:relative;margin-top:30px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.t{position:relative;background:#111318;border:1px solid #23272f;display:flex;flex-direction:column;padding:16px 18px 16px;overflow:hidden}
+.t{position:relative;background:rgba(14,16,20,.86);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;padding:16px 18px 16px;overflow:hidden}
 .t::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--r)}
 .t .im{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
 .t img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(0,0,0,.6))}
@@ -43,7 +44,7 @@ html,body{margin:0;background:#050607;color:#f3f1ea;font-family:"Roboto Condense
 .t .nm{margin-top:8px;font:600 22px/1.05 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t .pr{margin-top:6px;font:700 24px/1 Oswald,sans-serif;color:#f2c14e}
 .s4{grid-column:span 4}.s2{grid-column:span 2}.s3{grid-column:span 3}
-.r1{height:276px}.r2{height:222px}.r3{height:178px}.r4{height:162px}
+.r1{height:272px}.r2{height:214px}.r3{height:172px}.r4{height:160px}
 .s4 .nm{font-size:34px}.s4 .pr{font-size:32px}
 .foot{position:absolute;left:0;right:0;bottom:0;height:96px;background:#c4161c;display:flex;align-items:center;justify-content:space-between;padding:0 56px}
 .foot b{font:700 34px/1 Oswald,sans-serif;letter-spacing:.04em}
@@ -52,13 +53,12 @@ html,body{margin:0;background:#050607;color:#f3f1ea;font-family:"Roboto Condense
 </style>
 </head>
 <body>
-<div class="bar"><button id="dl">Скачать PNG</button><span id="st">1080 × 1350 — формат для поста в Telegram</span></div>
+<div class="bar"><button id="dl">Скачать PNG</button><span>Фон:</span><select id="map" style="height:46px;background:#111318;color:#fff;border:1px solid #3a404b;padding:0 10px;font:500 15px Roboto Condensed,sans-serif"><option value="bg/ancient">Ancient</option><option value="maps/mirage">Mirage</option><option value="maps/dust2">Dust II</option><option value="maps/inferno">Inferno</option><option value="maps/nuke">Nuke</option><option value="maps/anubis">Anubis</option><option value="maps/cache">Cache</option></select><span id="st">1080 × 1350 — формат для поста в Telegram</span></div>
 <div class="stage"><div class="wrap" id="wrap">
-<div id="card">
+<div id="card"><div id="bg"></div><div id="shade"></div>
   <div class="top"><div class="logo"><i></i>SKINSET</div><div class="tag">Скины про-игроков</div></div>
   <div class="hero">
     <div><small>С каким сетом играет</small><h1>don<em>k</em></h1><div class="team"><b>Team Spirit</b> · rifler</div></div>
-    <div class="sum"><span>Весь сет</span><b id="total">≈ 1,56 млн ₽</b><div class="date" id="date"></div></div>
   </div>
   <div class="grid" id="grid"></div>
   <div class="foot"><b>skin-set.com</b><span>Собери похожий сет<br>в свой бюджет</span></div>
@@ -80,9 +80,9 @@ var ITEMS=[
 var IMGBASE=window.IMGBASE||"https://community.akamai.steamstatic.com/economy/image/";
 function rub(v){return v.toLocaleString("ru-RU").replace(/ /g," ")+" ₽"}
 var tot=ITEMS.reduce(function(a,x){return a+x.rub},0);
-document.getElementById("total").textContent="≈ "+(tot/1e6).toFixed(2).replace(".",",")+" млн ₽";
-var d=new Date();document.getElementById("date").textContent="Цены на "+String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear();
-document.getElementById("grid").innerHTML=ITEMS.map(function(x){return '<div class="t '+x.cls+'" style="--r:'+x.r+'"><div class="lb">'+x.w+'<q>'+x.q+'</q></div><div class="im"><img crossorigin="anonymous" src="'+IMGBASE+x.img+'/512fx384f" alt=""></div><div class="nm">'+x.s+'</div><div class="pr">'+rub(x.rub)+'</div></div>'}).join("");
+document.getElementById("grid").innerHTML=ITEMS.map(function(x){return '<div class="t '+x.cls+'" style="--r:'+x.r+'"><div class="lb">'+x.w+'<q>'+x.q+'</q></div><div class="im"><img crossorigin="anonymous" src="'+IMGBASE+x.img+'/512fx384f" alt=""></div><div class="nm">'+x.s+'</div></div>'}).join("");
+function setMap(v){var b=document.getElementById("bg");b.style.backgroundImage="url(/img/"+v+".jpg)";b.style.setProperty("--bl",v.indexOf("maps/")===0?"3px":"0px")}
+var ms=document.getElementById("map");ms.onchange=function(){setMap(ms.value)};setMap(ms.value);
 function fit(){var w=document.getElementById("wrap"),k=Math.min(1,(innerWidth-24)/1080);w.style.transform="scale("+k+")";w.style.height=(1350*k)+"px"}
 fit();addEventListener("resize",fit);
 document.getElementById("dl").onclick=function(){var st=document.getElementById("st");st.textContent="Готовлю картинку…";

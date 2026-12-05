@@ -1564,6 +1564,7 @@ def main():
         if "/admin/" in f or "/uk/" in f: continue
         t = open(f, encoding="utf-8").read()
         if 'http-equiv="refresh"' in t[:600]: continue
+        if 'data-raw-page' in t[:800]: continue
         o = fix(t)
         if o != t: open(f, "w", encoding="utf-8").write(o); n += 1
     os.makedirs(os.path.join(ROOT, "uk"), exist_ok=True)

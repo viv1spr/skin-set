@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru" data-raw-page>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сет donk — карточка для Telegram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#050607;color:#f3f1ea;font-family:"Roboto Condensed",sans-serif}
+.bar{display:flex;gap:10px;align-items:center;justify-content:center;padding:16px;flex-wrap:wrap}
+.bar button{height:46px;padding:0 22px;border:0;background:#c4161c;color:#fff;font:600 15px/1 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.bar button.g{background:transparent;border:1px solid #3a404b}
+.bar span{color:#8a8f99;font-size:14px}
+.stage{display:flex;justify-content:center;padding:0 0 40px}
+.wrap{transform-origin:top center}
+
+/* ===== карточка 1080×1350 ===== */
+#card{position:relative;width:1080px;height:1350px;background:#0b0c0f;overflow:hidden;padding:56px 56px 0}
+#card::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:14px;font:700 34px/1 Oswald,sans-serif;font-style:italic;letter-spacing:.06em}
+.logo i{width:34px;height:34px;background:#c4161c;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tag{font:500 15px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8a8f99;border:1px solid #2a2f37;padding:10px 14px}
+.hero{position:relative;margin-top:34px;display:flex;align-items:flex-end;justify-content:space-between}
+.hero small{display:block;font:600 30px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9b4a7}
+.hero h1{margin:8px 0 0;font:700 168px/.82 Oswald,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:#c4161c}
+.team{margin-top:16px;font:500 22px/1 "Roboto Condensed",sans-serif;color:#8a8f99;letter-spacing:.04em}
+.team b{color:#f3f1ea;font-weight:700}
+.sum{text-align:right;padding-bottom:6px}
+.sum span{display:block;font:500 15px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8a8f99}
+.sum b{display:block;margin-top:10px;font:700 76px/1 Oswald,sans-serif;color:#f2c14e;white-space:nowrap}
+.grid{position:relative;margin-top:30px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.t{position:relative;background:#111318;border:1px solid #23272f;display:flex;flex-direction:column;padding:16px 18px 16px;overflow:hidden}
+.t::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--r)}
+.t .im{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.t img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(0,0,0,.6))}
+.t .lb{font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#7d786d;display:flex;justify-content:space-between}
+.t .lb q{quotes:none;color:#b9b4a7;border:1px solid #3a404b;padding:3px 6px;font-size:12px}
+.t .nm{margin-top:8px;font:600 22px/1.05 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t .pr{margin-top:6px;font:700 24px/1 Oswald,sans-serif;color:#f2c14e}
+.s4{grid-column:span 4}.s2{grid-column:span 2}.s3{grid-column:span 3}
+.r1{height:276px}.r2{height:222px}.r3{height:178px}.r4{height:162px}
+.s4 .nm{font-size:34px}.s4 .pr{font-size:32px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:96px;background:#c4161c;display:flex;align-items:center;justify-content:space-between;padding:0 56px}
+.foot b{font:700 34px/1 Oswald,sans-serif;letter-spacing:.04em}
+.foot span{font:600 22px/1.2 Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:right}
+.date{margin-top:10px;text-align:right;font:500 14px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:#5c606b;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="bar"><button id="dl">Скачать PNG</button><span id="st">1080 × 1350 — формат для поста в Telegram</span></div>
+<div class="stage"><div class="wrap" id="wrap">
+<div id="card">
+  <div class="top"><div class="logo"><i></i>SKINSET</div><div class="tag">Скины про-игроков</div></div>
+  <div class="hero">
+    <div><small>С каким сетом играет</small><h1>don<em>k</em></h1><div class="team"><b>Team Spirit</b> · rifler</div></div>
+    <div class="sum"><span>Весь сет</span><b id="total">≈ 1,56 млн ₽</b><div class="date" id="date"></div></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="foot"><b>skin-set.com</b><span>Собери похожий сет<br>в свой бюджет</span></div>
+</div>
+</div></div>
+<script>
+var ITEMS=[
+ {w:"AWP",s:"Gungnir",q:"FT",rub:503187,r:"#eb4b4b",cls:"s4 r1",img:"i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwiYbf-jFk7uW-V6N4LvedB3WvzOtyufRkASuwzEl35Dvdw9yqIyjDb1UlC8d2Q7ZZ5BK7mtSyMrjj4QzcjIlNnyzgznQesHByhus"},
+ {w:"Karambit",s:"Doppler Black Pearl",q:"FN",rub:240019,r:"#e4ae39",cls:"s2 r1",img:"i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Q7uCvZaZkNM-SA1iSze91u_FsTju_qhAmoT-Jn4bjJC_4Ml93UtZuRLQPsBawkNfiMbnl5AKMiopCnin7iCJBv31j4rkBBKEg-6zUjV3GY6p9v8dpLWT3Fg"},
+ {w:"Sport Gloves",s:"Hedge Maze",q:"MW",rub:466726,r:"#e4ae39",cls:"s2 r2",img:"i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Tk5UvzWCL2kpn2-DFk_OKherB0H_eBC2Ke_uJ_t-l9AX21whwi4Gndnov9JH_FblMlCJYjRbFZtkWww4HnNbjr7wWN39gUmH7gznQeohQBtY8"},
+ {w:"Specialist Gloves",s:"Crimson Kimono",q:"MW",rub:160055,r:"#e4ae39",cls:"s2 r2",img:"i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Tk71ruQBH4jYLf-i5U-fe9V7d9JfOaD2uZ0vpJu-hkQCe8qhkusjCKlIvqHjnCOml8U8UoAfkItBLswdbuNbjr5FHdjNkUzSv73C1K5y46tu4EUvAg-6bU3FrBMOE4_9BdcyhkRns5"},
+ {w:"M4A1-S",s:"Welcome to the Jungle",q:"MW",rub:72019,r:"#eb4b4b",cls:"s2 r2",img:"i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwjFS4_ega6F_H_OGMWrEwL9Jo-9oRCyMmRQguynLzYqgInjGZlcnX5ciE-IPthLrkN3hYu_ltQPW3Y1NzSn-jCpJ6ydpsvFCD_TdxQe8NQ"},
+ {w:"M4A4",s:"Eye of Horus",q:"FN",rub:47984,r:"#eb4b4b",cls:"s3 r3",img:"i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwiVI0P_6afBSMvGsAm6Xyfo46eU5H3DnlxlytTyDwtr_JHmQZw4hC5R5RrRbtRO5xtCyZrzktgCI2ZUFk3sFC5kC3A"},
+ {w:"AK-47",s:"Case Hardened",q:"FT",rub:14587,r:"#d32ce6",cls:"s3 r3",img:"i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiNK0P2nZKFpH_2WCm6FzKAl6bVvGS_mxB9342TWnIqsInuROw5zA5siROYIuxS7xIblZbnr5gWLlcsbmhJu5JU4"},
+ {w:"Desert Eagle",s:"Sunset Storm 弐",q:"FN",rub:35881,r:"#8847ff",cls:"s2 r4",img:"i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL1m5fn8Sdk7v-Re6FsM-ScHGqv0uZ5uu5WQyC0nQlp4DiDyov6JH7FZgAmX5N5F-RZ5hntw9HlNuPkswLa2d1NzCv63S0cvTErvbieIVxaew"},
+ {w:"Glock-18",s:"Fully Tuned",q:"FN",rub:12647,r:"#eb4b4b",cls:"s2 r4",img:"i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL2kpnj9h1c4_2tY5tnJOCWC2yvzedxuPUnS3HqzR9152_UyNigeSqWa1BxW8ElRLJfshfpkNHuZO_n4ADd2IxBxDK-0H3ID5Y8zA"},
+ {w:"USP-S",s:"Neo-Noir",q:"FN",rub:8070,r:"#eb4b4b",cls:"s2 r4",img:"i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLkjYbf7itX6vytbbZSI-WsG3SA0tF4v-h7cCW6khUz_WXdmd-vI3uRPwEkApR4QuBcu0Xrk4biYr_mtQXdidlCz3r63Ska7Hx1o7FVWuokIcU"}
+];
+var IMGBASE=window.IMGBASE||"https://community.akamai.steamstatic.com/economy/image/";
+function rub(v){return v.toLocaleString("ru-RU").replace(/ /g," ")+" ₽"}
+var tot=ITEMS.reduce(function(a,x){return a+x.rub},0);
+document.getElementById("total").textContent="≈ "+(tot/1e6).toFixed(2).replace(".",",")+" млн ₽";
+var d=new Date();document.getElementById("date").textContent="Цены на "+String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear();
+document.getElementById("grid").innerHTML=ITEMS.map(function(x){return '<div class="t '+x.cls+'" style="--r:'+x.r+'"><div class="lb">'+x.w+'<q>'+x.q+'</q></div><div class="im"><img crossorigin="anonymous" src="'+IMGBASE+x.img+'/512fx384f" alt=""></div><div class="nm">'+x.s+'</div><div class="pr">'+rub(x.rub)+'</div></div>'}).join("");
+function fit(){var w=document.getElementById("wrap"),k=Math.min(1,(innerWidth-24)/1080);w.style.transform="scale("+k+")";w.style.height=(1350*k)+"px"}
+fit();addEventListener("resize",fit);
+document.getElementById("dl").onclick=function(){var st=document.getElementById("st");st.textContent="Готовлю картинку…";
+ var c=document.getElementById("card"),w=document.getElementById("wrap"),old=w.style.transform;w.style.transform="none";
+ html2canvas(c,{useCORS:true,backgroundColor:"#0b0c0f",scale:1,width:1080,height:1350}).then(function(cv){w.style.transform=old;
+  cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="donk-set-skinset.png";document.body.appendChild(a);a.click();a.remove();st.textContent="Готово: donk-set-skinset.png"},"image/png")})
+ .catch(function(e){w.style.transform=old;st.textContent="Не получилось собрать PNG — сделай скриншот карточки"})};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+</html>

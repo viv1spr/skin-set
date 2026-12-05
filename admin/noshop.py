@@ -1245,8 +1245,8 @@ def variety(s):
            'const okP_=c=>!PF_||ownU(c.s)||(effP(c.s,0)||0)>=RS_*PF_;'
            'let G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46)&&okP_(c))G_.push(i)});'
            'if(G_.length<3){G_=[];L_.forEach((c,i)=>{if(i<60&&c.d<=Math.max(d0+14,46))G_.push(i)})}'
-           'if(G_.length<3)for(let i=0;i<Math.min(3,n);i++)if(!G_.includes(i))G_.push(i);G_.splice(40);'
-           'const W_=G_.map(i=>(RS_!=null?Math.pow(Math.max(0.05,Math.min(1.2,(effP(L_[i].s,0)||1)/RS_)),1.6):1)*(s.id==="knife"?[3,2.2,1.3,0.8,0.4][KT_(L_[i].s.weapon)]:1)),WS_=W_.reduce((a,b)=>a+b,0);'
+           'if(G_.length<3)for(let i=0;i<Math.min(3,n);i++)if(!G_.includes(i))G_.push(i);G_.splice(40);if(s.id==="knife"){const dk_=Math.max(d0+24,52);G_=[];L_.forEach((c,i)=>{if(c.d<=dk_&&G_.length<80)G_.push(i)});if(G_.length<3)G_=L_.map((c,i)=>i).slice(0,10)}'
+           'const W_=G_.map(i=>(RS_!=null?Math.pow(Math.max(0.05,Math.min(1.2,(effP(L_[i].s,0)||1)/RS_)),s.id==="knife"?0.8:1.6):1)*(s.id==="knife"?[3,2.2,1.3,0.8,0.4][KT_(L_[i].s.weapon)]*Math.exp(-Math.max(0,L_[i].d-d0)/18):1)),WS_=W_.reduce((a,b)=>a+b,0);'
            'const pick_=()=>{let r=Math.random()*WS_;for(let j=0;j<G_.length;j++){r-=W_[j];if(r<=0)return G_[j]}return G_[G_.length-1]};'
            'let o=prev,k=0;while(o===prev&&k++<20)o=pick_();state.offset[s.id]=o}')
     if b in s:
